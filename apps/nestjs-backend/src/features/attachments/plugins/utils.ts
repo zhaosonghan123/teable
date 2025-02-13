@@ -10,6 +10,10 @@ export const getFullStorageUrl = (bucket: string, path: string) => {
   if (provider === 'local') {
     return baseConfig().storagePrefix + join('/', LocalStorage.readPath, bucket, path);
   }
+  if (provider === 'aliyun' && storagePrefix) {
+    const storageProfixDomain = new URL(storagePrefix).hostname;
+    return `https://${bucket}.${storageProfixDomain}/${path}`;
+  }
   return storagePrefix + join('/', bucket, path);
 };
 

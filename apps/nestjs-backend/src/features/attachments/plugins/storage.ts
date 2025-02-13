@@ -22,6 +22,7 @@ export const storageAdapterProvider: Provider = {
       case 'minio':
         return new MinioStorage(config);
       case 's3':
+      case 'aliyun':
         return new S3Storage(config);
       default:
         throw new Error('Invalid storage provider');

@@ -146,7 +146,7 @@ export class UserService {
     }
     await this.cls.runWith(this.cls.get(), async () => {
       this.cls.set('user.id', id);
-      await this.createSpaceBySignup({ name: defaultSpaceName || `${name}'s space` });
+      await this.createSpaceBySignup({ name: defaultSpaceName || `${name}的空间` });
     });
     return newUser;
   }
@@ -250,7 +250,7 @@ export class UserService {
     return path;
   }
 
-  private async uploadAvatarByUrl(userId: string, url: string) {
+  public async uploadAvatarByUrl(userId: string, url: string) {
     return new Promise<string>((resolve, reject) => {
       https
         .get(url, async (stream) => {
