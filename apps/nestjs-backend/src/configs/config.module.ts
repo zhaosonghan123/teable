@@ -34,7 +34,12 @@ export class ConfigModule {
       cache: true,
       expandVariables: true,
       load: configurations,
-      envFilePath: ['.env.development.local', '.env.development', '.env'].map((str) => {
+      envFilePath: [
+        '.env.development.local',
+        '.env.development',
+        `.env.${process.env.RUNTIME_ENV}`,
+        '.env',
+      ].map((str) => {
         const nextJsDir = nextJsConfig().dir;
         const envDir = nextJsDir ? path.join(process.cwd(), nextJsDir, str) : str;
 
