@@ -30,6 +30,8 @@ export default function withEnv<P extends { [key: string]: any }>(
         sentryDsn: process.env.SENTRY_DSN,
         socialAuthProviders: process.env.SOCIAL_AUTH_PROVIDERS?.split(','),
         storagePrefix: process.env.STORAGE_PREFIX,
+        publicOrigin: process.env.PUBLIC_ORIGIN,
+        gaotuAuthEnabled: process.env.GAOTU_AUTH_ENABLED === 'true' ? true : undefined,
         passwordLoginDisabled: process.env.PASSWORD_LOGIN_DISABLED === 'true' ? true : undefined,
       },
       isUndefined

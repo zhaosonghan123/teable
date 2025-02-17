@@ -6,6 +6,8 @@ export interface IServerEnv {
   brandLogo?: string;
   templateSiteLink?: string;
   microsoftClarityId?: string;
+  gaotuAuthEnabled?: boolean;
+  publicOrigin: string;
   umamiWebSiteId?: string;
   umamiUrl?: string;
   sentryDsn?: string;

@@ -24,7 +24,10 @@ export default function ensureLogin<P extends { [key: string]: any }>(
     const req = context.req;
     let props: { [key: string]: any } = {};
     try {
-      props['user'] = await getUserMe(req?.headers.cookie);
+      props['user'] = await getUserMe(
+        req?.headers.cookie,
+        req?.headers['gaotu-cas-authorization'] as string
+      );
 
       // User is logged in, redirect to home page if on login page
       if (isLoginPage) {
