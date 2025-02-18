@@ -32,7 +32,9 @@ export const UserNav: React.FC<React.PropsWithChildren> = (props) => {
 
   const loginOutClick = async () => {
     if (env.gaotuAuthEnabled) {
-      await fetch('/gateway-api/ac/logout');
+      await fetch('/gateway-api/ac/logout', {
+        redirect: 'manual',
+      });
     }
     await loginOut();
     router.push('/auth/login');
