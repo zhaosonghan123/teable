@@ -55,5 +55,5 @@ export const envValidationSchema = Joi.object({
     }),
   }),
 
-  PASSWORD_LOGIN_DISABLED: Joi.string().equal('true').optional(),
+  PASSWORD_LOGIN_DISABLED: Joi.string().equal('true', 'false').optional(),
 });

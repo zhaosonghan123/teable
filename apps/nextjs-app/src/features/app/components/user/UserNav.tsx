@@ -14,11 +14,13 @@ import {
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React from 'react';
+import { useEnv } from '../../hooks/useEnv';
 import { useIsCloud } from '../../hooks/useIsCloud';
 import { useSettingStore } from '../setting/useSettingStore';
 
 export const UserNav: React.FC<React.PropsWithChildren> = (props) => {
   const { children } = props;
+  const env = useEnv();
   const router = useRouter();
   const { t } = useTranslation(['common']);
   const { user } = useSession();
@@ -29,6 +31,9 @@ export const UserNav: React.FC<React.PropsWithChildren> = (props) => {
   const isCloud = useIsCloud();
 
   const loginOutClick = async () => {
+    if (env.gaotuAuthEnabled) {
+      await fetch('/gateway-api/ac/logout');
+    }
     await loginOut();
     router.push('/auth/login');
   };
