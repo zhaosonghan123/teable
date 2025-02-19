@@ -31,12 +31,11 @@ export const UserNav: React.FC<React.PropsWithChildren> = (props) => {
   const isCloud = useIsCloud();
 
   const loginOutClick = async () => {
-    if (env.gaotuAuthEnabled) {
-      await fetch('/gateway-api/ac/logout', {
-        redirect: 'manual',
-      });
-    }
     await loginOut();
+    if (env.gaotuAuthEnabled) {
+      router.push('/gateway-api/ac/logout');
+      return;
+    }
     router.push('/auth/login');
   };
 
