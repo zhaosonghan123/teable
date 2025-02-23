@@ -266,7 +266,7 @@ export class UserService {
 
           await this.mountAttachment(userId, {
             hash: hash,
-            size: size ? parseInt(size) : undefined,
+            size: size ? parseInt(size) : 0,
             mimetype: contentType,
             token: userId,
             path: path,
