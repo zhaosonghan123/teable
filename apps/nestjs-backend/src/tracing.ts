@@ -13,6 +13,10 @@ import {
 } from '@opentelemetry/semantic-conventions';
 import { PrismaInstrumentation } from '@prisma/instrumentation';
 
+process.env.OTEL_EXPORTER_OTLP_ENDPOINT
+  ? console.log('enabled tracing, endpoint:', process.env.OTEL_EXPORTER_OTLP_ENDPOINT)
+  : console.log('disabled tracing');
+
 const otelSDK = new NodeSDK({
   traceExporter: process.env.OTEL_EXPORTER_OTLP_ENDPOINT
     ? new OTLPTraceExporter({
