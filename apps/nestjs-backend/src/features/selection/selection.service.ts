@@ -756,7 +756,7 @@ export class SelectionService {
         header,
         numColsToExpand,
       });
-    });
+    }, { timeout: 30000 });
 
     const { updateRecords, newRecords } = await this.prismaService.$tx(async () => {
       const updateFields = effectFields.concat(newFields.map(createFieldInstanceByVo));
@@ -801,7 +801,7 @@ export class SelectionService {
         },
         newRecords,
       };
-    });
+    }, { timeout: 30000 });
 
     if (windowId) {
       this.eventEmitterService.emitAsync(Events.OPERATION_PASTE_SELECTION, {

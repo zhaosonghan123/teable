@@ -11,6 +11,6 @@ export const importTypeMap = {
     accept:
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel',
     exampleUrl: 'https://www.example.com/file.xlsx',
-    exceedSize: 5,
+    exceedSize: 50,
   },
 };
