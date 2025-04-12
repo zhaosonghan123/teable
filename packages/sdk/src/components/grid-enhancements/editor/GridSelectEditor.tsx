@@ -4,7 +4,7 @@ import type {
   IMultipleSelectCellValue,
   ISelectFieldChoice,
 } from '@teable/core';
-import { FieldType, ColorUtils } from '@teable/core';
+import { FieldType, ColorUtils, Colors } from '@teable/core';
 import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import colors from 'tailwindcss/colors';
@@ -73,10 +73,9 @@ const GridSelectEditorBase: ForwardRefRenderFunction<
       if (!tableId) return;
 
       const { choices = [] } = options as ISelectFieldOptions;
-      const existColors = choices.map((v) => v.color);
       const choice = {
         name,
-        color: ColorUtils.randomColor(existColors)[0],
+        color: Colors.GrayLight1,
       } as ISelectFieldChoice;
 
       const newChoices = [...choices, choice];

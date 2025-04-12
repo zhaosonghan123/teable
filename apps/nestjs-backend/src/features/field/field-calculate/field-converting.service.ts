@@ -12,7 +12,7 @@ import type {
   IConvertFieldRo,
 } from '@teable/core';
 import {
-  ColorUtils,
+  Colors,
   DbFieldType,
   FIELD_VO_PROPERTIES,
   FieldOpBuilder,
@@ -850,15 +850,11 @@ export class FieldConvertingService {
     });
 
     if (newChoicesSet.size) {
-      const colors = ColorUtils.randomColor(
-        choices.map((item) => item.color),
-        newChoicesSet.size
-      );
       const newChoices = choices.concat(
         Array.from(newChoicesSet).map<ISelectFieldChoice>((item, i) => ({
           id: generateChoiceId(),
           name: item,
-          color: colors[i],
+          color: Colors.GrayLight1,
         }))
       );
       // mutate field

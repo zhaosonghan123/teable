@@ -1,4 +1,4 @@
-import { ColorUtils, type ISelectFieldChoice } from '@teable/core';
+import { Colors, type ISelectFieldChoice } from '@teable/core';
 import { Plus } from '@teable/icons';
 import type { SingleSelectField } from '@teable/sdk/model';
 import { Button, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib/shadcn';
@@ -20,10 +20,9 @@ export const KanbanStackCreator = () => {
   const inputRef = useRef<HTMLInputElement | null>();
 
   const onToggle = () => {
-    const existColors = choices.map((v) => v.color);
     const newChoice = {
       name: '',
-      color: ColorUtils.randomColor(existColors)[0],
+      color: Colors.GrayLight1,
     } as ISelectFieldChoice;
     setChoice(newChoice);
     setTimeout(() => inputRef.current?.focus());

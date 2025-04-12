@@ -1,7 +1,7 @@
 import type { DropResult } from '@hello-pangea/dnd';
 import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd';
 import type { ISelectFieldChoice, ISelectFieldOptions } from '@teable/core';
-import { ColorUtils } from '@teable/core';
+import { Colors } from '@teable/core';
 import { DraggableHandle, Plus, Trash2 } from '@teable/icons';
 import { cn, Label, Switch } from '@teable/ui-lib/shadcn';
 import { Button } from '@teable/ui-lib/shadcn/ui/button';
@@ -60,10 +60,9 @@ export const SelectOptions = (props: {
   };
 
   const addOption = () => {
-    const existColors = choices.map((v) => v.color);
     const choice = {
       name: '',
-      color: ColorUtils.randomColor(existColors)[0],
+      color: Colors.GrayLight1,
     } as ISelectFieldChoice;
 
     const newChoices = [...choices, choice];

@@ -21,7 +21,7 @@ import {
   AutoNumberFieldCore,
   CellValueType,
   CheckboxFieldCore,
-  ColorUtils,
+  Colors,
   CreatedTimeFieldCore,
   DateFieldCore,
   DbFieldType,
@@ -742,7 +742,7 @@ export class FieldSupplementService {
       return {
         name: choice.name,
         id: choice.id ?? generateChoiceId(),
-        color: choice.color ?? ColorUtils.randomColor()[0],
+        color: choice.color ?? Colors.GrayLight1,
       };
     });
 

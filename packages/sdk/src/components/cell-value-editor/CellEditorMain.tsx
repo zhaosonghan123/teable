@@ -16,7 +16,7 @@ import type {
   IUserCellValue,
   IUserFieldOptions,
 } from '@teable/core';
-import { ColorUtils, FieldType } from '@teable/core';
+import { Colors, FieldType } from '@teable/core';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTableId } from '../../hooks';
 import { Field } from '../../model';
@@ -52,10 +52,9 @@ export const CellEditorMain = (props: Omit<ICellValueEditor, 'wrapClassName' | '
       if (type !== FieldType.SingleSelect && type !== FieldType.MultipleSelect) return;
 
       const { choices = [] } = options as ISelectFieldOptions;
-      const existColors = choices.map((v) => v.color);
       const choice = {
         name,
-        color: ColorUtils.randomColor(existColors)[0],
+        color: Colors.GrayLight1,
       } as ISelectFieldChoice;
 
       const newChoices = [...choices, choice];

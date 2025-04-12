@@ -7,7 +7,7 @@ import type {
   UserFieldCore,
 } from '@teable/core';
 import {
-  ColorUtils,
+  Colors,
   FieldType,
   generateAttachmentId,
   generateChoiceId,
@@ -15,7 +15,7 @@ import {
   nullsToUndefined,
 } from '@teable/core';
 import type { PrismaService } from '@teable/db-main-prisma';
-import { isObject, keyBy, map } from 'lodash';
+import { isObject, keyBy } from 'lodash';
 import { fromZodError } from 'zod-validation-error';
 import type { AttachmentsStorageService } from '../attachments/attachments-storage.service';
 import type { CollaboratorService } from '../collaborator/collaborator.service';
@@ -194,11 +194,10 @@ export class TypeCastAndValidate {
     const { id, type, options } = this.field as SingleSelectFieldDto | MultipleSelectFieldDto;
     const existsChoicesNameMap = this.cache.choicesMap as Record<string, ISelectFieldChoice>;
     const notExists = choicesNames.filter((name) => !existsChoicesNameMap[name]);
-    const colors = ColorUtils.randomColor(map(options.choices, 'color'), notExists.length);
-    const newChoices = notExists.map((name, index) => ({
+    const newChoices = notExists.map((name) => ({
       id: generateChoiceId(),
       name,
-      color: colors[index],
+      color: Colors.GrayLight1,
     }));
 
     // TODO: seems not necessary
