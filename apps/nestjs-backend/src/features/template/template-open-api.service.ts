@@ -2,12 +2,13 @@ import { BadGatewayException, Injectable, Logger } from '@nestjs/common';
 import { generateTemplateCategoryId, generateTemplateId } from '@teable/core';
 import { PrismaService } from '@teable/db-main-prisma';
 
-import {
-  UploadType,
-  type ICreateTemplateCategoryRo,
-  type ICreateTemplateRo,
-  type IUpdateTemplateCategoryRo,
-  type IUpdateTemplateRo,
+import { UploadType } from '@teable/openapi';
+import type {
+  ITemplateCategoryListVo,
+  ICreateTemplateCategoryRo,
+  ICreateTemplateRo,
+  IUpdateTemplateCategoryRo,
+  IUpdateTemplateRo,
 } from '@teable/openapi';
 import { isNumber } from 'lodash';
 import { ClsService } from 'nestjs-cls';
@@ -100,9 +101,9 @@ export class TemplateOpenApiService {
         continue;
       }
 
-      const { bucket, path, token } = cover;
+      const { path, token } = cover;
       const previewUrl = await this.attachmentsStorageService.getPreviewUrlByPath(
-        bucket,
+        StorageAdapter.getBucket(UploadType.Template),
         path,
         token
       );
@@ -244,6 +245,36 @@ export class TemplateOpenApiService {
     });
   }
 
+  async getPublishedTemplateCategoryList() {
+    const publishedTemplateCategoryIdsRaw = await this.prismaService.template.findMany({
+      where: {
+        isPublished: true,
+      },
+      select: {
+        categoryId: true,
+      },
+    });
+
+    const publishedTemplateCategoryIds = publishedTemplateCategoryIdsRaw
+      .filter((item) => item.categoryId)
+      .map((item) => item.categoryId) as string[];
+
+    if (!publishedTemplateCategoryIds.length) {
+      return [] as ITemplateCategoryListVo[];
+    }
+
+    return await this.prismaService.templateCategory.findMany({
+      where: {
+        id: {
+          in: publishedTemplateCategoryIds,
+        },
+      },
+      orderBy: {
+        order: 'asc',
+      },
+    });
+  }
+
   async pinTopTemplate(templateId: string) {
     const result = await this.prismaService.template.aggregate({
       _min: {
@@ -277,10 +308,33 @@ export class TemplateOpenApiService {
     });
   }
 
-  async updateTemplateUsageCount(templateId: string) {
-    await this.prismaService.template.update({
+  async getTemplateDetailById(templateId: string) {
+    const template = await this.prismaService.template.findUniqueOrThrow({
       where: { id: templateId },
-      data: { usageCount: { increment: 1 } },
     });
+
+    const cover = template.cover ? JSON.parse(template.cover) : undefined;
+
+    const newCover = {
+      ...cover,
+      presignedUrl: undefined,
+    };
+
+    if (cover) {
+      const { path, token } = cover;
+      newCover.presignedUrl = await this.attachmentsStorageService.getPreviewUrlByPath(
+        StorageAdapter.getBucket(UploadType.Template),
+        path,
+        token
+      );
+    }
+
+    return {
+      ...template,
+      cover: {
+        ...newCover,
+      },
+      snapshot: template.snapshot ? JSON.parse(template.snapshot) : undefined,
+    };
   }
 }

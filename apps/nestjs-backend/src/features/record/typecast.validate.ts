@@ -191,7 +191,9 @@ export class TypeCastAndValidate {
     if (!choicesNames.length) {
       return;
     }
-    const { id, type, options } = this.field as SingleSelectFieldDto | MultipleSelectFieldDto;
+    const { id, type, options, aiConfig } = this.field as
+      | SingleSelectFieldDto
+      | MultipleSelectFieldDto;
     const existsChoicesNameMap = this.cache.choicesMap as Record<string, ISelectFieldChoice>;
     const notExists = choicesNames.filter((name) => !existsChoicesNameMap[name]);
     const newChoices = notExists.map((name) => ({
@@ -206,6 +208,7 @@ export class TypeCastAndValidate {
       id,
       {
         type,
+        aiConfig,
         options: {
           ...options,
           choices: options.choices.concat(newChoices),
