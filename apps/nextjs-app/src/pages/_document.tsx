@@ -10,7 +10,7 @@ class MyDocument extends Document<Props> {
     const locale = this.props.locale;
 
     return (
-      <Html lang={locale}>
+      <Html lang={locale} /** dify start **/ data-theme="light" /** dify end **/>
         <Head>
           <meta charSet="utf-8" />
           <link

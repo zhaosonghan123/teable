@@ -16,6 +16,7 @@ export class NextController {
     '_next/*',
     '__nextjs*',
     'images/*',
+    'screenshots/*',
     'home',
     '404/*',
     '403/?*',
