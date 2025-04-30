@@ -23,6 +23,10 @@ export class AuthGuard extends PassportAuthGuard([
   }
 
   async canActivate(context: ExecutionContext) {
+    // 打印请求头中 gaotu-cas-authorization字段
+    const casAuthorization = context.switchToHttp().getRequest().headers['gaotu-cas-authorization'];
+    this.logger.log(`casAuthorization: ${casAuthorization || null}`);
+
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
       context.getClass(),
@@ -31,10 +35,6 @@ export class AuthGuard extends PassportAuthGuard([
     if (isPublic) {
       return true;
     }
-
-    // 打印请求头中 gaotu-cas-authorization字段
-    const casAuthorization = context.switchToHttp().getRequest().headers['gaotu-cas-authorization'];
-    this.logger.log(`casAuthorization: ${casAuthorization || null}`);
 
     const cookie = context.switchToHttp().getRequest().headers.cookie;
     if (!cookie?.includes(AUTH_SESSION_COOKIE_NAME)) {
