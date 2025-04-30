@@ -411,10 +411,10 @@
   },
   "role": {
     "title": {
-      "owner": "可管理",
+      "owner": "管理员",
       "creator": "可搭建",
       "editor": "可编辑",
-      "commenter": "可查看与评论",
+      "commenter": "可查看",
       "viewer": "可查看"
     },
     "description": {
