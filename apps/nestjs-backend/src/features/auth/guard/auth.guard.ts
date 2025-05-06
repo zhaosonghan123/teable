@@ -34,7 +34,7 @@ export class AuthGuard extends PassportAuthGuard([
 
     const cookie = context.switchToHttp().getRequest().headers.cookie;
     if (!cookie?.includes(AUTH_SESSION_COOKIE_NAME)) {
-      this.logger.error('Auth session cookie is not found in request cookies');
+      this.logger.log('Auth session cookie is not found in request cookies');
     }
 
     try {
