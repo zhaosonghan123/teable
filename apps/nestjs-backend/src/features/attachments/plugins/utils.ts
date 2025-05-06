@@ -14,6 +14,9 @@ export const getFullStorageUrl = (bucket: string, path: string) => {
     const storageProfixDomain = new URL(storagePrefix).hostname;
     return `https://${bucket}.${storageProfixDomain}/${path}`;
   }
+  if (provider === 's3') {
+    return storagePrefix + join('/', path);
+  }
   return storagePrefix + join('/', bucket, path);
 };
 

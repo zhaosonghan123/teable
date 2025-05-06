@@ -469,6 +469,7 @@ export class SelectionService {
       if (field.isComputed) {
         return;
       }
+      // eslint-disable-next-line sonarjs/cognitive-complexity
       tableData.forEach((cellCols, row) => {
         const cellValue = cellCols?.[col] ?? null;
         const recordField = records[row].fields;
@@ -479,8 +480,17 @@ export class SelectionService {
         }
 
         switch (field.type) {
+          case FieldType.User:
           case FieldType.Attachment:
-            recordField[field.id] = sourceField.type === FieldType.Attachment ? cellValue : null;
+            {
+              const cvs = [cellValue].flat();
+              recordField[field.id] =
+                sourceField.type === field.type
+                  ? field.isMultipleCellValue
+                    ? cvs
+                    : cvs?.[0]
+                  : field.cellValue2String(cellValue);
+            }
             break;
           case FieldType.Date:
             recordField[field.id] =
@@ -736,71 +746,77 @@ export class SelectionService {
 
     const updateRange: IPasteVo['ranges'] = [cell, cell];
 
-    const newFields = await this.prismaService.$tx(async () => {
-      // Expansion col
-      return await this.expandColumns({
-        tableId,
-        header,
-        numColsToExpand,
-      });
-    }, { timeout: 30000 });
+    const newFields = await this.prismaService.$tx(
+      async () => {
+        // Expansion col
+        return await this.expandColumns({
+          tableId,
+          header,
+          numColsToExpand,
+        });
+      },
+      { timeout: 30000 }
+    );
 
-    const { updateRecords, newRecords } = await this.prismaService.$tx(async () => {
-      const updateFields = effectFields.concat(newFields.map(createFieldInstanceByVo));
+    const { updateRecords, newRecords } = await this.prismaService.$tx(
+      async () => {
+        const updateFields = effectFields.concat(newFields.map(createFieldInstanceByVo));
 
-      // get all effect records, contains update and need create record
-      const recordsFromClipboard = sourceFields
-        ? this.cellValueToRecords({
-            tableData,
-            fields: updateFields,
-            sourceFields,
-          })
-        : this.tableDataToRecords({
-            tableData: tableData as string[][],
-            fields: updateFields,
-          });
+        // get all effect records, contains update and need create record
+        const recordsFromClipboard = sourceFields
+          ? this.cellValueToRecords({
+              tableData,
+              fields: updateFields,
+              sourceFields,
+            })
+          : this.tableDataToRecords({
+              tableData: tableData as string[][],
+              fields: updateFields,
+            });
 
-      // Warning: Update before creating
-      // Fill cells
-      const toUpdateRecords = recordsFromClipboard.slice(0, existingRecords.length);
-      const updateRecordsRo = this.fillCells(existingRecords, toUpdateRecords);
-      const filteredUpdateRecordsRo = permissionFilter
-        ? await permissionFilter('update', updateRecordsRo, newFields)
-        : updateRecordsRo;
-      const { cellContexts } = await this.recordOpenApiService.updateRecords(
-        tableId,
-        filteredUpdateRecordsRo as IUpdateRecordsRo
-      );
-      let newRecords: IRecord[] | undefined;
-      // create record
-      if (numRowsToExpand) {
-        const createNewRecords = recordsFromClipboard.slice(existingRecords.length);
-        const createRecordsRo = {
-          fieldKeyType: FieldKeyType.Id,
-          typecast: true,
-          records: createNewRecords,
+        // Warning: Update before creating
+        // Fill cells
+        const toUpdateRecords = recordsFromClipboard.slice(0, existingRecords.length);
+        const updateRecordsRo = this.fillCells(existingRecords, toUpdateRecords);
+        const filteredUpdateRecordsRo = permissionFilter
+          ? await permissionFilter('update', updateRecordsRo, newFields)
+          : updateRecordsRo;
+        const { cellContexts } = await this.recordOpenApiService.updateRecords(
+          tableId,
+          filteredUpdateRecordsRo as IUpdateRecordsRo
+        );
+        let newRecords: IRecord[] | undefined;
+        // create record
+        if (numRowsToExpand) {
+          const createNewRecords = recordsFromClipboard.slice(existingRecords.length);
+          const createRecordsRo = {
+            fieldKeyType: FieldKeyType.Id,
+            typecast: true,
+            records: createNewRecords,
+          };
+          const filteredCreateRecordsRo = permissionFilter
+            ? await permissionFilter('create', createRecordsRo, newFields)
+            : createRecordsRo;
+          newRecords = (
+            await this.recordOpenApiService.createRecords(tableId, filteredCreateRecordsRo)
+          ).records;
+        }
+
+        updateRange[1] = [
+          col + updateFields.length - 1 + newFields.length,
+          row + updateFields.length - 1 + (newRecords?.length ?? 0),
+        ];
+        return {
+          updateRecords: {
+            cellContexts,
+            recordIds: existingRecords.map(({ id }) => id),
+            fieldIds: updateFields.map(({ id }) => id),
+          },
+          newRecords,
         };
-        const filteredCreateRecordsRo = permissionFilter
-          ? await permissionFilter('create', createRecordsRo, newFields)
-          : createRecordsRo;
-        newRecords = (
-          await this.recordOpenApiService.createRecords(tableId, filteredCreateRecordsRo)
-        ).records;
-      }
-
-      updateRange[1] = [
-        col + updateFields.length - 1 + newFields.length,
-        row + updateFields.length - 1 + (newRecords?.length ?? 0),
-      ];
-      return {
-        updateRecords: {
-          cellContexts,
-          recordIds: existingRecords.map(({ id }) => id),
-          fieldIds: updateFields.map(({ id }) => id),
-        },
-        newRecords,
-      };
-    }, { timeout: 30000 });
+      },
+      { timeout: 30000 }
+    );
 
     if (windowId) {
       this.eventEmitterService.emitAsync(Events.OPERATION_PASTE_SELECTION, {
