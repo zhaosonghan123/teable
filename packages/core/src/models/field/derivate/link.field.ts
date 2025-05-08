@@ -70,7 +70,9 @@ export type ILinkCellValue = z.infer<typeof linkCellValueSchema>;
 
 export class LinkFieldCore extends FieldCore {
   static defaultOptions(): Partial<ILinkFieldOptions> {
-    return {};
+    return {
+      isOneWay: true,
+    };
   }
 
   type!: FieldType.Link;
