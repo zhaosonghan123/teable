@@ -1486,7 +1486,7 @@ export class RecordService {
   ) {
     const maxSearchFieldCount = process.env.MAX_SEARCH_FIELD_COUNT
       ? toNumber(process.env.MAX_SEARCH_FIELD_COUNT)
-      : 20;
+      : 60;
     let viewColumnMeta: IGridColumnMeta | null = null;
     const fieldInstanceMap = projection?.length === 0 ? {} : { ...originFieldInstanceMap };
     if (!search) {

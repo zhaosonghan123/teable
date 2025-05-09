@@ -38,7 +38,7 @@ export default function withEnv<P extends { [key: string]: any }>(
             ? // Infinity has been transformed to null unexpectedly
               undefined
             : toNumber(process.env.MAX_SEARCH_FIELD_COUNT)
-          : 20,
+          : 60,
       },
       isUndefined
     );
