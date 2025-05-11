@@ -23,6 +23,7 @@ export class NextController {
     '402/?*',
     'space/?*',
     'apps/?*',
+    'datasets/?*',
     'auth/?*',
     'base/?*',
     'invite/?*',
