@@ -22,8 +22,11 @@ export class NextController {
     '403/?*',
     '402/?*',
     'space/?*',
+    // dify start
     'apps/?*',
     'datasets/?*',
+    'pluggable/?*',
+    // dify end
     'auth/?*',
     'base/?*',
     'invite/?*',
