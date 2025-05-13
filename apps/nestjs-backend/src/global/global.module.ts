@@ -14,6 +14,7 @@ import { EventEmitterModule } from '../event-emitter/event-emitter.module';
 import { AuthGuard } from '../features/auth/guard/auth.guard';
 import { PermissionGuard } from '../features/auth/guard/permission.guard';
 import { PermissionModule } from '../features/auth/permission.module';
+import { UserModule } from '../features/user/user.module';
 import { KnexModule } from './knex';
 
 const globalModules = {
@@ -41,6 +42,7 @@ const globalModules = {
     KnexModule.register(),
     PrismaModule,
     PermissionModule,
+    UserModule,
   ],
   // for overriding the default TablePermissionService, FieldPermissionService, RecordPermissionService, and ViewPermissionService
   providers: [

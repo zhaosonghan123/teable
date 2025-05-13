@@ -20,7 +20,11 @@ export class SessionStrategy extends PassportStrategy(PassportSessionStrategy) {
     super();
   }
 
-  async validate(payload: IPayloadUser) {
+  async validate(payload: IPayloadUser, req: Request) {
+    const casHeader = req.headers['gaotu-cas-authorization'];
+    if (!casHeader) {
+      return this.fail('cas 校验失败', 401);
+    }
     const user = await this.userService.getUserById(payload.id);
     if (!user) {
       throw new UnauthorizedException();

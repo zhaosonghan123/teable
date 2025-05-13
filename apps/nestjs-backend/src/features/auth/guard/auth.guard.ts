@@ -8,6 +8,7 @@ import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { ACCESS_TOKEN_STRATEGY_NAME, JWT_TOKEN_STRATEGY_NAME } from '../strategies/constant';
 @Injectable()
 export class AuthGuard extends PassportAuthGuard([
+  'cas',
   'session',
   ACCESS_TOKEN_STRATEGY_NAME,
   JWT_TOKEN_STRATEGY_NAME,

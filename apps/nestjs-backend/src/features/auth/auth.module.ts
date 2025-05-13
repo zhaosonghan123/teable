@@ -15,6 +15,7 @@ import { SessionModule } from './session/session.module';
 import { SessionSerializer } from './session/session.serializer';
 import { SocialModule } from './social/social.module';
 import { AccessTokenStrategy } from './strategies/access-token.strategy';
+import { CasStrategy } from './strategies/cas.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { SessionStrategy } from './strategies/session.strategy';
 
@@ -46,6 +47,7 @@ import { SessionStrategy } from './strategies/session.strategy';
     SessionSerializer,
     SessionStoreService,
     AccessTokenStrategy,
+    CasStrategy,
     JwtStrategy,
   ],
   exports: [AuthService, AuthGuard],
