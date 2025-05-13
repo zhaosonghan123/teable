@@ -8,6 +8,7 @@ import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { ACCESS_TOKEN_STRATEGY_NAME, JWT_TOKEN_STRATEGY_NAME } from '../strategies/constant';
 @Injectable()
 export class AuthGuard extends PassportAuthGuard([
+  'cas',
   'session',
   ACCESS_TOKEN_STRATEGY_NAME,
   JWT_TOKEN_STRATEGY_NAME,
@@ -23,6 +24,10 @@ export class AuthGuard extends PassportAuthGuard([
   }
 
   async canActivate(context: ExecutionContext) {
+    // 打印请求头中 gaotu-cas-authorization字段
+    const casAuthorization = context.switchToHttp().getRequest().headers['gaotu-cas-authorization'];
+    this.logger.log(`casAuthorization: ${casAuthorization || null}`);
+
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
       context.getClass(),

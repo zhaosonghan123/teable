@@ -4,6 +4,7 @@ import { z } from '../zod';
 export enum CollaboratorType {
   Space = 'space',
   Base = 'base',
+  DifyApp = 'dify_app',
 }
 
 export enum PrincipalType {

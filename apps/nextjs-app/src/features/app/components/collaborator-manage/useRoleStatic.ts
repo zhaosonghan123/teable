@@ -14,22 +14,10 @@ export const useRoleStatic = (): IRoleStatic[] => {
         level: 1,
       },
       {
-        role: Role.Editor,
-        name: t('role.title.editor'),
-        description: t('role.description.editor'),
-        level: 2,
-      },
-      {
         role: Role.Commenter,
         name: t('role.title.commenter'),
         description: t('role.description.commenter'),
         level: 3,
-      },
-      {
-        role: Role.Viewer,
-        name: t('role.title.viewer'),
-        description: t('role.description.viewer'),
-        level: 4,
       },
       {
         role: Role.Owner,
