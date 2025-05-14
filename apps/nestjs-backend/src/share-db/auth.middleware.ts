@@ -6,10 +6,11 @@ export const authMiddleware = (shareDB: ShareDBClass) => {
   const runWithCls = async (context: ShareDBClass.middleware.QueryContext, callback: any) => {
     const cookie = context.agent.custom.cookie;
     const shareId = context.agent.custom.shareId;
+    const casHeader = context.agent.custom['gaotu-cas-authorization'];
     if (context.options) {
-      context.options = { ...context.options, cookie, shareId };
+      context.options = { ...context.options, cookie, shareId, casHeader };
     } else {
-      context.options = { cookie, shareId };
+      context.options = { cookie, shareId, casHeader };
     }
     callback();
   };
@@ -21,6 +22,8 @@ export const authMiddleware = (shareDB: ShareDBClass) => {
     }
     const cookie = context.req.headers.cookie;
     context.agent.custom.cookie = cookie;
+    context.agent.custom['gaotu-cas-authorization'] =
+      context.req.headers['gaotu-cas-authorization'];
 
     const newUrl = new url.URL(context.req.url, 'https://example.com');
     const shareId = newUrl.searchParams.get('shareId');

@@ -25,6 +25,7 @@ export interface IClsStore extends ClsStore {
   permissions: Action[];
   // for share db adapter
   cookie?: string;
+  gaotuCasAuthorization?: string;
   oldField?: IFieldVo;
   organization?: {
     id: string;

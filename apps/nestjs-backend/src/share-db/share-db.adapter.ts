@@ -110,6 +110,7 @@ export class ShareDbAdapter extends ShareDb.DB {
           ...this.cls.get(),
           cookie: options.cookie,
           shareViewId: options.shareId,
+          gaotuCasAuthorization: options.casHeader,
         },
         async () => {
           const [docType, collectionId] = collection.split('_');
@@ -215,6 +216,7 @@ export class ShareDbAdapter extends ShareDb.DB {
       {
         ...this.cls.get(),
         cookie: options.agentCustom.cookie,
+        gaotuCasAuthorization: options.agentCustom.casHeader,
         shareViewId: options.agentCustom.shareId,
       },
       async () => {

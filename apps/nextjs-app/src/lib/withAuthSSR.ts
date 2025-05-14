@@ -26,6 +26,8 @@ export default function withAuthSSR<P extends { [key: string]: any }, T extends 
     try {
       const ssrApi = new ssrClass();
       ssrApi.axios.defaults.headers['cookie'] = req.headers.cookie || '';
+      ssrApi.axios.defaults.headers['gaotu-cas-authorization'] =
+        req.headers['gaotu-cas-authorization'] || '';
       return await handler(context, ssrApi);
     } catch (e) {
       const error = e as IHttpError;
