@@ -153,6 +153,8 @@ export class SpaceService {
       id: generateSpaceId(),
       name: uniqName,
       createdBy: userId,
+      // 新增均为团队空间
+      spaceType: 'TEAM',
     });
   }
 
