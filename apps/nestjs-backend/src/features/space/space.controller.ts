@@ -9,6 +9,7 @@ import {
   Delete,
   Query,
   BadRequestException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { Role } from '@teable/core';
 import type {
@@ -197,6 +198,24 @@ export class SpaceController {
     ) {
       throw new BadRequestException('Cannot change the role of the only owner of the space');
     }
+
+    // 管理员才可以修改别人角色
+    const isOnwer = await this.collaboratorService.isOnwer(spaceId, CollaboratorType.Space);
+
+    if (!isOnwer) {
+      throw new ForbiddenException(
+        'You do not have permission to change the role of this collaborator'
+      );
+    }
+
+    // 判断协作角色是否合法
+    if (
+      updateSpaceCollaborateRo.role !== Role.Creator &&
+      updateSpaceCollaborateRo.role !== Role.Commenter
+    ) {
+      throw new BadRequestException('Invalid collaborator role');
+    }
+
     await this.collaboratorService.updateCollaborator({
       resourceId: spaceId,
       resourceType: CollaboratorType.Space,
@@ -217,6 +236,12 @@ export class SpaceController {
       )
     ) {
       throw new BadRequestException('Cannot delete the only owner of the space');
+    }
+
+    // 管理员才可以删除协作
+    const isOnwer = await this.collaboratorService.isOnwer(spaceId, CollaboratorType.Space);
+    if (!isOnwer) {
+      throw new ForbiddenException('You do not have permission to delete this collaborator');
     }
     await this.collaboratorService.deleteCollaborator({
       resourceId: spaceId,
