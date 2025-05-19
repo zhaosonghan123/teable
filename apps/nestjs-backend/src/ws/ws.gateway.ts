@@ -1,6 +1,8 @@
 import { Logger } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
 import type { OnGatewayConnection, OnGatewayDisconnect, OnGatewayInit } from '@nestjs/websockets';
 import { WebSocketGateway } from '@nestjs/websockets';
+import * as Sentry from '@sentry/node';
 import WebSocketJSONStream from '@teamwork/websocket-json-stream';
 import type { Request } from 'express';
 import type { Server } from 'ws';
@@ -9,6 +11,8 @@ import { ShareDbService } from '../share-db/share-db.service';
 @WebSocketGateway({ path: '/socket', perMessageDeflate: true })
 export class WsGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   private logger = new Logger(WsGateway.name);
+
+  private server!: Server;
 
   constructor(private readonly shareDb: ShareDbService) {}
 
@@ -22,6 +26,7 @@ export class WsGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayD
 
   afterInit(server: Server) {
     this.logger.log('WsGateway afterInit');
+    this.server = server;
     server.on('connection', async (webSocket, request: Request) => {
       try {
         this.logger.log('ws:on:connection');
@@ -32,6 +37,12 @@ export class WsGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayD
         webSocket.close();
       }
     });
+  }
+
+  @Cron(CronExpression.EVERY_MINUTE) // 每分钟执行一次，您可以根据需要调整频率
+  handleWebSocketConnectionsCron() {
+    const activeConnections = this.server?.clients.size || 0;
+    this.logger.log(`Current active WebSocket connections: ${activeConnections}`);
   }
 
   async onModuleDestroy() {
