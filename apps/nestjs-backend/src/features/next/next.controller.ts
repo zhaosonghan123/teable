@@ -8,6 +8,15 @@ import { NextService } from './next.service';
 export class NextController {
   constructor(private nextService: NextService) {}
 
+  // C端重定向
+  @ApiExcludeEndpoint()
+  @Public()
+  @Get('/consumer')
+  @Get('/consumer/workbench')
+  public redirectToConsumerApplication(@Res() res: express.Response) {
+    return res.redirect('/consumer/workbench/apps');
+  }
+
   @ApiExcludeEndpoint()
   @Public()
   @Get([
@@ -37,6 +46,7 @@ export class NextController {
     'developer/?*',
     'public/?*',
     'enterprise/?*',
+    'consumer/?*',
     'datasets/?*',
   ])
   public async home(@Req() req: express.Request, @Res() res: express.Response) {
