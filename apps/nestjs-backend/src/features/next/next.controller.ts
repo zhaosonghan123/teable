@@ -23,6 +23,7 @@ export class NextController {
     '402/?*',
     'space/?*',
     // dify start
+    'app/?*',
     'apps/?*',
     'datasets/?*',
     'pluggable/?*',
