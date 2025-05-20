@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/naming-convention */
+import { Logger } from '@nestjs/common';
 import Redis from 'ioredis';
 import type { Error } from 'sharedb';
 import { PubSub } from 'sharedb';
