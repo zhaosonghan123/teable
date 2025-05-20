@@ -45,7 +45,7 @@ export class LoggerModule {
                       {
                         target: 'pino-roll',
                         options: {
-                          file: 'app/log/app.log', // 所有日志
+                          file: '../../app/log/app.log', // 所有日志
                           frequency: 'daily', // 每天轮换
                           mkdir: true, // 如果目录不存在则创建
                         },
@@ -54,7 +54,7 @@ export class LoggerModule {
                       {
                         target: 'pino-roll',
                         options: {
-                          file: 'app/log/error.log', // 错误日志
+                          file: '../../app/log/error.log', // 错误日志
                           frequency: 'daily', // 每天轮换
                           mkdir: true, // 如果目录不存在则创建
                         },
