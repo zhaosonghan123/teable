@@ -1,6 +1,7 @@
 import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigType } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
+import type { Request } from 'express';
 import { ClsService } from 'nestjs-cls';
 import type { authConfig } from '../../../configs/auth.config';
 import { AuthConfig } from '../../../configs/auth.config';
@@ -22,7 +23,7 @@ export class SessionStrategy extends PassportStrategy(PassportSessionStrategy) {
   }
 
   async validate(payload: IPayloadUser, req: Request) {
-    const casHeader = req.headers['gaotu-cas-authorization'];
+    const casHeader = req.headers['gaotu-cas-authorization'] as string | undefined;
     if (!casHeader) {
       this.logger.log('没有走网关的接口：', req.url);
       return this.fail('cas 校验失败', 401);

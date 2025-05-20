@@ -18,6 +18,7 @@ import { AccessTokenStrategy } from './strategies/access-token.strategy';
 import { CasStrategy } from './strategies/cas.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { SessionStrategy } from './strategies/session.strategy';
+import { GaotuInternalStrategy } from './strategies/gaotu_internal.strategy';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { SessionStrategy } from './strategies/session.strategy';
     AccessTokenStrategy,
     CasStrategy,
     JwtStrategy,
+    GaotuInternalStrategy,
   ],
   exports: [AuthService, AuthGuard],
   controllers: [AuthController],
