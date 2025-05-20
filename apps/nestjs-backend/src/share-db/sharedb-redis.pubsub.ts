@@ -5,12 +5,19 @@ import { PubSub } from 'sharedb';
 
 const PUBLISH_SCRIPT = 'for i = 2, #ARGV do ' + 'redis.call("publish", ARGV[i], ARGV[1]) ' + 'end';
 
+// 是否启用 ShareDB Redis 订阅, 默认启用
+// 背景，在轻舟prod 环境，分开部署 socket 服务和正常 api 请求，这样长链接不会占用 api 请求的资源
+// 所以这里需要一个配置来控制是否启用 ShareDB Redis 订阅
+// 避免无效订阅，浪费资源
+// 由轻舟的启动参数设置，并在 qingzhou/entrypoint.sh 中读取
+const SHAREDB_REDIS_SUBSCRIBE_ENABLED = process.env.SHAREDB_REDIS_SUBSCRIBE_ENABLED !== 'false';
 // Redis pubsub driver for ShareDB.
 //
 // The redis driver requires two redis clients (a single redis client can't do
 // both pubsub and normal messaging). These clients will be created
 // automatically if you don't provide them.
 export class RedisPubSub extends PubSub {
+  private logger = new Logger(RedisPubSub.name);
   client: Redis;
   observer: Redis;
   _closing?: boolean;
@@ -24,7 +31,13 @@ export class RedisPubSub extends PubSub {
     // operations. Make an extra redis connection for subscribing with the same
     // options if not provided
     this.observer = new Redis(options.redisURI);
-    this.observer.on('message', this.handleMessage.bind(this));
+
+    if (SHAREDB_REDIS_SUBSCRIBE_ENABLED) {
+      this.logger.log('enabled the Redis subscribe adapter for ShareDB.');
+      this.observer.on('message', this.handleMessage.bind(this));
+    } else {
+      this.logger.log('disabled the Redis subscribe adapter for ShareDB.');
+    }
   }
 
   close(
