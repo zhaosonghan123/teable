@@ -67,7 +67,6 @@ export class UserService {
         id: generateSpaceId(),
         name: uniqName,
         createdBy: userId,
-        // 注册新增个人空间
         spaceType: 'PERSONAL',
       },
     });
