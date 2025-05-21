@@ -10,6 +10,7 @@ export const getSpaceVoSchema = z.object({
   id: z.string(),
   name: z.string(),
   role: roleSchema,
+  spaceType: z.enum(['PERSONAL', 'TEAM', 'ENTERPRISE']),
   organization: z
     .object({
       id: z.string(),
