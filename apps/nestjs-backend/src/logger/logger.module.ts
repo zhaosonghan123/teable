@@ -38,7 +38,34 @@ export class LoggerModule {
               return id;
             },
             transport:
-              process.env.NODE_ENV !== 'production' ? { target: 'pino-pretty' } : undefined,
+              process.env.NODE_ENV !== 'production'
+                ? { target: 'pino-pretty' }
+                : {
+                    targets: [
+                      {
+                        target: 'pino-roll',
+                        options: {
+                          file: '../../app/log/app.log', // 所有日志
+                          frequency: 'daily', // 每天轮换
+                          symlink: '../../app/log/app.log', // 创建软链接
+                          dateFormat: 'yyyy-MM-dd', // 日期格式
+                          mkdir: true, // 如果目录不存在则创建
+                        },
+                        level: level, // 从配置中获取的日志级别
+                      },
+                      {
+                        target: 'pino-roll',
+                        options: {
+                          file: '../../app/log/error.log', // 错误日志
+                          frequency: 'daily', // 每天轮换
+                          symlink: '../../app/log/error.log', // 创建软链接
+                          mkdir: true, // 如果目录不存在则创建
+                          dateFormat: 'yyyy-MM-dd', // 日期格式
+                        },
+                        level: 'error', // 只记录 error 及更高级别的日志
+                      },
+                    ],
+                  },
             formatters: {
               log(object) {
                 const span = trace.getSpan(context.active());
