@@ -38,7 +38,7 @@ export class LoggerModule {
               return id;
             },
             transport:
-              process.env.NODE_ENV !== 'development'
+              process.env.NODE_ENV !== 'production'
                 ? { target: 'pino-pretty' }
                 : {
                     targets: [
