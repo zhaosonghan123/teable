@@ -71,7 +71,8 @@ export class BaseSqlExecutorService {
     if (!this.hasPgReadAllDataRole) {
       return;
     }
-    this.db = await this.createConnection();
+    // 阿里云的 pg 不支持 grant pg_read_all_data
+    // this.db = await this.createConnection();
   }
 
   async onModuleDestroy() {
