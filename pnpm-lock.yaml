@@ -2094,6 +2094,9 @@ importers:
       zod-i18n-map:
         specifier: 2.27.0
         version: 2.27.0(i18next@23.10.1)(zod@3.22.4)
+      zod-to-openapi:
+        specifier: 0.2.1
+        version: 0.2.1(zod@3.22.4)
     devDependencies:
       '@types/lodash':
         specifier: 4.17.0
@@ -13741,6 +13744,9 @@ packages:
     resolution: {integrity: sha512-ZD6dgSZi0u1QCP55g8/2yS5hNJfIpgqsSGHLxxdOjvY7eIrXzj271FJEQw33VwsZ6RCtO/NOuhxa7GBWmEudyA==}
     hasBin: true
 
+  openapi3-ts@2.0.2:
+    resolution: {integrity: sha512-TxhYBMoqx9frXyOgnRHufjQfPXomTIHYKhSKJ6jHfj13kS8OEIhvmE8CTuQyKtjjWttAjX5DPxM1vmalEpo8Qw==}
+
   openapi3-ts@4.2.2:
     resolution: {integrity: sha512-+9g4actZKeb3czfi9gVQ4Br2Ju3KwhCAQJBNaKgye5KggqcBLIhFHH+nIkcm0BUX00TrAJl6dH4JWgM4G4JWrw==}
 
@@ -17619,6 +17625,12 @@ packages:
     resolution: {integrity: sha512-3h08nf3Vw3Wl3PK+q3ow/lIil81IT2Oa7YpQyUUDsEWbXveMesdfK1xBd2RhCkynwZndAxixji/7SYJJowr62w==}
     peerDependencies:
       zod: ^3.24.1
+
+  zod-to-openapi@0.2.1:
+    resolution: {integrity: sha512-F+3aAYcWcboNYXCmu4qqiZA1Cwwgxp06VF4DOeGE7l4cWdyxSABNBH8QSRGbC4ajSKU1h/prF+yQh7bQkYGVpw==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+    peerDependencies:
+      zod: ~3.5.1
 
   zod-validation-error@3.0.3:
     resolution: {integrity: sha512-cETTrcMq3Ze58vhdR0zD37uJm/694I6mAxcf/ei5bl89cC++fBNxrC2z8lkFze/8hVMPwrbtrwXHR2LB50fpHw==}
@@ -32289,6 +32301,10 @@ snapshots:
       undici: 5.28.4
       yargs-parser: 21.1.1
 
+  openapi3-ts@2.0.2:
+    dependencies:
+      yaml: 1.10.2
+
   openapi3-ts@4.2.2:
     dependencies:
       yaml: 2.6.1
@@ -36942,6 +36958,13 @@ snapshots:
 
   zod-to-json-schema@3.24.1(zod@3.22.4):
     dependencies:
+      zod: 3.22.4
+
+  zod-to-openapi@0.2.1(zod@3.22.4):
+    dependencies:
+      lodash: 4.17.21
+      openapi3-ts: 2.0.2
+      typescript: 4.9.5
       zod: 3.22.4
 
   zod-validation-error@3.0.3(zod@3.22.4):
