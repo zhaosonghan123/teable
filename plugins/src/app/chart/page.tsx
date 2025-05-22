@@ -47,7 +47,7 @@ export default async function Home(props: { searchParams: IPageParams }) {
         >
           <Hydrated
             searchParams={props.searchParams}
-            casAuthorization={casAuthorization}
+            casAuthorization={casAuthorization ?? ''}
             cookie={cookieStore.toString()}
           />
         </I18nProvider>
