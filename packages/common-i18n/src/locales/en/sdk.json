@@ -57,7 +57,18 @@
       "helperExample": "Example: ",
       "fieldValue": "Returns the value to the cells of the {{fieldName}} field.",
       "placeholder": "Enter an expression",
-      "placeholderForAI": "Enter an expression or press // to generate with AI"
+      "placeholderForAIPrompt": "Describe the formula you want to generate",
+      "editExpression": "Edit formula",
+      "generateExpressionByAI": "Generate formula by AI",
+      "inputPrompt": "Input instruction",
+      "generateExpression": "Generated formula",
+      "generatingByAI": "Generating formula by AI...",
+      "generatedExpressionTips": "After generating, click apply to quickly insert the formula",
+      "action": {
+        "generating": "Generating...",
+        "generate": "Generate",
+        "apply": "Apply"
+      }
     },
     "link": {
       "placeholder": "Select records to link",
@@ -145,6 +156,7 @@
         "daysAgo": "days ago",
         "daysFromNow": "days from now",
         "exactDate": "exact date",
+        "exactFormatDate": "exact date (formatted)",
         "currentWeek": "current week",
         "currentMonth": "current month",
         "currentYear": "current year",
@@ -172,7 +184,12 @@
     "short": "short",
     "medium": "medium",
     "tall": "tall",
-    "extraTall": "extraTall"
+    "extraTall": "extraTall",
+    "title": "Row height configuration"
+  },
+  "fieldNameConfig": {
+    "title": "Field name configuration",
+    "displayLines": "{{count}} lines"
   },
   "share": {
     "title": "share"

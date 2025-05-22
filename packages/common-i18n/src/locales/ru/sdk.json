@@ -55,7 +55,18 @@
       "helperExample": "Пример: ",
       "fieldValue": "Возвращает значение для поля {{fieldName}}.",
       "placeholder": "Введите формулу",
-      "placeholderForAI": "Введите формулу или введите // для генерации с помощью AI"
+      "placeholderForAIPrompt": "Опишите формулу, которую вы хотите сгенерировать",
+      "editExpression": "Редактировать формулу",
+      "generateExpressionByAI": "Сгенерировать формулу с помощью AI",
+      "inputPrompt": "Введите инструкцию",
+      "generateExpression": "Сгенерированная формула",
+      "generatingByAI": "Сгенерирование формулы с помощью AI...",
+      "generatedExpressionTips": "После генерации, нажмите на кнопку Применить, чтобы вставить формулу быстро",
+      "action": {
+        "generating": "Сгенерирование...",
+        "generate": "Сгенерировать",
+        "apply": "Применить"
+      }
     },
     "link": {
       "placeholder": "Выберите записи для ссылки",
@@ -142,6 +153,7 @@
         "daysAgo": "дней назад",
         "daysFromNow": "дней вперед",
         "exactDate": "точная дата",
+        "exactFormatDate": "точная дата (форматированная)",
         "pastWeek": "прошлая неделя",
         "pastMonth": "прошлый месяц",
         "pastYear": "прошлый год",
@@ -160,7 +172,12 @@
     "short": "низкий",
     "medium": "средний",
     "tall": "высокий",
-    "extraTall": "очень высокий"
+    "extraTall": "очень высокий",
+    "title": "Настройка высоты строки"
+  },
+  "fieldNameConfig": {
+    "title": "Настройка имени поля",
+    "displayLines": "{{count}} строк"
   },
   "share": {
     "title": "Поделиться"

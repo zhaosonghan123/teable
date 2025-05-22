@@ -54,7 +54,20 @@
       "guideSyntax": "Sözdizimi",
       "guideExample": "Örnek",
       "helperExample": "Örnek: ",
-      "fieldValue": "{{fieldName}} alanındaki hücrelerin değerini döndürür."
+      "fieldValue": "{{fieldName}} alanındaki hücrelerin değerini döndürür.",
+      "placeholder": "Bir ifade girin",
+      "placeholderForAIPrompt": "Oluşturmak istediğiniz formülü açıklayın",
+      "editExpression": "Formülü düzenle",
+      "generateExpressionByAI": "AI ile formül oluştur",
+      "inputPrompt": "Giriş komutu",
+      "generateExpression": "Oluşturulan formül",
+      "generatingByAI": "AI ile formül oluşturuluyor...",
+      "generatedExpressionTips": "Oluşturulan formülü uygulamak için Uygula düğmesine tıklayın",
+      "action": {
+        "generating": "Oluşturuluyor...",
+        "generate": "Oluştur",
+        "apply": "Uygula"
+      }
     },
     "link": {
       "placeholder": "Bağlanacak kayıtları seçin",
@@ -142,6 +155,7 @@
         "daysAgo": "gün önce",
         "daysFromNow": "gün sonra",
         "exactDate": "tam tarih",
+        "exactFormatDate": "tam tarih (biçimlendirildi)",
         "pastWeek": "geçen hafta",
         "pastMonth": "geçen ay",
         "pastYear": "geçen yıl",
@@ -160,7 +174,12 @@
     "short": "kısa",
     "medium": "orta",
     "tall": "uzun",
-    "extraTall": "çok uzun"
+    "extraTall": "çok uzun",
+    "title": "Satır yüksekliği yapılandırma"
+  },
+  "fieldNameConfig": {
+    "title": "Alan adı yapılandırma",
+    "displayLines": "{{count}} satır"
   },
   "share": {
     "title": "paylaş"
