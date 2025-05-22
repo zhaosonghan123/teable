@@ -87,6 +87,8 @@ export class S3Storage implements StorageAdapter {
       });
 
       const url = await getSignedUrl(
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-expect-error
         internal ? this.s3ClientPrivateNetwork : this.s3Client,
         command,
         {
@@ -113,7 +115,7 @@ export class S3Storage implements StorageAdapter {
   }
   async getObjectMeta(bucket: string, path: string): Promise<IObjectMeta> {
     const url = `/${bucket}/${path}`;
-    const command = new GetObjectCommand({
+    const command = new HeadObjectCommand({
       Bucket: bucket,
       Key: path,
     });
@@ -121,9 +123,8 @@ export class S3Storage implements StorageAdapter {
       ContentLength: size,
       ContentType: mimetype,
       ETag: hash,
-      Body: stream,
     } = await this.s3Client.send(command);
-    if (!size || !mimetype || !hash || !stream) {
+    if (!size || !mimetype || !hash) {
       throw new BadRequestException('Invalid object meta');
     }
     if (!mimetype?.startsWith('image/')) {
@@ -135,17 +136,31 @@ export class S3Storage implements StorageAdapter {
       };
     }
     const metaReader = sharp();
-    const sharpReader = (stream as Readable).pipe(metaReader);
-    const { width, height } = await sharpReader.metadata();
-
-    return {
-      hash,
-      url,
-      size,
-      mimetype,
-      width,
-      height,
-    };
+    const getObjectCommand = new GetObjectCommand({
+      Bucket: bucket,
+      Key: path,
+    });
+    const { Body } = await this.s3Client.send(getObjectCommand);
+    const stream = Body as Readable;
+    if (!stream) {
+      throw new BadRequestException('Invalid image stream');
+    }
+    try {
+      const sharpReader = stream.pipe(metaReader);
+      const { width, height } = await sharpReader.metadata();
+      return {
+        hash,
+        url,
+        size,
+        mimetype,
+        width,
+        height,
+      };
+    } catch (error) {
+      throw new BadRequestException(`Calculate image size failed: ${(error as Error).message}`);
+    } finally {
+      stream?.destroy();
+    }
   }
   async getPreviewUrl(
     bucket: string,
@@ -159,7 +174,9 @@ export class S3Storage implements StorageAdapter {
       ResponseContentDisposition: respHeaders?.['Content-Disposition'],
     });
 
-    return getSignedUrl(this.s3Client, command, {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    return getSignedUrl(this.s3ClientPrivateNetwork, command, {
       expiresIn: expiresIn ?? second(this.config.tokenExpireIn),
     });
   }

@@ -57,7 +57,18 @@
       "helperExample": "Beispiel: ",
       "fieldValue": "Gibt den Wert in den Zellen des Feldes {{fieldName}} zurück.",
       "placeholder": "Einen Ausdruck eingeben",
-      "placeholderForAI": "Geben Sie einen Ausdruck ein oder drücken Sie //, um mit AI zu generieren"
+      "placeholderForAIPrompt": "Beschreiben Sie die Formel, die Sie generieren möchten",
+      "editExpression": "Formel bearbeiten",
+      "generateExpressionByAI": "Formel mit AI generieren",
+      "inputPrompt": "Eingabeanweisung",
+      "generateExpression": "Generierte Formel",
+      "generatingByAI": "Formel mit AI generieren...",
+      "generatedExpressionTips": "Nach Generieren, klicken Sie auf Anwenden, um die Formel schnell einzufügen",
+      "action": {
+        "generating": "Generieren...",
+        "generate": "Generieren",
+        "apply": "Anwenden"
+      }
     },
     "link": {
       "placeholder": "Zu verknüpfende Datensätze auswählen",
@@ -145,6 +156,7 @@
         "daysAgo": "Tage her",
         "daysFromNow": "Tage ab jetzt",
         "exactDate": "exaktes Datum",
+        "exactFormatDate": "exaktes Datum (formatiert)",
         "currentWeek": "Aktuelle Woche",
         "currentMonth": "Aktueller Monat",
         "currentYear": "Aktuelles Jahr",
@@ -172,7 +184,12 @@
     "short": "kurz",
     "medium": "mittel",
     "tall": "groß",
-    "extraTall": "extra groß"
+    "extraTall": "extra groß",
+    "title": "Zeilenhöhenkonfiguration"
+  },
+  "fieldNameConfig": {
+    "title": "Feldname-Konfiguration",
+    "displayLines": "{{count}} Zeilen"
   },
   "share": {
     "title": "teilen"

@@ -32,6 +32,12 @@ export class OfficialPluginInitService implements OnModuleInit {
 
   // init official plugins
   async onModuleInit() {
+    if (process.env.NODE_ENV === 'development') {
+      // 在开发模式下，跳过初始化官方插件
+      // 因为开发、测试环境共享数据库，导致 插件的 url 会被本地覆盖为 https://localhost:3000/plugin/chart，导致在 test 环境无法访问插件
+      this.logger.log('Skip initializing official plugins in development mode');
+      return;
+    }
     const officialPlugins = [
       {
         ...chartConfig,

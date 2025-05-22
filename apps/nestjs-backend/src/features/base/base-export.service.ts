@@ -43,6 +43,7 @@ export class BaseExportService {
     'order',
     'lookupOptions',
     'isLookup',
+    'aiConfig',
     // for formula field
     'dbFieldType',
     'cellValueType',
@@ -159,7 +160,7 @@ export class BaseExportService {
     archive.pipe(passThrough);
 
     // 2. generate base structure json
-    const structure = await this.generateBaseStructJson({
+    const structure = await this.generateBaseStructConfig({
       baseRaw,
       tableRaws,
       fieldRaws,
@@ -231,7 +232,7 @@ export class BaseExportService {
     };
   }
 
-  async generateBaseStructJson({
+  async generateBaseStructConfig({
     baseRaw,
     tableRaws,
     fieldRaws,
@@ -262,7 +263,7 @@ export class BaseExportService {
       tables.push(tableObject);
     }
 
-    const plugins = await this.generatePluginJson(baseId);
+    const plugins = await this.generatePluginConfig(baseId);
 
     return {
       name: baseName,
@@ -720,6 +721,7 @@ export class BaseExportService {
       .map((field, index) => ({
         ...pick(field, BaseExportService.EXPORT_FIELD_COLUMNS),
         type: allowCrossBase ? field.type : FieldType.SingleLineText,
+        createdTime: createdTimeMap[field.id],
         order: fieldRaws[index].order,
       }));
 
@@ -753,7 +755,7 @@ export class BaseExportService {
     );
   }
 
-  async generatePluginJson(baseId: string) {
+  async generatePluginConfig(baseId: string) {
     const pluginJson = {} as IBaseJson['plugins'];
 
     pluginJson[PluginPosition.Dashboard] = await this.generateDashboard(baseId);
