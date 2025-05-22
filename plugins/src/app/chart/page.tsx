@@ -1,7 +1,7 @@
 import enSDkJson from '@teable/common-i18n/src/locales/en/sdk.json';
 import zhSDkJson from '@teable/common-i18n/src/locales/zh/sdk.json';
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { EnvProvider } from '../../components/EnvProvider';
 import { I18nProvider } from '../../components/I18nProvider';
 import { PageType } from '../../components/types';
@@ -32,6 +32,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function Home(props: { searchParams: IPageParams }) {
   const cookieStore = await cookies();
+  // 获取请求头中的gaotu-cas-authorization 字段
+  const headersList = headers();
+  const casAuthorization = headersList.get('gaotu-cas-authorization');
+  console.log('casAuthorization:', casAuthorization);
   return (
     <main className="flex h-screen flex-col items-center justify-center">
       <EnvProvider>
@@ -41,7 +45,11 @@ export default async function Home(props: { searchParams: IPageParams }) {
           defaultNS="common"
           pageType={PageType.Chart}
         >
-          <Hydrated searchParams={props.searchParams} cookie={cookieStore.toString()} />
+          <Hydrated
+            searchParams={props.searchParams}
+            casAuthorization={casAuthorization}
+            cookie={cookieStore.toString()}
+          />
         </I18nProvider>
       </EnvProvider>
     </main>
