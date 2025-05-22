@@ -14,8 +14,8 @@ import {
 import { PrismaInstrumentation } from '@prisma/instrumentation';
 
 process.env.OTEL_EXPORTER_OTLP_ENDPOINT
-  ? console.log('enabled tracing, endpoint:', process.env.OTEL_EXPORTER_OTLP_ENDPOINT)
-  : console.log('disabled tracing');
+  ? console.log('enabled otel tracing, endpoint:', process.env.OTEL_EXPORTER_OTLP_ENDPOINT)
+  : console.log('disabled otel tracing');
 
 const otelSDK = new NodeSDK({
   traceExporter: process.env.OTEL_EXPORTER_OTLP_ENDPOINT

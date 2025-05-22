@@ -87,6 +87,8 @@ export class S3Storage implements StorageAdapter {
       });
 
       const url = await getSignedUrl(
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-expect-error
         internal ? this.s3ClientPrivateNetwork : this.s3Client,
         command,
         {
@@ -172,7 +174,9 @@ export class S3Storage implements StorageAdapter {
       ResponseContentDisposition: respHeaders?.['Content-Disposition'],
     });
 
-    return getSignedUrl(this.s3Client, command, {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    return getSignedUrl(this.s3ClientPrivateNetwork, command, {
       expiresIn: expiresIn ?? second(this.config.tokenExpireIn),
     });
   }
