@@ -57,7 +57,18 @@
       "helperExample": "Приклад: ",
       "fieldValue": "Повертає значення до клітинок поля {{fieldName}}.",
       "placeholder": "Введіть вираз",
-      "placeholderForAI": "Введіть вираз або натисніть // для створення за допомогою ШІ"
+      "placeholderForAIPrompt": "Опишіть формулу, яку ви хочете створити",
+      "editExpression": "Редагувати формулу",
+      "generateExpressionByAI": "Створіть формулу за допомогою ШІ",
+      "inputPrompt": "Введіть інструкцію",
+      "generateExpression": "Створена формула",
+      "generatingByAI": "Створюється формула за допомогою ШІ...",
+      "generatedExpressionTips": "Після створення, натисніть на кнопку Примінити, щоб вставити формулу швидко",
+      "action": {
+        "generating": "Створюється...",
+        "generate": "Створити",
+        "apply": "Примінити"
+      }
     },
     "link": {
       "placeholder": "Виберіть записи для зв'язування",
@@ -145,6 +156,7 @@
         "daysAgo": "днів тому",
         "daysFromNow": "днів відтепер",
         "exactDate": "точна дата",
+        "exactFormatDate": "точна дата (форматована)",
         "currentWeek": "поточний тиждень",
         "currentMonth": "поточний місяць",
         "currentYear": "поточний рік",
@@ -172,7 +184,12 @@
     "short": "низький",
     "medium": "середній",
     "tall": "високий",
-    "extraTall": "дуже високий"
+    "extraTall": "дуже високий",
+    "title": "Настройка высоты строки"
+  },
+  "fieldNameConfig": {
+    "title": "Настройка имени поля",
+    "displayLines": "{{count}} строк"
   },
   "share": {
     "title": "поділитися"

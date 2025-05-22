@@ -71,7 +71,18 @@
       "helperExample": "示例：",
       "fieldValue": "返回 {{fieldName}} 字段的值.",
       "placeholder": "请输入公式",
-      "placeholderForAI": "请输入公式或输入以 // 开头的注释使用 AI 生成公式"
+      "placeholderForAIPrompt": "请描述你想生成的公式",
+      "editExpression": "编辑公式",
+      "generateExpressionByAI": "AI 生成公式",
+      "inputPrompt": "输入指令",
+      "generateExpression": "生成公式",
+      "generatingByAI": "AI 正在生成公式中...",
+      "generatedExpressionTips": "生成后，点击应用即可快速插入公式",
+      "action": {
+        "generating": "生成中...",
+        "generate": "生成",
+        "apply": "应用"
+      }
     },
     "link": {
       "placeholder": "选择要链接的记录",
@@ -159,6 +170,7 @@
         "daysAgo": "几天前",
         "daysFromNow": "几天后",
         "exactDate": "具体日期",
+        "exactFormatDate": "具体日期（格式化）",
         "currentWeek": "本周",
         "currentMonth": "本月",
         "currentYear": "今年",
@@ -186,7 +198,12 @@
     "short": "低",
     "medium": "中等",
     "tall": "高",
-    "extraTall": "超高"
+    "extraTall": "超高",
+    "title": "行高配置"
+  },
+  "fieldNameConfig": {
+    "title": "列名配置",
+    "displayLines": "{{count}} 行"
   },
   "share": {
     "title": "分享"

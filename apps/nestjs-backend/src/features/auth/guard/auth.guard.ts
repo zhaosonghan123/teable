@@ -4,7 +4,6 @@ import { Reflector } from '@nestjs/core';
 import { AuthGuard as PassportAuthGuard } from '@nestjs/passport';
 import { PrismaService } from '@teable/db-main-prisma';
 import { ClsService } from 'nestjs-cls';
-import { AUTH_SESSION_COOKIE_NAME } from '../../../const';
 import type { IClsStore } from '../../../types/cls';
 import { ENSURE_LOGIN } from '../decorators/ensure-login.decorator';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
@@ -44,11 +43,6 @@ export class AuthGuard extends PassportAuthGuard([
 
     if (isPublic) {
       return true;
-    }
-
-    const cookie = context.switchToHttp().getRequest().headers.cookie;
-    if (!cookie?.includes(AUTH_SESSION_COOKIE_NAME)) {
-      this.logger.log('Auth session cookie is not found in request cookies');
     }
 
     try {
