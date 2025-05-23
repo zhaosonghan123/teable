@@ -13,7 +13,7 @@ import { ACCESS_TOKEN_STRATEGY_NAME, JWT_TOKEN_STRATEGY_NAME } from '../strategi
 export class AuthGuard extends PassportAuthGuard([
   'cas',
   'session',
-  'gaotu_internal',
+  'gaotu-internal',
   ACCESS_TOKEN_STRATEGY_NAME,
   JWT_TOKEN_STRATEGY_NAME,
 ]) {

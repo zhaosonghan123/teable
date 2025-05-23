@@ -9,7 +9,7 @@ import type { IClsStore } from '../../../types/cls';
 import { pickUserMe } from '../utils';
 
 @Injectable()
-export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu_internal') {
+export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-internal') {
   constructor(
     private readonly prismaService: PrismaService,
     private readonly cls: ClsService<IClsStore>
