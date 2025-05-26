@@ -28,4 +28,6 @@ export interface IServerEnv {
   maxSearchFieldCount?: number;
 }
 
-export const EnvContext = React.createContext<IServerEnv>({});
+export const EnvContext = React.createContext<IServerEnv>({
+  publicOrigin: '',
+});

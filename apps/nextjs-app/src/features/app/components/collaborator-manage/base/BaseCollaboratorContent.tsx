@@ -40,9 +40,9 @@ export const BaseCollaboratorContent = (props: { baseId: string; role: IRole }) 
         total: response.data.total,
       };
     },
-    descriptionI18nKey: 'invite.base.desc',
-    spaceTitleI18nKey: 'invite.dialog.spaceTitle',
-    inviteLinkPermission: 'base|invite_link',
+    descriptionI18nKey: 'invite.base.desc_one' as const,
+    spaceTitleI18nKey: 'invite.base.baseTitle' as const,
+    inviteLinkPermission: 'base|invite_link' as const,
     InviteLinkComponent: BaseInviteLinkAdapter,
     CollaboratorsComponent: BaseCollaboratorsAdapter,
   };

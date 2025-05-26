@@ -1,5 +1,5 @@
 import type { QueryKey } from '@tanstack/react-query';
-import type { IRole } from '@teable/core';
+import type { Action, IRole } from '@teable/core';
 import type { IGetSpaceVo } from '@teable/openapi';
 import { CollaboratorType, getSpaceCollaboratorList, PrincipalType } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk';
@@ -44,9 +44,9 @@ export const SpaceCollaboratorModal: React.FC<ISpaceCollaboratorModal> = (props)
         total: response.data.total,
       };
     },
-    descriptionI18nKey: 'invite.dialog.desc',
-    spaceTitleI18nKey: 'invite.dialog.spaceTitle',
-    inviteLinkPermission: 'space|invite_link',
+    descriptionI18nKey: 'invite.dialog.desc' as const,
+    spaceTitleI18nKey: 'invite.dialog.spaceTitle' as const,
+    inviteLinkPermission: 'space|invite_link' as Action,
     InviteLinkComponent: SpaceInviteLinkAdapter,
     CollaboratorsComponent: SpaceCollaboratorsAdapter,
   };

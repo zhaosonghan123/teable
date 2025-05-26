@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { QueryKey } from '@tanstack/react-query';
-import type { IRole } from '@teable/core';
+import type { Action, IRole } from '@teable/core';
 import { hasPermission } from '@teable/core';
 import type { CollaboratorType } from '@teable/openapi';
 import { useSession } from '@teable/sdk';
@@ -26,10 +26,10 @@ interface CollaboratorConfig {
   queryKey: QueryKey;
   queryFn: (queryKey: QueryKey) => Promise<CollaboratorData>;
 
-  descriptionI18nKey: string;
-  spaceTitleI18nKey: string;
+  descriptionI18nKey: 'invite.dialog.desc' | 'invite.base.desc_one';
+  spaceTitleI18nKey: 'invite.dialog.spaceTitle' | 'invite.base.baseTitle';
 
-  inviteLinkPermission: string;
+  inviteLinkPermission: Action;
 
   InviteLinkComponent?: React.ComponentType<{ resourceId: string; role: IRole }>;
   CollaboratorsComponent: React.ComponentType<{ resourceId: string; role: IRole }>;
