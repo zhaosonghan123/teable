@@ -37,26 +37,29 @@ export class LoggerModule {
               res.setHeader(X_REQUEST_ID, id);
               return id;
             },
-            transport: {
-              targets: [
-                {
-                  target: 'pino/file',
-                  options: {
-                    destination: '../../app/log/app.log', // stdout - PM2 会捕获并写入 out_file
-                    mkdir: true,
+            transport:
+              process.env.NODE_ENV !== 'production'
+                ? { target: 'pino-pretty' }
+                : {
+                    targets: [
+                      {
+                        target: 'pino/file',
+                        options: {
+                          destination: '../../app/log/app.log', // stdout - PM2 会捕获并写入 out_file
+                          mkdir: true,
+                        },
+                        level: 'info', // info 及以下级别的日志
+                      },
+                      {
+                        target: 'pino/file',
+                        options: {
+                          destination: '../../app/log/error.log', // stderr - PM2 会捕获并写入 error_file
+                          mkdir: true,
+                        },
+                        level: 'error', // error 及以上级别的日志
+                      },
+                    ],
                   },
-                  level: 'info', // info 及以下级别的日志
-                },
-                {
-                  target: 'pino/file',
-                  options: {
-                    destination: '../../app/log/error.log', // stderr - PM2 会捕获并写入 error_file
-                    mkdir: true,
-                  },
-                  level: 'error', // error 及以上级别的日志
-                },
-              ],
-            },
             formatters: {
               log(object) {
                 const span = trace.getSpan(context.active());
