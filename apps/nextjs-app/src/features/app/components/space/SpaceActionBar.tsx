@@ -7,9 +7,9 @@ import { useTranslation } from 'next-i18next';
 import React from 'react';
 import { GUIDE_CREATE_BASE } from '@/components/Guide';
 import { spaceConfig } from '@/features/i18n/space.config';
+import { Registry } from '@/lib/registry';
 import { SpaceActionTrigger } from '../../blocks/space/component/SpaceActionTrigger';
 import { UploadPanelDialog } from '../../blocks/space/component/upload-panel';
-import { SpaceCollaboratorModalTrigger } from '../collaborator-manage/space/SpaceCollaboratorModalTrigger';
 import { CreateBaseModalTrigger } from './CreateBaseModal';
 
 interface ActionBarProps {
@@ -37,6 +37,9 @@ export const SpaceActionBar: React.FC<ActionBarProps> = (props) => {
 
   const { t } = useTranslation(spaceConfig.i18nNamespaces);
 
+  // 从registry获取企业版邀请组件
+  const InviteModal = Registry.get('InviteModal');
+
   return (
     <div className={className}>
       {hasPermission(space.role, 'base|create') && (
@@ -47,11 +50,11 @@ export const SpaceActionBar: React.FC<ActionBarProps> = (props) => {
         </CreateBaseModalTrigger>
       )}
       {!disallowSpaceInvitation && (
-        <SpaceCollaboratorModalTrigger space={space}>
+        <InviteModal space={space}>
           <Button variant={'outline'} size={buttonSize}>
             <UserPlus className="size-4" /> {t('space:action.invite')}
           </Button>
-        </SpaceCollaboratorModalTrigger>
+        </InviteModal>
       )}
 
       <SpaceActionTrigger

@@ -12,6 +12,7 @@ import { PrismaService } from '@teable/db-main-prisma';
 import type {
   ICreateIntegrationRo,
   ICreateSpaceRo,
+  IGetSpaceVo,
   IIntegrationItemVo,
   IUpdateIntegrationRo,
   IUpdateSpaceRo,
@@ -60,7 +61,7 @@ export class SpaceService {
   }
 
   async getSpaceById(spaceId: string) {
-    const space = await this.prismaService.space.findFirst({
+    const space = (await this.prismaService.space.findFirst({
       select: {
         id: true,
         name: true,
@@ -69,7 +70,7 @@ export class SpaceService {
         id: spaceId,
         deletedTime: null,
       },
-    });
+    })) as IGetSpaceVo;
     if (!space) {
       throw new NotFoundException('Space not found');
     }
@@ -97,15 +98,15 @@ export class SpaceService {
       },
     });
     const spaceIds = map(collaboratorSpaceList, 'resourceId') as string[];
-    const spaceList = await this.prismaService.space.findMany({
+    const spaceList = (await this.prismaService.space.findMany({
       where: {
         id: { in: spaceIds },
         deletedTime: null,
         isTemplate: null,
       },
-      select: { id: true, name: true },
+      select: { id: true, name: true, spaceType: true },
       orderBy: { createdTime: 'asc' },
-    });
+    })) as IGetSpaceVo[];
     const roleMap = collaboratorSpaceList.reduce(
       (acc, curr) => {
         if (
