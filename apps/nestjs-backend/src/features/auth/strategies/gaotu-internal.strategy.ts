@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { PrismaService } from '@teable/db-main-prisma';
 import type { Request } from 'express';
@@ -10,6 +10,7 @@ import { pickUserMe } from '../utils';
 
 @Injectable()
 export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-internal') {
+  private readonly logger = new Logger(GaotuInternalStrategy.name);
   constructor(
     private readonly prismaService: PrismaService,
     private readonly cls: ClsService<IClsStore>
@@ -18,7 +19,9 @@ export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-int
   }
   authenticate(req: Request) {
     const tokenEncode = req.headers?.['gaotu-internal-authorization'] as string | undefined;
+    this.logger.log('tokenEncode:' + tokenEncode);
     if (!tokenEncode) {
+      this.logger.log('tokenEncode is undefined');
       return this.fail(null, 401);
     }
     this.validate(req)
@@ -40,6 +43,7 @@ export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-int
     // 通过 gaotu-internal-authorization 头部传递 token
     const tokenEncode = req.headers['gaotu-internal-authorization'] as string | undefined;
     if (!tokenEncode) {
+      this.logger.log('tokenEncode is undefined');
       return false;
     }
 
@@ -49,16 +53,19 @@ export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-int
       process.env.BACKEND_JWT_SECRET as string
     ) as jwt.JwtPayload;
     if (!tokenDecode) {
+      this.logger.log('tokenEncode decode fail');
       return false;
     }
     if (tokenDecode.exp && tokenDecode.exp < Date.now() / 1000) {
       // throw new UnauthorizedException('Internal token expired');
+      this.logger.log('Internal token expired');
       return false;
     }
     const user = await this.prismaService.user.findUnique({
       where: { email: tokenDecode.name.toLowerCase() + '@gaotu.cn' },
     });
     if (!user) {
+      this.logger.log('User not found');
       // throw new UnauthorizedException('User not found');
       return false;
     }
