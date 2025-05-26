@@ -30,6 +30,7 @@ export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-int
         this.success(user);
       })
       .catch((err) => {
+        this.logger.log('Internal token validate fail:' + err);
         this.fail(err, 401);
       });
   }
