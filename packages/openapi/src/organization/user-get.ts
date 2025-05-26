@@ -11,12 +11,24 @@ export const getDepartmentUserRoSchema = z.object({
     .string()
     .transform((value) => value === 'true')
     .optional(),
-  skip: z.string().or(z.number()).transform(Number).pipe(z.number().min(0)).optional().openapi({
-    example: 0,
-  }),
-  take: z.string().or(z.number()).transform(Number).pipe(z.number().min(1)).optional().openapi({
-    example: 50,
-  }),
+  skip: z
+    .string()
+    .or(z.number())
+    .transform(Number)
+    .pipe(z.number().min(0))
+    .openapi({
+      example: 0,
+    })
+    .optional(),
+  take: z
+    .string()
+    .or(z.number())
+    .transform(Number)
+    .pipe(z.number().min(1))
+    .openapi({
+      example: 50,
+    })
+    .optional(),
   search: z.string().optional(),
 });
 
