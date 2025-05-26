@@ -8,19 +8,6 @@ import { NextService } from './next.service';
 export class NextController {
   constructor(private nextService: NextService) {}
 
-  // 根据域名重定向
-  @ApiExcludeEndpoint()
-  @Public()
-  @Get('/')
-  public redirectBasedOnDomain(@Req() req: express.Request, @Res() res: express.Response) {
-    const host = req.get('host');
-    if (host?.includes('os.com')) {
-      return res.redirect('/space');
-    } else if (host?.includes('localhost')) {
-      return res.redirect('/consumer/workbench/apps');
-    }
-  }
-
   // C端重定向
   @ApiExcludeEndpoint()
   @Public()
@@ -33,6 +20,7 @@ export class NextController {
   @ApiExcludeEndpoint()
   @Public()
   @Get([
+    '/',
     'favicon.ico',
     '_next/*',
     '__nextjs*',
@@ -63,6 +51,16 @@ export class NextController {
     'datasets/?*',
   ])
   public async home(@Req() req: express.Request, @Res() res: express.Response) {
+    // 只有访问根路径时才执行域名重定向
+    if (req.path === '/') {
+      const host = req.get('host');
+      if (host?.includes('os.com')) {
+        return res.redirect('/space');
+      } else if (host?.includes('localhost')) {
+        return res.redirect('/consumer/workbench/apps');
+      }
+    }
+
     await this.nextService.server.getRequestHandler()(req, res);
   }
 }
