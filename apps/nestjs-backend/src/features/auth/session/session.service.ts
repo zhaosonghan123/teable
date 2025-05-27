@@ -4,14 +4,17 @@ import { Injectable } from '@nestjs/common';
 export class SessionService {
   async signout(req: Express.Request) {
     await new Promise<void>((resolve, reject) => {
-      req.session.destroy(function (err) {
-        // cannot access session here
-        if (err) {
-          reject(err);
-          return;
-        }
+      if (req.session) {
+        req.session.destroy(function (err) {
+          if (err) {
+            reject(err);
+            return;
+          }
+          resolve();
+        });
+      } else {
         resolve();
-      });
+      }
     });
   }
 }
