@@ -4,7 +4,6 @@ import { Toaster as SoonerToaster } from '@teable/ui-lib/shadcn/ui/sonner';
 import { Toaster } from '@teable/ui-lib/shadcn/ui/toaster';
 import { useRouter } from 'next/router';
 import type { FC, PropsWithChildren } from 'react';
-import { PermissionProvider } from '@/features/permission/PermissionProvider';
 import type { IServerEnv } from './lib/server-env';
 import { EnvContext } from './lib/server-env';
 
@@ -27,11 +26,9 @@ export const AppProviders: FC<Props & { env: IServerEnv }> = (props) => {
     >
       <QueryClientProvider client={queryClient}>
         <EnvContext.Provider value={env}>
-          <PermissionProvider>
-            {children}
-            <Toaster />
-            <SoonerToaster />
-          </PermissionProvider>
+          {children}
+          <Toaster />
+          <SoonerToaster />
         </EnvContext.Provider>
       </QueryClientProvider>
     </ThemeProvider>
