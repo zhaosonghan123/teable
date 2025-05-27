@@ -1,8 +1,8 @@
-import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
+// import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
 import { LOCALES } from '@teable/core';
 import { z } from '../zod';
 
-extendZodWithOpenApi(z);
+// extendZodWithOpenApi(z);
 
 export type IPlugin18nJsonType = {
   [key: string]: string | IPlugin18nJsonType;
