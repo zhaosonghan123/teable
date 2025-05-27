@@ -32,7 +32,7 @@ export type IUserFieldOptions = z.infer<typeof userFieldOptionsSchema>;
 
 export const defaultUserFieldOptions: IUserFieldOptions = {
   isMultiple: false,
-  shouldNotify: true,
+  shouldNotify: false,
 };
 
 export class UserFieldCore extends UserAbstractCore {
