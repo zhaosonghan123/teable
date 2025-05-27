@@ -12,6 +12,12 @@ export enum PrincipalType {
   Department = 'department',
 }
 
+export enum SpaceType {
+  Personal = 'personal',
+  Team = 'team',
+  Business = 'business',
+}
+
 export const userCollaboratorItem = z.object({
   userId: z.string(),
   userName: z.string(),
