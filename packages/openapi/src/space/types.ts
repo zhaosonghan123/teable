@@ -13,9 +13,9 @@ export enum PrincipalType {
 }
 
 export enum SpaceType {
-  Personal = 'personal',
-  Team = 'team',
-  Business = 'business',
+  PERSONAL = 'PERSONAL',
+  TEAM = 'TEAM',
+  ENTERPRISE = 'ENTERPRISE',
 }
 
 export const userCollaboratorItem = z.object({
