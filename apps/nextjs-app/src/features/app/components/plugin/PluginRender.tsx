@@ -44,8 +44,9 @@ export const PluginRender = (props: IPluginRenderProps) => {
     };
     const connection = connectToChild<IChildBridgeMethods>({
       iframe: iframeRef.current,
-      timeout: 20000,
+      timeout: 40000,
       methods: methods as unknown as Methods,
+      debug: true,
     });
 
     connection.promise.then((child) => {
