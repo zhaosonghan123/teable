@@ -5,14 +5,19 @@ import { z } from '../zod';
 
 export const GET_DEPARTMENT_USER = '/organization/department-user';
 
+const getDepartmentUserRoSchemaValue = (min: number = 0, example: number = 0) => {
+  const base = z.string().or(z.number()).openapi({ example: example });
+  return base.transform(Number).pipe(z.number().min(min)).optional();
+};
+
 export const getDepartmentUserRoSchema = z.object({
   departmentId: z.string().optional(),
   includeChildrenDepartment: z
     .string()
     .transform((value) => value === 'true')
     .optional(),
-  skip: z.string().or(z.number()).transform(Number).pipe(z.number().min(0)).optional(),
-  take: z.string().or(z.number()).transform(Number).pipe(z.number().min(1)).optional(),
+  skip: getDepartmentUserRoSchemaValue(),
+  take: getDepartmentUserRoSchemaValue(1),
   search: z.string().optional(),
 });
 
