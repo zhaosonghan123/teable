@@ -37,10 +37,6 @@ export class GaotuInternalStrategy extends PassportStrategy(Strategy, 'gaotu-int
 
   async validate(req: Request) {
     // 只允许本地开发环境
-    const hostName = req.headers['host'] as string | undefined;
-    if (!hostName || !hostName.includes('localhost')) {
-      throw new UnauthorizedException('Not internal request');
-    }
     // 通过 gaotu-internal-authorization 头部传递 token
     const tokenEncode = req.headers['gaotu-internal-authorization'] as string | undefined;
     if (!tokenEncode) {
