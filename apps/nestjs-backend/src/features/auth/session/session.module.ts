@@ -15,6 +15,8 @@ export class SessionModule implements NestModule {
   constructor(private readonly sessionHandleService: SessionHandleService) {}
 
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(passport.initialize()).forRoutes('/api/*');
+    consumer
+      .apply(this.sessionHandleService.sessionMiddleware, passport.initialize())
+      .forRoutes('/api/*');
   }
 }
