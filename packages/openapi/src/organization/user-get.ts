@@ -1,7 +1,10 @@
+import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
 import type { RouteConfig } from '@asteasolutions/zod-to-openapi';
 import { axios } from '../axios';
 import { registerRoute } from '../utils';
 import { z } from '../zod';
+
+extendZodWithOpenApi(z);
 
 export const GET_DEPARTMENT_USER = '/organization/department-user';
 
