@@ -44,8 +44,9 @@ export class NextController {
     'chat/:token/?*',
     'chatbot/:token/?*',
     'workflow/:token/?*',
+    'tools/?*',
     // dify end
-    'auth/?*',
+    'auth/?*'
     'base/?*',
     'invite/?*',
     'share/?*',
