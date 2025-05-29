@@ -12,7 +12,7 @@ type Props = PropsWithChildren;
 export const AppProviders: FC<Props & { env: IServerEnv }> = (props) => {
   const { children, env } = props;
   const { query } = useRouter();
-  const theme = query.theme as string;
+  const theme = (query.theme || 'light') as string;
   const queryClient = new QueryClient();
 
   return (
