@@ -43,26 +43,20 @@ export class LoggerModule {
                 : {
                     targets: [
                       {
-                        target: 'pino-roll',
+                        target: 'pino/file',
                         options: {
-                          file: '../../app/log/app.log', // 所有日志
-                          frequency: 'daily', // 每天轮换
-                          symlink: '../../app/log/app.log', // 创建软链接
-                          dateFormat: 'yyyy-MM-dd', // 日期格式
-                          mkdir: true, // 如果目录不存在则创建
+                          destination: '../../app/log/app.log', // stdout - PM2 会捕获并写入 out_file
+                          mkdir: true,
                         },
-                        level: level, // 从配置中获取的日志级别
+                        level: 'info', // info 及以下级别的日志
                       },
                       {
-                        target: 'pino-roll',
+                        target: 'pino/file',
                         options: {
-                          file: '../../app/log/error.log', // 错误日志
-                          frequency: 'daily', // 每天轮换
-                          symlink: '../../app/log/error.log', // 创建软链接
-                          mkdir: true, // 如果目录不存在则创建
-                          dateFormat: 'yyyy-MM-dd', // 日期格式
+                          destination: '../../app/log/error.log', // stderr - PM2 会捕获并写入 error_file
+                          mkdir: true,
                         },
-                        level: 'error', // 只记录 error 及更高级别的日志
+                        level: 'error', // error 及以上级别的日志
                       },
                     ],
                   },
