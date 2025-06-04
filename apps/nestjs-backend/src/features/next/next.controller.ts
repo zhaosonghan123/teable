@@ -36,6 +36,7 @@ export class NextController {
     'app/?*',
     'apps/?*',
     'datasets/?*',
+    'datasets/create',
     'datasets/:datasetId/?*',
     'datasets/:datasetId/documents/:documentId',
     'pluggable/?*',
