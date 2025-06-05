@@ -63,7 +63,7 @@ export class NextController {
     if (req.path === '/') {
       const host = req.get('host');
       if (host?.includes('os.com')) {
-        return res.redirect('/space');
+        return res.redirect('/apps');
       } else if (host?.includes('localhost')) {
         return res.redirect('/consumer/workbench/apps');
       }
