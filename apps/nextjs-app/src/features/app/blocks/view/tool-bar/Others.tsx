@@ -12,9 +12,11 @@ import { ToolBarButton } from './ToolBarButton';
 const OthersList = ({
   classNames,
   className,
+  showApi = false,
 }: {
   classNames?: { textClassName?: string; buttonClassName?: string };
   className?: string;
+  showApi?: boolean;
 }) => {
   const permission = useTablePermission();
   const { t } = useTranslation('table');
@@ -38,58 +40,60 @@ const OthersList = ({
           </ToolBarButton>
         )}
       </SharePopover>
-      <Popover>
-        <PopoverTrigger asChild>
-          <ToolBarButton
-            text="API"
-            className={cn(GUIDE_API_BUTTON, buttonClassName)}
-            textClassName={textClassName}
-          >
-            <Code2 className="size-4" />
-          </ToolBarButton>
-        </PopoverTrigger>
-        <PopoverContent side="bottom" align="start" className="w-48 p-0">
-          <Button
-            variant={'ghost'}
-            size={'xs'}
-            className="w-full justify-start font-normal"
-            asChild
-          >
-            <Link
-              href={{
-                pathname: '/developer/tool/query-builder',
-                query: { baseId, tableId },
-              }}
-              target="_blank"
+      {showApi && (
+        <Popover>
+          <PopoverTrigger asChild>
+            <ToolBarButton
+              text="API"
+              className={cn(GUIDE_API_BUTTON, buttonClassName)}
+              textClassName={textClassName}
             >
               <Code2 className="size-4" />
-              {t('toolbar.others.api.restfulApi')}
-            </Link>
-          </Button>
-          <Button
-            variant={'ghost'}
-            size={'xs'}
-            className="w-full justify-start font-normal"
-            asChild
-          >
-            <Link
-              href={{
-                pathname: '/base/[baseId]/design',
-                query: { baseId, tableId },
-              }}
+            </ToolBarButton>
+          </PopoverTrigger>
+          <PopoverContent side="bottom" align="start" className="w-48 p-0">
+            <Button
+              variant={'ghost'}
+              size={'xs'}
+              className="w-full justify-start font-normal"
+              asChild
             >
-              <Database className="pr-1 text-lg" />
-              {t('toolbar.others.api.databaseConnection')}
-            </Link>
-          </Button>
-        </PopoverContent>
-      </Popover>
+              <Link
+                href={{
+                  pathname: '/developer/tool/query-builder',
+                  query: { baseId, tableId },
+                }}
+                target="_blank"
+              >
+                <Code2 className="size-4" />
+                {t('toolbar.others.api.restfulApi')}
+              </Link>
+            </Button>
+            <Button
+              variant={'ghost'}
+              size={'xs'}
+              className="w-full justify-start font-normal"
+              asChild
+            >
+              <Link
+                href={{
+                  pathname: '/base/[baseId]/design',
+                  query: { baseId, tableId },
+                }}
+              >
+                <Database className="pr-1 text-lg" />
+                {t('toolbar.others.api.databaseConnection')}
+              </Link>
+            </Button>
+          </PopoverContent>
+        </Popover>
+      )}
       <PersonalViewSwitch textClassName={textClassName} buttonClassName={buttonClassName} />
     </div>
   );
 };
 
-const OthersMenu = ({ className }: { className?: string }) => {
+const OthersMenu = ({ className, showApi = false }: { className?: string; showApi?: boolean }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -105,21 +109,23 @@ const OthersMenu = ({ className }: { className?: string }) => {
         <OthersList
           className="flex flex-col"
           classNames={{ textClassName: 'inline', buttonClassName: 'justify-start rounded-none' }}
+          showApi={showApi}
         />
       </PopoverContent>
     </Popover>
   );
 };
 
-export const Others: React.FC = () => {
+export const Others: React.FC<{ showApi?: boolean }> = ({ showApi = false }) => {
   return (
     <div className="flex flex-1 justify-end @container/toolbar-others md:gap-1">
       <SearchButton />
       <OthersList
         className="hidden @md/toolbar:flex"
         classNames={{ textClassName: '@[300px]/toolbar-others:inline' }}
+        showApi={showApi}
       />
-      <OthersMenu className="@md/toolbar:hidden" />
+      <OthersMenu className="@md/toolbar:hidden" showApi={showApi} />
     </div>
   );
 };
