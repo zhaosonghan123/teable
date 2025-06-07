@@ -33,6 +33,7 @@ export class NextController {
     'space/?*',
     'space-management/?*',
     // dify start
+    'vs/*',
     'app/?*',
     'apps/?*',
     'datasets/?*',
