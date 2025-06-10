@@ -12,9 +12,8 @@ export class NextController {
   @ApiExcludeEndpoint()
   @Public()
   @Get('/consumer')
-  @Get('/consumer/workbench')
   public redirectToConsumerApplication(@Res() res: express.Response) {
-    return res.redirect('/consumer/workbench/apps');
+    return res.redirect('/consumer/apps');
   }
 
   @ApiExcludeEndpoint()
@@ -60,16 +59,6 @@ export class NextController {
     'datasets/?*',
   ])
   public async home(@Req() req: express.Request, @Res() res: express.Response) {
-    // 只有访问根路径时才执行域名重定向
-    if (req.path === '/') {
-      const host = req.get('host');
-      if (host?.includes('os.com')) {
-        return res.redirect('/apps');
-      } else if (host?.includes('localhost')) {
-        return res.redirect('/consumer/workbench/apps');
-      }
-    }
-
     await this.nextService.server.getRequestHandler()(req, res);
   }
 }
