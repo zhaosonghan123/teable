@@ -33,8 +33,7 @@ export const BaseSidebarHeaderLeft = () => {
     mutationFn: deleteBase,
     onSuccess: () => {
       router.push({
-        pathname: '/space/[spaceId]',
-        query: { spaceId: base.spaceId },
+        pathname: '/consumer/teable',
       });
     },
   });
@@ -59,16 +58,19 @@ export const BaseSidebarHeaderLeft = () => {
   const hasMovePermission = hasPermission(base.role, 'space|create');
 
   const backSpace = () => {
-    if (base.collaboratorType === CollaboratorType.Base) {
-      router.push({
-        pathname: '/space/shared-base',
-      });
-    } else {
-      router.push({
-        pathname: '/space/[spaceId]',
-        query: { spaceId: base.spaceId },
-      });
-    }
+    router.push({
+      pathname: '/consumer/teable',
+    });
+    // if (base.collaboratorType === CollaboratorType.Base) {
+    //   router.push({
+    //     pathname: '/space/shared-base',
+    //   });
+    // } else {
+    //   router.push({
+    //     pathname: '/space/[spaceId]',
+    //     query: { spaceId: base.spaceId },
+    //   });
+    // }
   };
 
   return (
