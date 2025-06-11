@@ -177,7 +177,9 @@ export class S3Storage implements StorageAdapter {
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-expect-error
     return getSignedUrl(this.s3ClientPrivateNetwork, command, {
-      expiresIn: expiresIn ?? second(this.config.tokenExpireIn),
+      expiresIn: expiresIn
+        ? Math.min(second(this.config.tokenExpireIn), expiresIn)
+        : second(this.config.tokenExpireIn),
     });
   }
   uploadFileWidthPath(
