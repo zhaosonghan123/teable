@@ -1,6 +1,6 @@
 import type { IGetSpaceVo } from '@teable/openapi';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@teable/ui-lib';
 import { useTranslation } from 'next-i18next';
-import { CollaboratorModalTrigger } from '../components/CollaboratorModalTrigger';
 import { SpaceCollaboratorModal } from './SpaceCollaboratorModal';
 
 interface ISpaceCollaboratorModalTrigger {
@@ -12,13 +12,17 @@ export const SpaceCollaboratorModalTrigger: React.FC<
 > = (props) => {
   const { children, space } = props;
   const { t } = useTranslation('common');
+  const { name } = space;
 
   return (
-    <CollaboratorModalTrigger
-      trigger={children}
-      title={t('invite.dialog.title', { spaceName: space.name })}
-    >
-      <SpaceCollaboratorModal space={space} />
-    </CollaboratorModalTrigger>
+    <Dialog>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent className="flex h-[90%] max-w-3xl flex-col">
+        <DialogHeader>
+          <DialogTitle>{t('invite.dialog.title', { spaceName: name })}</DialogTitle>
+        </DialogHeader>
+        <SpaceCollaboratorModal space={space} />
+      </DialogContent>
+    </Dialog>
   );
 };
