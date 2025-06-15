@@ -4,9 +4,9 @@ import { CollaboratorType, getBaseCollaboratorList } from '@teable/openapi';
 import { ReactQueryKeys, useSession } from '@teable/sdk';
 import { Trans, useTranslation } from 'next-i18next';
 import { CollaboratorAdd } from '../components/CollaboratorAdd';
-import { BaseCollaborators } from './BaseCollaborators';
 import { BaseInvite } from './BaseInvite';
 import { BaseInviteLink } from './BaseInviteLink';
+import { BaseCollaborators } from './GaotuBaseCollaborators';
 
 export const BaseCollaboratorContent = (props: { baseId: string; role: IRole }) => {
   const { baseId, role } = props;

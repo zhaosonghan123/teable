@@ -178,6 +178,22 @@ const RightList = ({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      {/* Gaotu 需要可编辑或可管理 */}
+      {(base.role === 'creator' || base.role === 'owner') && (
+        <BaseCollaboratorModalTrigger
+          base={{
+            name: base.name,
+            role: base.role,
+            id: base.id,
+          }}
+        >
+          <Button variant="default" size="xs" className="flex">
+            <UserPlus className="size-4" />{' '}
+            <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
+          </Button>
+        </BaseCollaboratorModalTrigger>
+      )}
+      {/* 
       <BaseCollaboratorModalTrigger
         base={{
           name: base.name,
@@ -190,6 +206,7 @@ const RightList = ({
           <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
         </Button>
       </BaseCollaboratorModalTrigger>
+      */}
 
       {hasTableHistoryPermission && (
         <Dialog open={isHistoryDialogOpen} onOpenChange={setHistoryDialogOpen}>
