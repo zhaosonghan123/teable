@@ -70,12 +70,6 @@ export const BaseCollaborators = (props: { baseId: string; role: IRole }) => {
 
   const filteredRoleStatic = useFilteredRoleStatic(userRole);
 
-  const canManageRole = (managerRole: IRole, targetRole: IRole) => {
-    return (
-      managerRole === targetRole || RoleLevel.indexOf(managerRole) < RoleLevel.indexOf(targetRole)
-    );
-  };
-
   return (
     <CollaboratorList
       onSearch={setSearch}
