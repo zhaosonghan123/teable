@@ -216,7 +216,9 @@ export class ShareDbAdapter extends ShareDb.DB {
       {
         ...this.cls.get(),
         cookie: options.agentCustom.cookie,
-        gaotuCasAuthorization: options.agentCustom.casHeader,
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        gaotuCasAuthorization:
+          options.agentCustom.casHeader || options.agentCustom['gaotu-cas-authorization'],
         shareViewId: options.agentCustom.shareId,
       },
       async () => {

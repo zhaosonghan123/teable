@@ -24,8 +24,9 @@ export class SessionStrategy extends PassportStrategy(PassportSessionStrategy) {
 
   async validate(payload: IPayloadUser, req: Request) {
     const casHeader = req.headers['gaotu-cas-authorization'] as string | undefined;
-    if (!casHeader) {
+    if (!casHeader && req.hostname !== 'localhost') {
       this.logger.log('没有走网关的接口：', req.url);
+      this.logger.log('没有走网关的接口：', req.hostname);
       return this.fail('cas 校验失败', 401);
     }
     const user = await this.userService.getUserById(payload.id);

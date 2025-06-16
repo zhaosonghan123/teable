@@ -6,6 +6,7 @@ export const authMiddleware = (shareDB: ShareDBClass) => {
   const runWithCls = async (context: ShareDBClass.middleware.QueryContext, callback: any) => {
     const cookie = context.agent.custom.cookie;
     const shareId = context.agent.custom.shareId;
+    // eslint-disable-next-line sonarjs/no-duplicate-string
     const casHeader = context.agent.custom['gaotu-cas-authorization'];
     if (context.options) {
       context.options = { ...context.options, cookie, shareId, casHeader };

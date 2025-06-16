@@ -42,10 +42,13 @@ export class RecordReadonlyServiceAdapter
     const url = shareId
       ? `/share/${shareId}/socket/record/snapshot-bulk`
       : `/table/${tableId}/record/socket/snapshot-bulk`;
+    console.log('gaotuCasAuthorization', this.cls.get('gaotuCasAuthorization'));
     return this.axios
       .get(url, {
         headers: {
           cookie: this.cls.get('cookie'),
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          'gaotu-cas-authorization': this.cls.get('gaotuCasAuthorization'),
         },
         params: {
           ids: recordIds,

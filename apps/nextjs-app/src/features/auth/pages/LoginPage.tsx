@@ -23,7 +23,13 @@ export const LoginPage = (props: { children?: React.ReactNode | React.ReactNode[
   const { brandName } = useBrand();
   const router = useRouter();
   useAutoFavicon();
-  const redirect = decodeURIComponent((router.query.redirect as string) || '');
+
+  const os_redirect = window.sessionStorage.getItem('os_redirect');
+  let os_redirect_path = '';
+  if (os_redirect) {
+    os_redirect_path = new URL(os_redirect).pathname;
+  }
+  const redirect = os_redirect_path || decodeURIComponent((router.query.redirect as string) || '');
   const signType = router.pathname.endsWith('/signup') ? 'signup' : 'signin';
   const { passwordLoginDisabled } = useEnv();
   const disallowSignUp = useDisallowSignUp();
