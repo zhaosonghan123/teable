@@ -28,8 +28,11 @@ interface InviteModalProps {
   children?: React.ReactNode;
 }
 
+interface NewSystemNotificationModalProps {}
+
 export interface IEntityMap {
   InviteModal: React.ComponentType<InviteModalProps>;
+  NewSystemNotificationModal: React.ComponentType<NewSystemNotificationModalProps>;
 }
 
 export const Registry = new InternalRegistry<IEntityMap>();
