@@ -31,6 +31,7 @@ export class NextController {
     '402/?*',
     'space/?*',
     'space-management/?*',
+    'teable-management/?*',
     // dify start
     'vs/*',
     'app/?*',
