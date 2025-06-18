@@ -1,5 +1,3 @@
-import type { IRole } from '@teable/core';
-import type { IGetSpaceVo } from '@teable/openapi';
 import type React from 'react';
 
 class InternalRegistry<Entities extends IEntityMap> {
@@ -21,17 +19,9 @@ class InternalRegistry<Entities extends IEntityMap> {
   }
 }
 
-interface InviteModalProps {
-  space?: IGetSpaceVo;
-  baseId?: string;
-  role?: IRole;
-  children?: React.ReactNode;
-}
-
 interface NewSystemNotificationModalProps {}
 
 export interface IEntityMap {
-  InviteModal: React.ComponentType<InviteModalProps>;
   NewSystemNotificationModal: React.ComponentType<NewSystemNotificationModalProps>;
 }
 
