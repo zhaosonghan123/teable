@@ -7,17 +7,15 @@ import { Button } from '@teable/ui-lib/shadcn';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { Collaborators } from '@/features/app/components/collaborator-manage/space/Collaborators';
+import { SpaceCollaboratorModalTrigger } from '@/features/app/components/collaborator-manage/space/SpaceCollaboratorModalTrigger';
 import { SpaceSettingContainer } from '@/features/app/components/SpaceSettingContainer';
 import { spaceConfig } from '@/features/i18n/space.config';
-import { Registry } from '@/lib/registry';
 
 export const CollaboratorPage = () => {
   const router = useRouter();
   const isHydrated = useIsHydrated();
   const { t } = useTranslation(spaceConfig.i18nNamespaces);
   const spaceId = router.query.spaceId as string;
-
-  const InviteModal = Registry.get('InviteModal');
 
   const { data: space } = useQuery({
     queryKey: ReactQueryKeys.space(spaceId),
@@ -36,11 +34,11 @@ export const CollaboratorPage = () => {
             role={space.role}
             collaboratorQuery={{ includeBase: true }}
           >
-            <InviteModal space={space}>
+            <SpaceCollaboratorModalTrigger space={space}>
               <Button size="sm">
                 <UserPlus className="size-4" /> {t('space:action.invite')}
               </Button>
-            </InviteModal>
+            </SpaceCollaboratorModalTrigger>
           </Collaborators>
         </div>
       )}

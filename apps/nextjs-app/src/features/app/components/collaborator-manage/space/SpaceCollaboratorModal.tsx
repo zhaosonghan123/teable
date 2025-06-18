@@ -43,18 +43,16 @@ export const SpaceCollaboratorModal: React.FC<ISpaceCollaboratorModal> = (props)
         {hasPermission(role, 'space|invite_link') && (
           <SpaceInviteLink spaceId={spaceId} role={role} />
         )} */}
-        {organization && (
-          <CollaboratorAdd
-            currentRole={role}
-            resourceId={spaceId}
-            resourceType={CollaboratorType.Space}
-            onConfirm={() => {
-              queryClient.invalidateQueries({
-                queryKey: ReactQueryKeys.spaceCollaboratorList(spaceId),
-              });
-            }}
-          />
-        )}
+        <CollaboratorAdd
+          currentRole={role}
+          resourceId={spaceId}
+          resourceType={CollaboratorType.Space}
+          onConfirm={() => {
+            queryClient.invalidateQueries({
+              queryKey: ReactQueryKeys.spaceCollaboratorList(spaceId),
+            });
+          }}
+        />
         <div className="w-full">
           <div className="mb-3 text-sm text-muted-foreground">{t('invite.dialog.spaceTitle')}</div>
           <Collaborators spaceId={spaceId} role={role} />
