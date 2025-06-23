@@ -69,7 +69,7 @@ export const getServerSideProps: GetServerSideProps = withEnv(
 Space.getLayout = function getLayout(page: ReactElement, pageProps) {
   return (
     <SpaceLayout {...pageProps}>
-      <NewSystemNotificationModal />
+      {/* <NewSystemNotificationModal /> */}
       {page}
     </SpaceLayout>
   );
