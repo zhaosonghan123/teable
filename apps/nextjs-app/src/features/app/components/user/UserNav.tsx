@@ -31,6 +31,7 @@ export const UserNav: React.FC<React.PropsWithChildren> = (props) => {
   const isCloud = useIsCloud();
 
   const loginOutClick = async () => {
+    window.sessionStorage.setItem('os_redirect', window.location.href);
     await loginOut();
     if (env.gaotuAuthEnabled) {
       router.push('/gateway-api/ac/logout');
