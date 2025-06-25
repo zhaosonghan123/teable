@@ -29,6 +29,9 @@ export class SessionStrategy extends PassportStrategy(PassportSessionStrategy) {
       this.logger.log('没有走网关的接口：', req.hostname);
       return this.fail('cas 校验失败', 401);
     }
+    if (!casHeader && req.url.includes('/auth/user/me')) {
+      return this.fail('cas 校验失败', 401);
+    }
     const user = await this.userService.getUserById(payload.id);
     if (!user) {
       throw new UnauthorizedException();
