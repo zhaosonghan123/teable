@@ -105,7 +105,8 @@ export const DepartmentSelector = forwardRef<IDepartmentSelectorRef, IDepartment
             <SearchInput
               className="w-full"
               search={search}
-              placeholder={t('memberSelector.departmentSelectorSearchPlaceholder')}
+              // placeholder={t('memberSelector.departmentSelectorSearchPlaceholder')}
+              placeholder="搜索部门..."
               onSearch={setSearch}
             />
             <Breadcrumb className="border-b bg-background px-4 pb-2">
@@ -143,7 +144,8 @@ export const DepartmentSelector = forwardRef<IDepartmentSelectorRef, IDepartment
               <div className="space-y-2 px-4">
                 {departments?.length === 0 && !isLoading && (
                   <div className="py-4 text-center text-sm text-muted-foreground">
-                    {t('memberSelector.emptyDepartment')}
+                    {/* {t('memberSelector.emptyDepartment')} */}
+                    暂无部门
                   </div>
                 )}
                 <>
