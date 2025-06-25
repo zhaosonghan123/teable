@@ -36,7 +36,7 @@ export class ConfigModule {
       load: configurations,
       envFilePath: [
         '.env.development.local',
-        // '.env.development',
+        '.env.development',
         `.env.${process.env.RUNTIME_ENV}`,
         '.env',
       ].map((str) => {
