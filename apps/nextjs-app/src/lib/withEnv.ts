@@ -30,7 +30,7 @@ export default function withEnv<P extends { [key: string]: any }>(
         umamiWebSiteId: process.env.UMAMI_WEBSITE_ID,
         sentryDsn: process.env.SENTRY_DSN,
         socialAuthProviders: process.env.SOCIAL_AUTH_PROVIDERS?.split(','),
-        storagePrefix: process.env.STORAGE_PREFIX,
+        storagePrefix: process.env.STORAGE_PREFIX ?? process.env.PUBLIC_ORIGIN,
         publicOrigin: process.env.PUBLIC_ORIGIN,
         gaotuAuthEnabled: process.env.GAOTU_AUTH_ENABLED === 'true' ? true : undefined,
         passwordLoginDisabled: process.env.PASSWORD_LOGIN_DISABLED === 'true' ? true : undefined,
