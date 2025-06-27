@@ -26,11 +26,12 @@ export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
       <Button
         variant="ghost"
         size="xs"
-        className={cn('flex relative', buttonClassName)}
+        className={cn('w-full flex justify-normal relative', buttonClassName)}
         onClick={toggleChatPanel}
         disabled={!chatEnabled}
       >
         <MagicAi className="size-4 text-orange-500" />
+        AI对话
       </Button>
     </TooltipWrapper>
   );

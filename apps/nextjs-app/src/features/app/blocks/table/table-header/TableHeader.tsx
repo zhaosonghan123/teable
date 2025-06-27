@@ -166,7 +166,6 @@ const RightList = ({
             <DropdownMenuItem asChild>
               <span className="ml-[-10px] flex">
                 <ChatTriggerButton buttonClassName={buttonClassName} />
-                AI对话
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
