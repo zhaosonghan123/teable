@@ -16,7 +16,7 @@ import React, { useMemo } from 'react';
 import { CollaboratorItem } from '../components/CollaboratorItem';
 import { CollaboratorList } from '../components/CollaboratorList';
 import { RoleSelect } from '../components/RoleSelect';
-import { useFilteredRoleStatic } from './useFilteredRoleStatic';
+import { useRoleStatic } from '../useRoleStatic';
 
 const MEMBERS_PER_PAGE = 50;
 
@@ -68,7 +68,7 @@ export const BaseCollaborators = (props: { baseId: string; role: IRole }) => {
     },
   });
 
-  const filteredRoleStatic = useFilteredRoleStatic(userRole);
+  const roleStatic = useRoleStatic();
 
   return (
     <CollaboratorList
@@ -122,7 +122,7 @@ export const BaseCollaborators = (props: { baseId: string; role: IRole }) => {
             <RoleSelect
               className="mx-1"
               value={role}
-              options={filteredRoleStatic}
+              options={roleStatic}
               disabled={
                 resourceType === CollaboratorType.Space || updateCollaboratorLoading || !canOperator
               }

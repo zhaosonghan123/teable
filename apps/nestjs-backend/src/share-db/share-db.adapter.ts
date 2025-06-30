@@ -111,6 +111,10 @@ export class ShareDbAdapter extends ShareDb.DB {
           cookie: options.cookie,
           shareViewId: options.shareId,
           gaotuCasAuthorization: options.casHeader,
+          // gaotuCasAuthorization:
+          //   options.casHeader ||
+          //   options.agentCustom.casHeader ||
+          //   options.agentCustom['gaotu-cas-authorization'],
         },
         async () => {
           const [docType, collectionId] = collection.split('_');
