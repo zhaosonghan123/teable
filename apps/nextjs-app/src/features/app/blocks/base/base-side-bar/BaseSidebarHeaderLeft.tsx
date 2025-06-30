@@ -86,14 +86,15 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        <div className="absolute top-0 size-6 transition-all group-hover/sidebar:opacity-0">
+        {/* <div className="absolute top-0 size-6 transition-all group-hover/sidebar:opacity-0">
           {base.icon ? (
             <Emoji emoji={base.icon} size={'1.5rem'} />
           ) : (
             <TeableLogo className="size-6 text-black" />
           )}
         </div>
-        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" />
+        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" /> */}
+        <ChevronsLeft className="absolute top-0 size-6 transition-all" />
       </div>
       <div className="flex shrink grow items-center gap-1 overflow-hidden p-1">
         {renaming ? (
