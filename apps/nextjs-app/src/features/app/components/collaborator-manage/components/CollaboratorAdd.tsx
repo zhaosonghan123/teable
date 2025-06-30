@@ -14,8 +14,12 @@ import { Spin } from '@teable/ui-lib/base';
 import { Button } from '@teable/ui-lib/shadcn';
 import { useTranslation } from 'next-i18next';
 import { useCallback, useRef, useState } from 'react';
-import { useFilteredRoleStatic } from '../base/useFilteredRoleStatic';
+import {
+  useFilteredRoleStatic,
+  useFilteredRoleStatic as useFilteredBaseRoleStatic,
+} from '../base/useFilteredRoleStatic';
 import { useRoleStatic } from '../useRoleStatic';
+import { getRolesWithLowerPermissions } from '../utils';
 import { RoleSelect } from './RoleSelect';
 
 interface ICollaboratorAddProps {
@@ -36,6 +40,10 @@ export const CollaboratorAdd = (props: ICollaboratorAddProps) => {
   const memberSelectorRef = useRef<IMemberSelectorDialogRef>(null);
   const filteredRoleStatic = useFilteredRoleStatic(currentRole);
   const roleStatic = useRoleStatic();
+  const filteredBaseRoleStatic = getRolesWithLowerPermissions(
+    currentRole === Role.Owner ? Role.Creator : role,
+    roleStatic
+  );
   const [selectedMembers, setSelectedMembers] = useState<ISelectedMember[]>([]);
 
   const { mutate: addCollaborators, isLoading } = useMutation({
@@ -95,7 +103,7 @@ export const CollaboratorAdd = (props: ICollaboratorAddProps) => {
           <RoleSelect
             value={role}
             onChange={setRole}
-            options={isBase ? roleStatic : filteredRoleStatic}
+            options={isBase ? filteredBaseRoleStatic : filteredRoleStatic}
           />
           <Button
             size={'sm'}

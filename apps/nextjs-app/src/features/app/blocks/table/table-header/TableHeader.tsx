@@ -177,8 +177,8 @@ const RightList = ({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {/* Gaotu 需要可编辑或可管理 */}
-      {(base.role === 'creator' || base.role === 'owner') && (
+      {/* Gaotu 需要可编辑/可搭建/可管理 */}
+      {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
         <BaseCollaboratorModalTrigger
           base={{
             name: base.name,
