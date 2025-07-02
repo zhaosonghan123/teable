@@ -1063,7 +1063,7 @@ export class RecordService {
       fn: () => this.prismaService.txClient().$executeRawUnsafe(sql),
       handleUniqueError: () => {
         throw new CustomHttpException(
-          `Fields ${validationFields.map((f) => f.id).join(', ')} unique validation failed`,
+          `字段验证失败: ${validationFields.map((f) => f.name).join(', ')} 的值不能重复`,
           HttpErrorCode.VALIDATION_ERROR,
           {
             localization: {
@@ -1078,7 +1078,7 @@ export class RecordService {
       },
       handleNotNullError: () => {
         throw new CustomHttpException(
-          `Fields ${validationFields.map((f) => f.id).join(', ')} not null validation failed`,
+          `字段验证失败: ${validationFields.map((f) => f.name).join(', ')} 的值不能为空`,
           HttpErrorCode.VALIDATION_ERROR,
           {
             localization: {
