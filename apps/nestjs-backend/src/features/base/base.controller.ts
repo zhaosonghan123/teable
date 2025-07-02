@@ -1,5 +1,16 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  ForbiddenException,
+} from '@nestjs/common';
 import type { IBaseRole } from '@teable/core';
 import {
   createBaseRoSchema,
@@ -286,6 +297,13 @@ export class BaseController {
     @Body(new ZodValidationPipe(updateBaseCollaborateRoSchema))
     updateBaseCollaborateRo: UpdateBaseCollaborateRo
   ): Promise<void> {
+    // 管理员才可以修改别人角色
+    const isOnwer = await this.collaboratorService.isOnwer(baseId, CollaboratorType.Base);
+    if (!isOnwer) {
+      throw new ForbiddenException(
+        'You do not have permission to change the role of this collaborator'
+      );
+    }
     await this.collaboratorService.updateCollaborator({
       resourceId: baseId,
       resourceType: CollaboratorType.Base,
@@ -299,6 +317,11 @@ export class BaseController {
     @Query(new ZodValidationPipe(deleteBaseCollaboratorRoSchema))
     deleteBaseCollaboratorRo: DeleteBaseCollaboratorRo
   ): Promise<void> {
+    // 管理员才可以删除协作
+    const isOnwer = await this.collaboratorService.isOnwer(baseId, CollaboratorType.Base);
+    if (!isOnwer) {
+      throw new ForbiddenException('You do not have permission to delete this collaborator');
+    }
     await this.collaboratorService.deleteCollaborator({
       resourceId: baseId,
       resourceType: CollaboratorType.Base,

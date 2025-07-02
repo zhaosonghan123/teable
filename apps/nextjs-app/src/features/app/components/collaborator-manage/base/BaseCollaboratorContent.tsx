@@ -1,13 +1,12 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { IRole } from '@teable/core';
-import { hasPermission } from '@teable/core';
+import { hasPermission, type IRole } from '@teable/core';
 import { CollaboratorType, getBaseCollaboratorList } from '@teable/openapi';
 import { ReactQueryKeys, useSession } from '@teable/sdk';
 import { Trans, useTranslation } from 'next-i18next';
 import { CollaboratorAdd } from '../components/CollaboratorAdd';
-import { BaseCollaborators } from './BaseCollaborators';
 import { BaseInvite } from './BaseInvite';
 import { BaseInviteLink } from './BaseInviteLink';
+import { BaseCollaborators } from './GaotuBaseCollaborators';
 
 export const BaseCollaboratorContent = (props: { baseId: string; role: IRole }) => {
   const { baseId, role } = props;
@@ -36,8 +35,8 @@ export const BaseCollaboratorContent = (props: { baseId: string; role: IRole }) 
         />
       </div>
       <div className="space-y-8">
-        <BaseInvite baseId={baseId} role={role} />
-        {hasPermission(role, 'base|invite_link') && <BaseInviteLink baseId={baseId} role={role} />}
+        {/* <BaseInvite baseId={baseId} role={role} />
+        {hasPermission(role, 'base|invite_link') && <BaseInviteLink baseId={baseId} role={role} />} */}
         {user?.organization && (
           <CollaboratorAdd
             currentRole={role}

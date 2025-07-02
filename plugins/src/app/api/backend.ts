@@ -19,6 +19,7 @@ export type IFetchResponse<T> =
 export class AuthRequest {
   baseUrl!: string;
   secret!: string;
+  gaotuCasAuthorization!: string;
   tokenStorage: Record<
     string,
     {
@@ -30,9 +31,10 @@ export class AuthRequest {
   > = {};
   tokenFetchPromises: Record<string, Promise<IFetchResponse<{ accessToken: string }>> | null> = {};
 
-  init = (baseUrl: string, secret: string) => {
+  init = (baseUrl: string, secret: string, gaotuCasAuthorization?: string) => {
     this.baseUrl = baseUrl;
     this.secret = secret;
+    this.gaotuCasAuthorization = gaotuCasAuthorization || '';
   };
 
   getToken = async (
@@ -135,6 +137,7 @@ export class AuthRequest {
         headers: {
           'Content-Type': 'application/json',
           cookie,
+          'gaotu-cas-authorization': this.gaotuCasAuthorization,
         },
         body: JSON.stringify({
           baseId,
@@ -247,6 +250,7 @@ export class AuthRequest {
       {
         headers: {
           cookie,
+          'gaotu-cas-authorization': this.gaotuCasAuthorization,
         },
       }
     );

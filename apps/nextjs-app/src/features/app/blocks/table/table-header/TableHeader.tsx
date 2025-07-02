@@ -6,6 +6,7 @@ import {
   Settings,
   Trash2,
   UserPlus,
+  Menu,
 } from '@teable/icons';
 import { RecordHistory } from '@teable/sdk/components/expand-record/RecordHistory';
 import { useBase, useBasePermission, useIsHydrated, useTableId, useView } from '@teable/sdk/hooks';
@@ -19,6 +20,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
   Popover,
   PopoverContent,
@@ -29,7 +31,11 @@ import {
   SheetContent,
   SheetHeader,
   SheetTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
 } from '@teable/ui-lib/shadcn';
+import { Code2, Database } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -86,56 +92,107 @@ const RightList = ({
     <div className={cn('flex', className)}>
       {isHydrated && <Collaborators className="flex" />}
       <div className="flex">
-        {(hasTableHistoryPermission || hasTableTrashPermission) && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="xs" className={cn('flex', buttonClassName)}>
-                <History className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-52">
-              {hasTableHistoryPermission && (
-                <DropdownMenuItem onSelect={() => setHistoryDialogOpen(true)}>
-                  <History className="mr-1 size-4" />
-                  {t('table:table.tableRecordHistory')}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="xs" className={cn('flex', buttonClassName)}>
+              <Menu className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-52">
+            {(hasTableHistoryPermission || hasTableTrashPermission) && (
+              <>
+                {hasTableHistoryPermission && (
+                  <DropdownMenuItem onSelect={() => setHistoryDialogOpen(true)}>
+                    <History className="mr-1 size-4" />
+                    {t('table:table.tableRecordHistory')}
+                  </DropdownMenuItem>
+                )}
+                {hasTableTrashPermission && (
+                  <DropdownMenuItem onSelect={() => setTrashDialogOpen(true)}>
+                    <Trash2 className="mr-1 size-4" />
+                    {t('table:tableTrash.title')}
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
+              </>
+            )}
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Code2 className="mr-1 size-4" />
+                API
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem asChild>
+                  <Link
+                    href={{
+                      pathname: '/developer/tool/query-builder',
+                      query: { baseId: base.id, tableId },
+                    }}
+                    target="_blank"
+                  >
+                    <Code2 className="size-4" />
+                    {t('toolbar.others.api.restfulApi', 'RESTful API')}
+                  </Link>
                 </DropdownMenuItem>
-              )}
-              {hasTableTrashPermission && (
-                <DropdownMenuItem onSelect={() => setTrashDialogOpen(true)}>
-                  <Trash2 className="mr-1 size-4" />
-                  {t('table:tableTrash.title')}
+                <DropdownMenuItem asChild>
+                  <Link
+                    href={{
+                      pathname: '/base/[baseId]/design',
+                      query: { baseId: base.id, tableId },
+                    }}
+                  >
+                    <Database className="pr-1 text-lg" />
+                    {t('toolbar.others.api.databaseConnection', '数据库连接')}
+                  </Link>
                 </DropdownMenuItem>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-
-        <Button asChild variant="ghost" size="xs" className={cn('flex', buttonClassName)}>
-          <Link
-            href={{
-              pathname: '/base/[baseId]/design',
-              query: { baseId: base.id, tableId },
-            }}
-            title={t('common:noun.design')}
-          >
-            <Settings className="size-4" />
-          </Link>
-        </Button>
-        <Button
-          variant="ghost"
-          size="xs"
-          className={cn('flex', buttonClassName)}
-          onClick={togglePluginPanel}
-        >
-          <Puzzle className="size-4" />
-        </Button>
-        <ChatTriggerButton buttonClassName={buttonClassName} />
-        <Button asChild variant="ghost" size="xs" className={cn('flex', buttonClassName)}>
-          <a href={t('help.mainLink')} title={t('help.title')} target="_blank" rel="noreferrer">
-            <HelpCircle className="size-4" />
-          </a>
-        </Button>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuItem asChild>
+              <Link
+                href={{
+                  pathname: '/base/[baseId]/design',
+                  query: { baseId: base.id, tableId },
+                }}
+                title={t('common:noun.design')}
+              >
+                <Settings className="mr-1 size-4" />
+                {t('common:noun.design')}
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={togglePluginPanel}>
+              <Puzzle className="mr-1 size-4" />
+              {t('plugin:title', '插件')}
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <span className="ml-[-10px] flex">
+                <ChatTriggerButton buttonClassName={buttonClassName} />
+              </span>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a href={t('help.mainLink')} title={t('help.title')} target="_blank" rel="noreferrer">
+                <HelpCircle className="mr-1 size-4" />
+                {t('help.title')}
+              </a>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
+      {/* Gaotu 需要可编辑/可搭建/可管理 */}
+      {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
+        <BaseCollaboratorModalTrigger
+          base={{
+            name: base.name,
+            role: base.role,
+            id: base.id,
+          }}
+        >
+          <Button variant="default" size="xs" className="flex">
+            <UserPlus className="size-4" />{' '}
+            <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
+          </Button>
+        </BaseCollaboratorModalTrigger>
+      )}
+      {/* 
       <BaseCollaboratorModalTrigger
         base={{
           name: base.name,
@@ -148,6 +205,7 @@ const RightList = ({
           <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
         </Button>
       </BaseCollaboratorModalTrigger>
+      */}
 
       {hasTableHistoryPermission && (
         <Dialog open={isHistoryDialogOpen} onOpenChange={setHistoryDialogOpen}>

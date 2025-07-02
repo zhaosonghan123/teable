@@ -67,6 +67,7 @@ export class UserService {
         id: generateSpaceId(),
         name: uniqName,
         createdBy: userId,
+        spaceType: 'PERSONAL',
       },
     });
     await this.prismaService.txClient().collaborator.create({

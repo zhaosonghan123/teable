@@ -36,6 +36,8 @@ export const getServerSideProps: GetServerSideProps<Props> = withEnv(
     const { i18nNamespaces } = authConfig;
     const queryClient = new QueryClient();
     const ssrApi = new SsrApi();
+    ssrApi.axios.defaults.headers['gaotu-cas-authorization'] =
+      context.req.headers['gaotu-cas-authorization'] || '';
     await Promise.all([
       queryClient.fetchQuery({
         queryKey: ReactQueryKeys.getPublicSetting(),

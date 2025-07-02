@@ -5,7 +5,9 @@ import { PrincipalType } from '../space/types';
 import { registerRoute, urlBuilder } from '../utils';
 import { z } from '../zod';
 
-export const UPDATE_BASE_COLLABORATE = '/base/{baseId}/collaborators';
+// export const UPDATE_BASE_COLLABORATE = '/base/{baseId}/collaborators';
+// 调的是企业版里扩展了权限的接口
+export const UPDATE_BASE_COLLABORATE = '/gaotu/base/{baseId}/collaborators';
 
 export const updateBaseCollaborateRoSchema = z.object({
   principalId: z.string(),

@@ -862,4 +862,18 @@ export class CollaboratorService {
         : null,
     }));
   }
+
+  async isOnwer(resourceId: string, resourceType: CollaboratorType) {
+    const userId = this.cls.get('user.id');
+    const departmentIds = this.cls.get('organization.departments')?.map((d) => d.id);
+    const collaborators = await this.prismaService.txClient().collaborator.findMany({
+      where: {
+        principalId: { in: [userId, ...(departmentIds || [])] },
+        resourceId,
+        resourceType,
+        roleName: Role.Owner,
+      },
+    });
+    return collaborators.length > 0;
+  }
 }

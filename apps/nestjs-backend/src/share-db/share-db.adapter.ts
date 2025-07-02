@@ -110,6 +110,11 @@ export class ShareDbAdapter extends ShareDb.DB {
           ...this.cls.get(),
           cookie: options.cookie,
           shareViewId: options.shareId,
+          gaotuCasAuthorization: options.casHeader,
+          // gaotuCasAuthorization:
+          //   options.casHeader ||
+          //   options.agentCustom.casHeader ||
+          //   options.agentCustom['gaotu-cas-authorization'],
         },
         async () => {
           const [docType, collectionId] = collection.split('_');
@@ -215,6 +220,9 @@ export class ShareDbAdapter extends ShareDb.DB {
       {
         ...this.cls.get(),
         cookie: options.agentCustom.cookie,
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        gaotuCasAuthorization:
+          options.agentCustom.casHeader || options.agentCustom['gaotu-cas-authorization'],
         shareViewId: options.agentCustom.shareId,
       },
       async () => {

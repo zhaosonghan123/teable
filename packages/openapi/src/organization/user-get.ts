@@ -1,9 +1,17 @@
+import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
 import type { RouteConfig } from '@asteasolutions/zod-to-openapi';
 import { axios } from '../axios';
 import { registerRoute } from '../utils';
 import { z } from '../zod';
 
+extendZodWithOpenApi(z);
+
 export const GET_DEPARTMENT_USER = '/organization/department-user';
+
+const getDepartmentUserRoSchemaValue = (min: number = 0, example: number = 0) => {
+  const base = z.string().or(z.number()).openapi({ example: example });
+  return base.transform(Number).pipe(z.number().min(min)).optional();
+};
 
 export const getDepartmentUserRoSchema = z.object({
   departmentId: z.string().optional(),
@@ -11,12 +19,8 @@ export const getDepartmentUserRoSchema = z.object({
     .string()
     .transform((value) => value === 'true')
     .optional(),
-  skip: z.string().or(z.number()).transform(Number).pipe(z.number().min(0)).optional().openapi({
-    example: 0,
-  }),
-  take: z.string().or(z.number()).transform(Number).pipe(z.number().min(1)).optional().openapi({
-    example: 50,
-  }),
+  skip: getDepartmentUserRoSchemaValue(),
+  take: getDepartmentUserRoSchemaValue(1),
   search: z.string().optional(),
 });
 

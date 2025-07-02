@@ -185,7 +185,8 @@ export function DepartmentList({
             </div>
           ) : memberNodes.length === 0 && departmentNodes.length === 0 ? (
             <div className="py-4 text-center text-sm text-muted-foreground">
-              {t('memberSelector.empty')}
+              {/* {t('memberSelector.empty')} */}
+              暂无成员
             </div>
           ) : (
             <>

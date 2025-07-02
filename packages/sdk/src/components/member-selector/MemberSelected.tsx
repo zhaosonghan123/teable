@@ -15,7 +15,8 @@ export function MemberSelected({ selectedMembers, onRemove }: SelectedMembersPro
   if (selectedMembers.length === 0) {
     return (
       <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-        {t('memberSelector.empty')}
+        {/* {t('memberSelector.empty')} */}
+        暂无成员
       </div>
     );
   }

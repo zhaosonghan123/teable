@@ -11,7 +11,11 @@ export class ReadonlyService {
     this.axios = createAxios();
     this.axios.interceptors.request.use((config) => {
       const cookie = clsService.get('cookie');
+      const casHeader = clsService.get('gaotuCasAuthorization');
       config.headers.cookie = cookie;
+      if (casHeader) {
+        config.headers['gaotu-cas-authorization'] = casHeader;
+      }
       config.baseURL = `http://localhost:${process.env.PORT}/api`;
       if (!cookie) {
         this.logger.error('Auth session cookie is not found in request headers');

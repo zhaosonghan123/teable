@@ -7,9 +7,12 @@ import { SpaceLayout } from '@/features/app/layouts/SpaceLayout';
 import { spaceConfig } from '@/features/i18n/space.config';
 import ensureLogin from '@/lib/ensureLogin';
 import { getTranslationsProps } from '@/lib/i18n';
+import { Registry } from '@/lib/registry';
 import type { NextPageWithLayout } from '@/lib/type';
 import withAuthSSR from '@/lib/withAuthSSR';
 import withEnv from '@/lib/withEnv';
+
+const NewSystemNotificationModal = Registry.get('NewSystemNotificationModal');
 
 const Space: NextPageWithLayout = () => {
   return <SpacePage />;
@@ -64,7 +67,12 @@ export const getServerSideProps: GetServerSideProps = withEnv(
 );
 
 Space.getLayout = function getLayout(page: ReactElement, pageProps) {
-  return <SpaceLayout {...pageProps}>{page}</SpaceLayout>;
+  return (
+    <SpaceLayout {...pageProps}>
+      {/* <NewSystemNotificationModal /> */}
+      {page}
+    </SpaceLayout>
+  );
 };
 
 export default Space;

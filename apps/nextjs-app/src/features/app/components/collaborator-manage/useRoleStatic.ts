@@ -8,6 +8,12 @@ export const useRoleStatic = (): IRoleStatic[] => {
   return useMemo(() => {
     return [
       {
+        role: Role.Owner,
+        name: t('role.title.owner'),
+        description: t('role.description.owner'),
+        level: 0,
+      },
+      {
         role: Role.Creator,
         name: t('role.title.creator'),
         description: t('role.description.creator'),
@@ -24,18 +30,6 @@ export const useRoleStatic = (): IRoleStatic[] => {
         name: t('role.title.commenter'),
         description: t('role.description.commenter'),
         level: 3,
-      },
-      {
-        role: Role.Viewer,
-        name: t('role.title.viewer'),
-        description: t('role.description.viewer'),
-        level: 4,
-      },
-      {
-        role: Role.Owner,
-        name: t('role.title.owner'),
-        description: t('role.description.owner'),
-        level: 0,
       },
     ];
   }, [t]);

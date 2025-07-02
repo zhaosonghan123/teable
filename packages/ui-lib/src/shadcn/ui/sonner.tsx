@@ -20,6 +20,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
           description: 'group-[.toast]:text-muted-foreground',
           actionButton: 'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground',
           cancelButton: 'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground',
+          // 处理错误提示的背景色在gaotu下的页面显示异常的问题
+          error: 'group-[.toaster]:!bg-white',
         },
       }}
       {...props}

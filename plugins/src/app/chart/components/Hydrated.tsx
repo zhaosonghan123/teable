@@ -28,13 +28,16 @@ ssrAxios.defaults.baseURL =
 export const Hydrated = async ({
   searchParams,
   cookie,
+  casAuthorization,
 }: {
   searchParams: IPageParams;
   cookie: string;
+  casAuthorization: string;
 }) => {
   const { baseId, positionId, pluginInstallId, positionType, tableId } = searchParams;
   const queryClient = getQueryClient();
 
+  ssrAxios.defaults.headers.common['gaotu-cas-authorization'] = casAuthorization;
   if (positionType === PluginPosition.Dashboard && baseId && positionId && pluginInstallId) {
     await queryClient.fetchQuery({
       queryKey: ['plugin-install', baseId, positionId, pluginInstallId],
