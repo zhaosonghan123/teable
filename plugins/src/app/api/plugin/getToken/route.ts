@@ -26,6 +26,7 @@ export async function POST(request: Request) {
   const { scopes, secret } = typeMap[type];
   authRequest.baseUrl = baseURL;
   authRequest.secret = secret;
+  authRequest.gaotuCasAuthorization = request.headers.get('gaotu-cas-authorization') || '';
   const valid = getTokenRoSchema.safeParse(body);
   if (!valid.success) {
     return Response.json({ error: valid.error }, { status: 400 });

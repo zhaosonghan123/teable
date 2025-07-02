@@ -25,10 +25,16 @@ interface IRoleSelect {
 export const RoleSelect = (props: IRoleSelect) => {
   const { className, value, defaultValue, disabled, options, onChange } = props;
   const roleStatic = useRoleStatic();
-  const showSelectedRoleValue = useMemo(
-    () => find(roleStatic, ({ role }) => role === value)?.name,
-    [value, roleStatic]
-  );
+
+  const showSelectedRoleValue = useMemo(() => {
+    // 优先使用 options 中的角色名称
+    const optionRole = find(options, ({ role }) => role === value);
+    if (optionRole) {
+      return optionRole.name;
+    }
+    // 如果 options 中没有找到，使用 roleStatic 作为后备
+    return find(roleStatic, ({ role }) => role === value)?.name;
+  }, [value, options, roleStatic]);
 
   return (
     <Select

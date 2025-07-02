@@ -526,7 +526,7 @@ export class FieldService implements IReadonlyAdapterService {
         result = result.filter((field) => isNotHiddenField(field.id, view));
       }
       return sortBy(result, (field) => {
-        return view?.columnMeta[field.id].order;
+        return view?.columnMeta[field.id]?.order ?? 0;
       });
     }
 

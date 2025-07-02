@@ -27,6 +27,7 @@ export const BaseSideBar = () => {
   const { baseId } = router.query;
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   const basePermission = useBasePermission();
+  console.log('basePermission', basePermission);
   const usage = useBaseUsage();
 
   const { automationEnable = true, advancedPermissionsEnable = true } = usage?.limit ?? {};

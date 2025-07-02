@@ -18,6 +18,8 @@ import {
   useFilteredRoleStatic,
   useFilteredRoleStatic as useFilteredBaseRoleStatic,
 } from '../base/useFilteredRoleStatic';
+import { useRoleStatic } from '../useRoleStatic';
+import { getRolesWithLowerPermissions } from '../utils';
 import { RoleSelect } from './RoleSelect';
 
 interface ICollaboratorAddProps {
@@ -37,7 +39,11 @@ export const CollaboratorAdd = (props: ICollaboratorAddProps) => {
 
   const memberSelectorRef = useRef<IMemberSelectorDialogRef>(null);
   const filteredRoleStatic = useFilteredRoleStatic(currentRole);
-  const filteredBaseRoleStatic = useFilteredBaseRoleStatic(currentRole);
+  const roleStatic = useRoleStatic();
+  const filteredBaseRoleStatic = getRolesWithLowerPermissions(
+    currentRole === Role.Owner ? Role.Creator : role,
+    roleStatic
+  );
   const [selectedMembers, setSelectedMembers] = useState<ISelectedMember[]>([]);
 
   const { mutate: addCollaborators, isLoading } = useMutation({

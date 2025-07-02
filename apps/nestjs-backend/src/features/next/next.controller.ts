@@ -8,6 +8,14 @@ import { NextService } from './next.service';
 export class NextController {
   constructor(private nextService: NextService) {}
 
+  // C端重定向
+  @ApiExcludeEndpoint()
+  @Public()
+  @Get('/consumer')
+  public redirectToConsumerApplication(@Res() res: express.Response) {
+    return res.redirect('/consumer/apps');
+  }
+
   @ApiExcludeEndpoint()
   @Public()
   @Get([
@@ -22,7 +30,22 @@ export class NextController {
     '403/?*',
     '402/?*',
     'space/?*',
+    'space-management/?*',
+    'teable-management/?*',
+    // dify start
+    'vs/*',
+    'app/?*',
     'apps/?*',
+    'datasets/?*',
+    'datasets/create',
+    'datasets/:datasetId/?*',
+    'datasets/:datasetId/documents/:documentId',
+    'pluggable/?*',
+    'app/:appId/?*',
+    'tools/?*',
+    'run-app/chat/:token/?*',
+    'run-app/workflow/:token/?*',
+    // dify end
     'auth/?*',
     'base/?*',
     'invite/?*',
@@ -33,6 +56,8 @@ export class NextController {
     'developer/?*',
     'public/?*',
     'enterprise/?*',
+    'consumer/?*',
+    'datasets/?*',
   ])
   public async home(@Req() req: express.Request, @Res() res: express.Response) {
     await this.nextService.server.getRequestHandler()(req, res);

@@ -77,13 +77,17 @@ export const MemberContent = forwardRef<IMemberContentRef, IMemberContentProps>(
     return (
       <div className={cn('flex flex-col gap-4', className)}>
         <DialogHeader>
-          <DialogTitle>{header ?? t('memberSelector.title')}</DialogTitle>
+          <DialogTitle>
+            {/* t('memberSelector.title') */}
+            {header ?? '选择成员'}
+          </DialogTitle>
         </DialogHeader>
         <div className="mb-2">
           <SearchInput
             search={search}
             onSearch={setSearch}
-            placeholder={t('memberSelector.memberSelectorSearchPlaceholder')}
+            // placeholder={t('memberSelector.memberSelectorSearchPlaceholder')}
+            placeholder="搜索成员..."
           />
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-2 gap-4">
@@ -102,7 +106,8 @@ export const MemberContent = forwardRef<IMemberContentRef, IMemberContentProps>(
           </div>
           <div className="flex min-h-0 flex-col">
             <div className="h-8 px-2 text-sm font-medium text-muted-foreground">
-              {t('memberSelector.selected')} ({selectedMembers.length})
+              {/* {t('memberSelector.selected')} */}
+              已选择 ({selectedMembers.length})
             </div>
             <div className="min-h-0 flex-1 rounded-lg border">
               <MemberSelected selectedMembers={selectedMembers} onRemove={handleRemove} />
@@ -112,9 +117,13 @@ export const MemberContent = forwardRef<IMemberContentRef, IMemberContentProps>(
         <Separator className="my-4" />
         <DialogFooter>
           <Button variant="outline" onClick={onCancel}>
-            {t('common.cancel')}
+            {/* {t('common.cancel')} */}
+            取消
           </Button>
-          <Button onClick={() => onConfirm?.(selectedMembers)}>{t('common.confirm')}</Button>
+          <Button onClick={() => onConfirm?.(selectedMembers)}>
+            {/* {t('common.confirm')} */}
+            确认
+          </Button>
         </DialogFooter>
       </div>
     );

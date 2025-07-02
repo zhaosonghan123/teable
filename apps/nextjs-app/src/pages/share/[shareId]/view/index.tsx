@@ -18,6 +18,8 @@ export const getServerSideProps: GetServerSideProps<IShareViewPageProps> =
     try {
       const ssrApi = new SsrApi();
       ssrApi.axios.defaults.headers['cookie'] = req.headers.cookie || '';
+      ssrApi.axios.defaults.headers['gaotu-cas-authorization'] =
+        req.headers['gaotu-cas-authorization'] || '';
       const shareViewData = await ssrApi.getShareView(shareId as string);
       const driver = parseDsn(process.env.PRISMA_DATABASE_URL as string).driver as DriverClient;
       if (shareViewData.shareMeta?.submit?.requireLogin) {

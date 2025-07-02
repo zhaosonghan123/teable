@@ -132,6 +132,7 @@ export const PluginCenterDialog = forwardRef<IPluginCenterDialogRef, IPluginCent
               onBack={() => setDetailPlugin(undefined)}
               onInstall={() => {
                 onInstall?.(detailPlugin.id, detailPlugin.name, detailPlugin);
+                onClose();
               }}
             />
           )}

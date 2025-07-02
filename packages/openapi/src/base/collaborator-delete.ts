@@ -4,7 +4,9 @@ import { deleteSpaceCollaboratorRoSchema } from '../space';
 import { registerRoute, urlBuilder } from '../utils';
 import { z } from '../zod';
 
-export const DELETE_BASE_COLLABORATOR = '/base/{baseId}/collaborators';
+// export const DELETE_BASE_COLLABORATOR = '/base/{baseId}/collaborators';
+// 调的是企业版里扩展了权限的接口
+export const DELETE_BASE_COLLABORATOR = '/gaotu/base/{baseId}/collaborators';
 
 export const deleteBaseCollaboratorRoSchema = deleteSpaceCollaboratorRoSchema;
 

@@ -4,11 +4,18 @@ import { z } from '../zod';
 export enum CollaboratorType {
   Space = 'space',
   Base = 'base',
+  DifyApp = 'dify_app',
 }
 
 export enum PrincipalType {
   User = 'user',
   Department = 'department',
+}
+
+export enum SpaceType {
+  PERSONAL = 'PERSONAL',
+  TEAM = 'TEAM',
+  ENTERPRISE = 'ENTERPRISE',
 }
 
 export const userCollaboratorItem = z.object({
