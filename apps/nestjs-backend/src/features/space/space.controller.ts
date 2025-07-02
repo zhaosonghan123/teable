@@ -211,6 +211,7 @@ export class SpaceController {
 
     // 判断协作角色是否合法
     if (
+      updateSpaceCollaborateRo.role !== Role.Owner &&
       updateSpaceCollaborateRo.role !== Role.Creator &&
       updateSpaceCollaborateRo.role !== Role.Commenter
     ) {
