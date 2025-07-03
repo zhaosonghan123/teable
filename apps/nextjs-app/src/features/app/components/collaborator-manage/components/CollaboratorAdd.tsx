@@ -36,8 +36,6 @@ export const CollaboratorAdd = (props: ICollaboratorAddProps) => {
   const memberSelectorRef = useRef<IMemberSelectorDialogRef>(null);
   const filteredRoleStatic = useFilteredSpaceRoleStatic(currentRole);
   const filteredBaseRoleStatic = useFilteredBaseRoleStatic(currentRole);
-  console.log('filteredBaseRoleStatic', filteredBaseRoleStatic);
-  console.log('filteredRoleStatic', filteredRoleStatic);
   const [selectedMembers, setSelectedMembers] = useState<ISelectedMember[]>([]);
 
   const { mutate: addCollaborators, isLoading } = useMutation({
