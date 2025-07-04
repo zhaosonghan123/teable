@@ -8,14 +8,17 @@ export enum McpToolInvocationName {
 }
 
 export const chatContextSchema = z.object({
-  tools: z.array(z.nativeEnum(McpToolInvocationName)).optional(),
-  tables: z
-    .array(
-      z.object({
-        id: z.string(),
-        viewId: z.string().optional(),
-      })
-    )
+  tableIds: z.array(z.string()).optional(),
+  viewIds: z.array(z.string()).optional(),
+  tableQuery: getRecordsRoSchema
+    .pick({
+      filter: true,
+      search: true,
+      groupBy: true,
+      orderBy: true,
+      projection: true,
+      ignoreViewQuery: true,
+    })
     .optional(),
 });
 
