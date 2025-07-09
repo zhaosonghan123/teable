@@ -500,6 +500,7 @@ const GridBase: ForwardRefRenderFunction<IGridRef, IGridProps> = (props, forward
         ctx: measuredCanvas.ctx,
         width: originWidth,
         height: originHeight,
+        isActive: true, // 添加这个参数，因为这是活动单元格的测量
       });
       return {
         rowIndex: activeRowIndex,
