@@ -235,6 +235,7 @@ export const GridViewBase = (props: IGridViewProps) => {
   const componentId = useMemo(() => uniqueId('shared-grid-view-'), []);
 
   const onItemHovered = (type: RegionType, bounds: IRectangle, cellItem: ICellItem) => {
+    console.log('onItemHovered', type, bounds, cellItem);
     const [columnIndex] = cellItem;
     const { description } = columns[columnIndex] ?? {};
 

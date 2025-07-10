@@ -16,7 +16,7 @@ import React, { useMemo } from 'react';
 import { CollaboratorItem } from '../components/CollaboratorItem';
 import { CollaboratorList } from '../components/CollaboratorList';
 import { RoleSelect } from '../components/RoleSelect';
-import { useRoleStatic } from '../useRoleStatic';
+import { useFilteredRoleStatic } from './useFilteredRoleStatic';
 
 const MEMBERS_PER_PAGE = 50;
 
@@ -68,7 +68,7 @@ export const BaseCollaborators = (props: { baseId: string; role: IRole }) => {
     },
   });
 
-  const roleStatic = useRoleStatic();
+  const roleStatic = useFilteredRoleStatic(userRole);
 
   return (
     <CollaboratorList

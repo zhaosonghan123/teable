@@ -46,7 +46,7 @@ import {
   SelectableType,
 } from './interface';
 import type { CoordinateManager, ImageManager, SpriteManager, CombinedSelection } from './managers';
-import { CellRegionType, getCellRenderer } from './renderers';
+import { CellRegionType, CellType, getCellRenderer } from './renderers';
 import { RenderLayer } from './RenderLayer';
 import type { IRegionData } from './utils';
 import { BLANK_REGION_DATA, flatRanges, getRegionData, inRange } from './utils';
@@ -405,7 +405,6 @@ export const InteractionLayerBase: ForwardRefRenderFunction<
     if (regionType !== type) return;
 
     const { realIndex: rowIndex } = getLinearRow(hoverRowIndex);
-
     switch (type) {
       case RegionType.AppendRow: {
         if (activeCell != null) {
@@ -452,15 +451,20 @@ export const InteractionLayerBase: ForwardRefRenderFunction<
         const isActive =
           isEqual(prevActiveCellRef.current, activeCell) &&
           isEqual(activeCell, [columnIndex, rowIndex]);
-
-        if (onCellClick && hoverCellPosition) {
+        const hoverCellPositionInner = getHoverCellPosition(mouseState);
+        // let hoverCellPositionInner = hoverCellPosition;
+        // if (cell.type === CellType.Select) {
+        //   hoverCellPositionInner = getHoverCellPosition(mouseState);
+        // }
+        // const hoverCellPosition = getHoverCellPosition(mouseState);
+        if (onCellClick && hoverCellPositionInner) {
           onCellClick(
             cell as never,
             {
               width: coordInstance.getColumnWidth(columnIndex),
               height: coordInstance.getRowHeight(hoverRowIndex),
               theme,
-              hoverCellPosition,
+              hoverCellPosition: hoverCellPositionInner,
               activeCellBound,
               isActive,
             },

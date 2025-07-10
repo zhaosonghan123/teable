@@ -128,6 +128,7 @@ export interface ISelectCell extends IEditableCell {
   isMultiple?: boolean;
   isEditingOnClick?: boolean;
   onPreview?: (activeId: string) => void;
+  hasTruncated?: boolean;
 }
 
 export interface IImageData {
@@ -193,6 +194,7 @@ export interface ICellMeasureProps {
   theme: IGridTheme;
   width: number;
   height: number;
+  isActive?: boolean;
 }
 
 export interface ICellMeasureResult {
