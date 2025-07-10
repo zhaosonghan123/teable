@@ -16,6 +16,15 @@ import type {
   ICellClickCallback,
 } from './interface';
 
+// 添加全局状态存储省略号信息
+const cellEllipsisState = new Map<string, boolean>();
+
+// 生成唯一的单元格标识
+const getCellKey = (cell: ISelectCell, rect: IRectangle) => {
+  const { displayData } = cell;
+  return `${Math.floor(rect.x)}-${Math.floor(rect.y)}-${Math.floor(rect.width)}-${displayData.join(',')}`;
+};
+
 enum ISelectRegionType {
   Content = 'Content',
   DeleteBtn = 'DeleteBtn',
@@ -73,11 +82,14 @@ const drawLabel = (
   });
 
   if (editable) {
+    // 使用更小的图标尺寸
+    const deleteIconSize = iconSizeXS * 0.75; // 缩小到原来的 75%
+
     spriteManager.drawSprite(ctx, {
       sprite: GridInnerIcon.Close,
-      x: x + width - iconSizeXS - OPTION_PADDING_HORIZONTAL + 2,
-      y: y + 2,
-      size: iconSizeXS,
+      x: x + width - deleteIconSize - OPTION_PADDING_HORIZONTAL + 2,
+      y: y + (iconSizeSM - deleteIconSize) / 2, // 垂直居中
+      size: deleteIconSize, // 使用缩小后的尺寸
       theme,
       colors: [textColor, textColor],
     });
@@ -88,29 +100,36 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
   type: CellType.Select,
   needsHoverPositionWhenActive: true,
   measure: (cell: ISelectCell, props: ICellMeasureProps) => {
-    const { displayData, readonly } = cell;
-    const { ctx, theme, width, height } = props;
+    const { displayData, readonly, isMultiple } = cell;
+    const { ctx, theme, width, height, isActive } = props;
     const { cellTextColor, fontSizeXS, iconSizeSM, iconSizeXS } = theme;
 
     if (!displayData.length) return { width, height, totalHeight: height };
 
+    // 计算下拉图标占用的空间
+    const dropdownIconSpace = isActive && !isMultiple && !readonly ? iconSizeXS : 0;
+
     const drawArea: IRectangle = {
       x: cellHorizontalPadding,
       y: SELECT_CELL_PADDING_TOP,
-      width: width - 2 * cellHorizontalPadding,
+      width: width - 2 * cellHorizontalPadding + iconSizeXS * 0.25 - dropdownIconSpace,
       height: height - SELECT_CELL_PADDING_TOP,
     };
 
     let lineCount = 1;
     let x = drawArea.x;
     let y = drawArea.y;
-    const deleteBtnWidth = !readonly ? iconSizeXS : 0;
+
+    // 更新删除按钮宽度计算
+    const deleteIconSize = iconSizeXS * 0.75; // 与 drawLabel 中保持一致
+    const deleteBtnWidth = !readonly ? deleteIconSize : 0;
     const maxTextWidth = drawArea.width - OPTION_GAP_SIZE * 2 - deleteBtnWidth;
     const totalOptionPadding = OPTION_PADDING_HORIZONTAL * 2 + deleteBtnWidth;
     const rightEdgeOfDrawArea = drawArea.x + drawArea.width;
     const lineHeight = iconSizeSM + OPTION_GAP_SIZE;
 
-    const cacheKey = `${String(width)}-${displayData.join(',')}`;
+    // 修复缓存键，包含状态信息
+    const cacheKey = `${String(width)}-${displayData.join(',')}-${Boolean(isActive)}-${Boolean(isMultiple)}-${Boolean(readonly)}`;
     const positions: ISelectRegion[] = [];
 
     for (const text of displayData) {
@@ -122,9 +141,9 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
         fontSize: fontSizeXS,
       });
 
-      const width = displayWidth + totalOptionPadding;
+      const labelWidth = displayWidth + totalOptionPadding;
 
-      if (x !== drawArea.x && x + width > rightEdgeOfDrawArea) {
+      if (x !== drawArea.x && x + labelWidth > rightEdgeOfDrawArea) {
         lineCount++;
         x = drawArea.x;
         y += lineHeight;
@@ -141,14 +160,14 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
       if (!readonly) {
         positions.push({
           type: ISelectRegionType.DeleteBtn,
-          x: x + width - iconSizeXS - OPTION_PADDING_HORIZONTAL + 2,
+          x: x + labelWidth - deleteIconSize - OPTION_PADDING_HORIZONTAL + 2,
           y: y + 2,
-          width: iconSizeXS,
+          width: deleteIconSize,
           height: lineHeight,
         });
       }
 
-      x += width + OPTION_PADDING_HORIZONTAL;
+      x += labelWidth + OPTION_PADDING_HORIZONTAL;
     }
 
     positionCache.set(cacheKey, positions);
@@ -162,18 +181,22 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
       totalHeight,
     };
   },
+  // eslint-disable-next-line sonarjs/cognitive-complexity
   draw: (cell: ISelectCell, props: ICellRenderProps) => {
     const { ctx, rect, theme, isActive, spriteManager } = props;
-    const { displayData, choiceMap, readonly } = cell;
-    const { x: _x, y: _y, width, height } = rect;
+    const { displayData, choiceMap, readonly, isMultiple } = cell;
+    const { x: _x, y: _y, width: cellWidth, height } = rect; // 重命名避免冲突
     const clipEnable = !isActive && displayData.length;
     const { fontSizeXS, fontFamily, iconSizeXS, iconSizeSM, cellOptionBg, cellOptionTextColor } =
       theme;
 
+    // 计算下拉图标占用的空间
+    const dropdownIconSpace = isActive && !isMultiple && !readonly ? iconSizeXS : 0;
+
     const drawArea: IRectangle = {
       x: _x + cellHorizontalPadding,
       y: _y + SELECT_CELL_PADDING_TOP,
-      width: width - 2 * cellHorizontalPadding,
+      width: cellWidth - 2 * cellHorizontalPadding + iconSizeXS * 0.25 - dropdownIconSpace,
       height: height - SELECT_CELL_PADDING_TOP,
     };
     const combinedHeight = iconSizeSM + OPTION_GAP_SIZE;
@@ -181,7 +204,10 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
       ? Infinity
       : Math.max(1, Math.floor((drawArea.height - iconSizeSM) / combinedHeight) + 1);
     const editable = !readonly && isActive;
-    const deleteBtnWidth = editable ? iconSizeXS : 0;
+
+    // 更新删除按钮宽度计算
+    const deleteIconSize = iconSizeXS * 0.75;
+    const deleteBtnWidth = editable ? deleteIconSize : 0;
     const maxTextWidth = drawArea.width - OPTION_GAP_SIZE * 2 - deleteBtnWidth;
     const totalOptionPadding = OPTION_PADDING_HORIZONTAL * 2 + deleteBtnWidth;
     const rightEdgeOfDrawArea = drawArea.x + drawArea.width;
@@ -189,12 +215,14 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
     let row = 1;
     let x = drawArea.x;
     let y = drawArea.y;
+    let hasEllipsis = false; // 添加省略号标识
+    const cellKey = getCellKey(cell, rect); // 生成单元格标识
 
     ctx.save();
     ctx.beginPath();
 
     if (clipEnable) {
-      ctx.rect(_x, _y, width, height);
+      ctx.rect(_x, _y, cellWidth, height);
       ctx.clip();
     }
 
@@ -210,12 +238,17 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
         fill: textColor,
         maxWidth: maxTextWidth,
         fontSize: fontSizeXS,
-        needRender: false,
+        needRender: false, // 先测量，不渲染
       });
 
-      const width = Math.min(displayWidth + totalOptionPadding, drawArea.width);
+      // 在这里判断是否有省略号 - 这是真实的判断结果
+      if (displayText !== text && displayText.includes('...')) {
+        hasEllipsis = true;
+      }
 
-      if (x !== drawArea.x && x + width > rightEdgeOfDrawArea && row < rows) {
+      const labelWidth = Math.min(displayWidth + totalOptionPadding, drawArea.width);
+
+      if (x !== drawArea.x && x + labelWidth > rightEdgeOfDrawArea && row < rows) {
         row++;
         y += combinedHeight;
         x = drawArea.x;
@@ -224,8 +257,8 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
       drawLabel(ctx, {
         x,
         y,
-        width,
-        text: displayText,
+        width: labelWidth,
+        text: displayText, // 使用处理后的文本
         maxTextWidth,
         textColor,
         bgColor,
@@ -234,15 +267,33 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
         spriteManager,
       });
 
-      x += width + OPTION_PADDING_HORIZONTAL;
+      x += labelWidth + OPTION_PADDING_HORIZONTAL;
       if (x > rightEdgeOfDrawArea && row >= rows) break;
     }
+
+    // 在单元格选中且为单选时绘制下拉图标
+    if (isActive && !isMultiple && !readonly) {
+      const iconPadding = 4;
+
+      // 在单元格右侧绘制下拉图标，使用原始单元格宽度
+      spriteManager.drawSprite(ctx, {
+        sprite: GridInnerIcon.Expand, // 使用下拉箭头
+        x: _x + cellWidth - iconSizeXS - iconPadding,
+        y: _y + (height - iconSizeXS) / 2,
+        size: iconSizeXS,
+        theme,
+        colors: [theme.cellOptionTextColor, theme.cellBg], // 使用主题颜色
+      });
+    }
+
+    // 将判断结果存储到全局状态
+    cellEllipsisState.set(cellKey, hasEllipsis);
 
     ctx.restore();
   },
   // eslint-disable-next-line sonarjs/cognitive-complexity
   checkRegion: (cell: ISelectCell, props: ICellClickProps, shouldCalculate?: boolean) => {
-    const { data, displayData, readonly } = cell;
+    const { data, displayData, readonly, isMultiple } = cell;
     const { width, isActive, hoverCellPosition, activeCellBound } = props;
     const editable = !readonly && isActive && activeCellBound;
     if (!editable) return { type: CellRegionType.Blank };
@@ -250,7 +301,8 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
     const { scrollTop } = activeCellBound;
     const [hoverX, hoverY] = hoverCellPosition;
 
-    const cacheKey = `${String(width)}-${displayData.join(',')}`;
+    // 修复缓存键，与 measure 方法保持一致
+    const cacheKey = `${String(width)}-${displayData.join(',')}-${Boolean(isActive)}-${Boolean(isMultiple)}-${Boolean(readonly)}`;
     const positions = positionCache.get(cacheKey);
 
     if (!positions) return { type: CellRegionType.Blank };
@@ -290,16 +342,22 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
     const { isActive } = props;
     const cellRegion = selectCellRenderer.checkRegion?.(cell, props, true);
     if (!cellRegion) return;
-    if (cellRegion.type === CellRegionType.Blank) {
+    if (cellRegion.type === CellRegionType.Blank || cellRegion.type === CellRegionType.Preview) {
       const editable = !readonly && isActive;
       if (editable && isEditingOnClick) {
         return callback({ type: CellRegionType.ToggleEditing, data: null });
       }
       return;
     }
-    if (cellRegion.type === CellRegionType.Preview) {
-      return cell?.onPreview?.(cellRegion.data as string);
-    }
+    // if (cellRegion.type === CellRegionType.Preview) {
+    //   return cell?.onPreview?.(cellRegion.data as string);
+    // }
     callback(cellRegion);
   },
+};
+
+// 添加获取省略号状态的方法
+export const getSelectCellEllipsisState = (cell: ISelectCell, rect: IRectangle): boolean => {
+  const cellKey = getCellKey(cell, rect);
+  return cellEllipsisState.get(cellKey) ?? false;
 };

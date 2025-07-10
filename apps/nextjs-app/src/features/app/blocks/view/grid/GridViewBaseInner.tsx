@@ -60,6 +60,7 @@ import {
 } from '@teable/sdk';
 import { GRID_DEFAULT } from '@teable/sdk/components/grid/configs';
 import { useScrollFrameRate } from '@teable/sdk/components/grid/hooks';
+import { getSelectCellEllipsisState } from '@teable/sdk/components/grid/renderers/cell-renderer/selectCellRenderer';
 import {
   useBaseId,
   useFields,
@@ -336,6 +337,28 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
     }
   }, [router.query.recordId, recordMap]);
 
+  // 辅助函数：获取当前单元格的渲染区域
+  const getCurrentCellRect = useCallback(
+    (cell: ICellItem): IRectangle => {
+      const [colIndex, rowIndex] = cell;
+      // 通过 gridRef 获取单元格的实际位置和大小
+      const cellBounds = gridRef.current?.getCellBounds(cell);
+
+      if (cellBounds) {
+        return cellBounds;
+      }
+
+      // 如果无法获取，返回估算值
+      return {
+        x: colIndex * 150, // 估算
+        y: rowIndex * rowHeight,
+        width: columns[colIndex]?.width || 150,
+        height: rowHeight,
+      };
+    },
+    [columns, rowHeight]
+  );
+
   const getCellContent = useCallback<(cell: ICellItem) => ICell>(
     (cell) => {
       const [colIndex, rowIndex] = cell;
@@ -343,13 +366,35 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
       if (record !== undefined) {
         const fieldId = columns[colIndex]?.id;
         if (!fieldId) return { type: CellType.Loading };
-        return cellValue2GridDisplay(record, colIndex, false, (tableId, recordId) =>
+
+        const cellData = cellValue2GridDisplay(record, colIndex, false, (tableId, recordId) =>
           setExpandRecord({ tableId, recordId })
         );
+
+        // 如果是单选单元格，获取 draw 方法中的真实判断结果
+        if (cellData.type === CellType.Select) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const selectCell = cellData as any;
+
+          // 获取当前单元格的渲染区域
+          const rect = getCurrentCellRect(cell);
+
+          // 直接从 draw 方法的判断结果中获取
+          const hasEllipsis = getSelectCellEllipsisState(selectCell, rect);
+
+          // 扩展单元格数据
+          return {
+            ...selectCell,
+            hasEllipsis,
+            fullText: hasEllipsis ? selectCell.displayData?.join('\n') : undefined,
+          };
+        }
+
+        return cellData;
       }
       return { type: CellType.Loading };
     },
-    [recordMap, columns, cellValue2GridDisplay]
+    [recordMap, columns, cellValue2GridDisplay, getCurrentCellRect]
   );
 
   const onCellEdited = useCallback(
@@ -740,10 +785,11 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
 
   const componentId = useMemo(() => uniqueId('grid-view-'), []);
 
+  // eslint-disable-next-line sonarjs/cognitive-complexity
   const onItemHovered = (type: RegionType, bounds: IRectangle, cellItem: ICellItem) => {
     const [columnIndex] = cellItem;
+    const cell = getCellContent(cellItem);
     const { description } = columns[columnIndex] ?? {};
-
     closeTooltip();
 
     if (type === RegionType.ColumnDescription && description) {
@@ -768,6 +814,20 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
         text: t('table:view.dragToolTip'),
         position: bounds,
       });
+    }
+
+    // 处理单选单元格的省略号情况
+    if ([RegionType.Cell, RegionType.ActiveCell].includes(type) && cell.type === CellType.Select) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const selectCell = cell as any;
+      if (selectCell.hasEllipsis && selectCell.fullText) {
+        openTooltip({
+          id: componentId,
+          text: selectCell.fullText,
+          position: bounds,
+        });
+        return; // 如果显示了省略号提示，就不显示协作者信息
+      }
     }
 
     if ([RegionType.Cell, RegionType.ActiveCell].includes(type) && collaborators.length) {

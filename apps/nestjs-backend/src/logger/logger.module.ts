@@ -19,8 +19,28 @@ export class LoggerModule {
           pinoHttp: {
             serializers: {
               req(req) {
-                delete req.headers;
-                return req;
+                // 保留请求体信息，但过滤敏感的headers
+                const sensitiveHeaders = ['authorization', 'cookie', 'x-api-key', 'x-auth-token'];
+                const filteredHeaders = { ...req.headers };
+
+                // 过滤敏感headers
+                sensitiveHeaders.forEach((header) => {
+                  if (filteredHeaders[header]) {
+                    filteredHeaders[header] = '[REDACTED]';
+                  }
+                });
+
+                return {
+                  id: req.id,
+                  method: req.method,
+                  url: req.url,
+                  query: req.query,
+                  params: req.params,
+                  body: req.body,
+                  headers: filteredHeaders,
+                  remoteAddress: req.remoteAddress,
+                  remotePort: req.remotePort,
+                };
               },
               res(res) {
                 delete res.headers;
