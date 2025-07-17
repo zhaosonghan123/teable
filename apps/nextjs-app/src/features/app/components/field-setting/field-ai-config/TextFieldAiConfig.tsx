@@ -38,6 +38,7 @@ export interface IDifyApp {
     label: string;
     type: string;
     required: boolean;
+    variable: string;
   }[];
 }
 

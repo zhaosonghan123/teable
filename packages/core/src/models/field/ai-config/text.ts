@@ -21,6 +21,8 @@ export const commonFieldAIConfig = z.object({
   groupType: z.string().optional(),
   aiAppId: z.string().optional(),
   type: z.nativeEnum(FieldAIActionType).optional(),
+  appInputConfig: z.record(z.any()).optional(),
+  appOutputConfig: z.array(z.string()).optional(),
 });
 
 export type ICommonFieldAIConfig = z.infer<typeof commonFieldAIConfig>;

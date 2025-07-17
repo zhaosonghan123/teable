@@ -15,8 +15,17 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const { aiConfig } = field;
   const { type, groupType } = aiConfig ?? {};
 
-  const onConfigChange = (key: keyof ISingleSelectFieldClassifyAIConfig, value: unknown) => {
-    console.log(key, value);
+  const onConfigChange = (variable: string, value: string) => {
+    // console.log(variable, value);
+    onChange?.({
+      aiConfig: {
+        ...aiConfig,
+        appInputConfig: {
+          ...aiConfig?.appInputConfig,
+          [variable]: value,
+        },
+      } as typeof aiConfig,
+    });
   };
 
   const getActiveTypes = (type: string) => {
@@ -56,8 +65,8 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
             {variable.label}（字段类型：{getTypeText(variable.type)}）
           </div>
           <FieldSelectForDifyApp
-            // selectedId={(aiConfig as ISingleSelectFieldClassifyAIConfig)?.sourceFieldId}
-            onChange={(fieldId) => onConfigChange('sourceFieldId', fieldId)}
+            selectedId={aiConfig?.appInputConfig?.[variable.variable]}
+            onChange={(fieldId) => onConfigChange(variable.variable, fieldId)}
             activeTypes={getActiveTypes(variable.type)}
           />
         </div>
