@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 import { useQuery } from '@tanstack/react-query';
 import type { IFieldAIConfig } from '@teable/core';
-import { FieldType } from '@teable/core';
+import { FieldType, FieldAIActionType } from '@teable/core';
 import { ChevronDown, ChevronRight, HelpCircle, MagicAi } from '@teable/icons';
 import { getAIConfig } from '@teable/openapi';
 import { useBaseId } from '@teable/sdk/hooks';
@@ -55,7 +55,7 @@ export const FieldAiConfig: React.FC<FieldAiConfigProps> = ({ field, onChange })
     queryFn: () => getAIConfig(baseId).then(({ data }) => data),
   });
 
-  const { type, groupType } = aiConfig ?? {};
+  const { type } = aiConfig ?? {};
   const { fieldAIEnable = false } = usage?.limit ?? {};
   const isExpanded = _isExpanded && fieldAIEnable;
   const { llmProviders = [], modelDefinationMap = {} } = baseAiConfig ?? {};
@@ -148,7 +148,7 @@ export const FieldAiConfig: React.FC<FieldAiConfigProps> = ({ field, onChange })
         {isExpanded && (
           <div className="space-y-2 border-t p-3">
             {getAiConfigRenderer()}
-            {type && groupType === 'base' && (
+            {type && type !== FieldAIActionType.AIApp && (
               <Fragment>
                 <div className="flex flex-col gap-y-2">
                   <span>{t('table:field.aiConfig.label.model')}</span>

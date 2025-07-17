@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
+import { aiAppConfigSchema } from './ai-app';
 import { commonFieldAIConfig, FieldAIActionType } from './text';
 
 export enum ImageQuality {
@@ -39,6 +40,7 @@ export type IAttachmentFieldCustomizeAIConfig = z.infer<
 export const attachmentFieldAIConfigSchema = z.union([
   attachmentFieldGenerateImageAIConfigSchema,
   attachmentFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type IAttachmentFieldAIConfig = z.infer<typeof attachmentFieldAIConfigSchema>;

@@ -13,7 +13,7 @@ interface IFieldDifyAppProps {
 export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const { field, onChange, difyAppList } = props;
   const { aiConfig } = field;
-  const { type, groupType } = aiConfig ?? {};
+  const { type } = aiConfig ?? {};
 
   const onConfigChange = (variable: string, value: string) => {
     // console.log(variable, value);

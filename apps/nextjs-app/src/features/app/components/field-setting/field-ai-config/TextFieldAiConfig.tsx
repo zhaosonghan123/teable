@@ -1,4 +1,5 @@
 import type {
+  IAIAppConfig,
   ISingleSelectFieldClassifyAIConfig,
   ITextFieldAIConfig,
   ITextFieldCustomizeAIConfig,
@@ -45,7 +46,7 @@ export interface IDifyApp {
 export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
   const { field, onChange } = props;
   const { aiConfig } = field;
-  const { type, groupType } = aiConfig ?? {};
+  const { type } = aiConfig ?? {};
 
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -134,6 +135,14 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
     switch (key) {
       case 'type':
         // 当类型改变时，重置整个配置，只保留type和groupType
+        if (type === FieldAIActionType.AIApp) {
+          return onChange?.({
+            aiConfig: {
+              type: FieldAIActionType.AIApp,
+              aiAppId: value as string,
+            } as IAIAppConfig,
+          });
+        }
         return onChange?.({ aiConfig: { type: value, groupType } as ITextFieldAIConfig });
       case 'sourceFieldId':
         return onChange?.({
@@ -177,10 +186,10 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
           candidates={candidates}
         />
       </div>
-      {groupType && groupType === 'aiApp' && (
+      {type && type === 'aiApp' && (
         <FieldDifyAppConfig field={field} onChange={onChange} difyAppList={difyAppList} />
       )}
-      {groupType && groupType === 'base' && (
+      {type && type !== FieldAIActionType.AIApp && (
         <>
           {type && type !== FieldAIActionType.Customization && (
             <div className="flex flex-col gap-y-2">
@@ -209,7 +218,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
             <div className="flex flex-col gap-y-2">
               <span>{t('table:field.aiConfig.label.attachPrompt')}</span>
               <Textarea
-                placeholder={getPlaceholder(type)}
+                placeholder={getPlaceholder(type as FieldAIActionType)}
                 className="w-full"
                 value={(aiConfig as ITextFieldImproveTextAIConfig)?.attachPrompt || ''}
                 onChange={(e) => {
