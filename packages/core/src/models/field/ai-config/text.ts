@@ -11,12 +11,16 @@ export enum FieldAIActionType {
   Customization = 'customization',
   ImageGeneration = 'imageGeneration',
   Rating = 'rating',
+  AIApp = 'aiApp',
 }
 
 export const commonFieldAIConfig = z.object({
   modelKey: z.string(),
   isAutoFill: z.boolean().nullable().optional(),
   attachPrompt: z.string().optional(),
+  groupType: z.string().optional(),
+  aiAppId: z.string().optional(),
+  type: z.nativeEnum(FieldAIActionType).optional(),
 });
 
 export type ICommonFieldAIConfig = z.infer<typeof commonFieldAIConfig>;
