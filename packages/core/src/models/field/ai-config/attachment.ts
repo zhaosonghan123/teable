@@ -40,7 +40,6 @@ export type IAttachmentFieldCustomizeAIConfig = z.infer<
 export const attachmentFieldAIConfigSchema = z.union([
   attachmentFieldGenerateImageAIConfigSchema,
   attachmentFieldCustomizeAIConfigSchema,
-  aiAppConfigSchema,
 ]);
 
 export type IAttachmentFieldAIConfig = z.infer<typeof attachmentFieldAIConfigSchema>;

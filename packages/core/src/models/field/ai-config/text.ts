@@ -20,8 +20,6 @@ export const commonFieldAIConfig = z.object({
   isAutoFill: z.boolean().nullable().optional(),
   attachPrompt: z.string().optional(),
   type: z.nativeEnum(FieldAIActionType).optional(),
-  appInputConfig: z.record(z.any()).optional(),
-  appOutputConfig: z.array(z.string()).optional(),
 });
 
 export type ICommonFieldAIConfig = z.infer<typeof commonFieldAIConfig>;
@@ -69,7 +67,6 @@ export const textFieldAIConfigSchema = z.union([
   textFieldTranslateAIConfigSchema,
   textFieldImproveTextAIConfigSchema,
   textFieldCustomizeAIConfigSchema,
-  aiAppConfigSchema,
 ]);
 
 export type ITextFieldAIConfig = z.infer<typeof textFieldAIConfigSchema>;

@@ -1,15 +1,11 @@
 import { z } from 'zod';
-import { FieldAIActionType } from './text';
+import { FieldAIActionType, commonFieldAIConfig } from './text';
 
-export const aiAppConfigSchema = z.object({
+export const aiAppConfigSchema = commonFieldAIConfig.extend({
   type: z.literal(FieldAIActionType.AIApp),
-  groupType: z.string(),
-  appInputConfig: z.record(z.any()).optional(),
-  appOutputConfig: z.array(z.string()).optional(),
-  isAutoFill: z.boolean().nullable().optional(),
-  modelKey: z.string().nullable().optional(),
-  aiAppId: z.string().optional(),
-  attachPrompt: z.string().nullable().optional(),
+  appInputConfig: z.record(z.string()),
+  appOutputConfig: z.array(z.string()),
+  aiAppId: z.string(),
 });
 
 export type IAIAppConfig = z.infer<typeof aiAppConfigSchema>;

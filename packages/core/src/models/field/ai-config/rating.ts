@@ -21,7 +21,6 @@ export type IRatingFieldCustomizeAIConfig = z.infer<typeof ratingFieldCustomizeA
 export const ratingFieldAIConfigSchema = z.union([
   ratingFieldRatingAIConfigSchema,
   ratingFieldCustomizeAIConfigSchema,
-  aiAppConfigSchema,
 ]);
 
 export type IRatingFieldAIConfig = z.infer<typeof ratingFieldAIConfigSchema>;

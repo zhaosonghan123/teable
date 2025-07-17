@@ -24,7 +24,6 @@ export type IMultipleSelectFieldCustomizeAIConfig = z.infer<
 export const multipleSelectFieldAIConfigSchema = z.union([
   multipleSelectFieldTagAIConfigSchema,
   multipleSelectFieldCustomizeAIConfigSchema,
-  aiAppConfigSchema,
 ]);
 
 export type IMultipleSelectFieldAIConfig = z.infer<typeof multipleSelectFieldAIConfigSchema>;

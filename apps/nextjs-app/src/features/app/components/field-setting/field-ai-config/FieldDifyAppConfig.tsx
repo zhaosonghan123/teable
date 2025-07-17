@@ -1,4 +1,4 @@
-import type { ISingleSelectFieldClassifyAIConfig } from '@teable/core';
+import type { IAIAppConfig } from '@teable/core';
 import { FieldType } from '@teable/core';
 import type { IFieldEditorRo } from '../type';
 import { FieldSelectForDifyApp } from './components/field-select';
@@ -12,8 +12,8 @@ interface IFieldDifyAppProps {
 
 export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const { field, onChange, difyAppList } = props;
-  const { aiConfig } = field;
-  const { type } = aiConfig ?? {};
+  const { aiConfig } = field as { aiConfig: IAIAppConfig };
+  const { type, aiAppId, appInputConfig, appOutputConfig } = aiConfig ?? {};
 
   const onConfigChange = (variable: string, value: string) => {
     // console.log(variable, value);
@@ -54,7 +54,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     return '';
   };
 
-  const difyApp = difyAppList.find((app) => app.id === type);
+  const difyApp = difyAppList.find((app) => app.id === aiAppId);
 
   return (
     <div className="flex flex-col gap-y-2">

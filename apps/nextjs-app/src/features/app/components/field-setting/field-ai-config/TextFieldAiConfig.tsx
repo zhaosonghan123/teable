@@ -135,15 +135,18 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
     switch (key) {
       case 'type':
         // 当类型改变时，重置整个配置，只保留type和groupType
-        if (type === FieldAIActionType.AIApp) {
+        if (groupType === 'aiApp') {
           return onChange?.({
             aiConfig: {
               type: FieldAIActionType.AIApp,
               aiAppId: value as string,
+              modelKey: '',
+              appInputConfig: {},
+              appOutputConfig: [],
             } as IAIAppConfig,
           });
         }
-        return onChange?.({ aiConfig: { type: value, groupType } as ITextFieldAIConfig });
+        return onChange?.({ aiConfig: { type: value } as ITextFieldAIConfig });
       case 'sourceFieldId':
         return onChange?.({
           aiConfig: { ...aiConfig, sourceFieldId: value as string } as ITextFieldAIConfig,
@@ -186,7 +189,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
           candidates={candidates}
         />
       </div>
-      {type && type === 'aiApp' && (
+      {type && type === FieldAIActionType.AIApp && (
         <FieldDifyAppConfig field={field} onChange={onChange} difyAppList={difyAppList} />
       )}
       {type && type !== FieldAIActionType.AIApp && (
