@@ -65,6 +65,7 @@ export const aiAppConfigSchema = commonFieldAIConfig.extend({
   aiAppId: z.string(),
   appInputConfig: z.record(z.string()),
   appOutputConfig: z.array(z.string()),
+  testResult: z.record(z.string()).optional(),
 });
 
 export type IAiAppConfig = z.infer<typeof aiAppConfigSchema>;

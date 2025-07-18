@@ -1,7 +1,11 @@
+import { useMutation } from '@tanstack/react-query';
 import type { IAiAppConfig } from '@teable/core';
 import { FieldType, FieldAIActionType } from '@teable/core';
-import type { IDifyAppVo } from '@teable/openapi-ee';
+import type { IDifyAppVo } from '@teable/openapi';
+import { runDifyApp } from '@teable/openapi';
+import { useRecords } from '@teable/sdk/hooks';
 import { JsonSelector } from '@teable/ui-lib/base/selector/JsonSelector';
+import { Button } from '@teable/ui-lib/shadcn';
 import type { IFieldEditorRo } from '../type';
 import { FieldSelectForDifyApp } from './components/field-select';
 
@@ -18,6 +22,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const aiAppId = isAiApp ? (aiConfig as IAiAppConfig).aiAppId : undefined;
   const appInputConfig = isAiApp ? (aiConfig as IAiAppConfig).appInputConfig : undefined;
   const appOutputConfig = isAiApp ? (aiConfig as IAiAppConfig).appOutputConfig : undefined;
+  const testResult = isAiApp ? (aiConfig as IAiAppConfig).testResult : undefined;
 
   const onVariableChange = (variable: string, value: string) => {
     // console.log(variable, value);
@@ -40,6 +45,9 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       } as IAiAppConfig,
     });
   };
+
+  const { records } = useRecords();
+  const firstRecord = records?.[0];
 
   const getActiveTypes = (type: string) => {
     if (type === 'select') {
@@ -136,6 +144,75 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     },
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getFieldVauleByFieldId = (record: any, fieldId: string) => {
+    // 根据 fieldId 获取 record 中的值
+    const field = record.fields?.[fieldId];
+    const fieldType = record.fieldMap?.[fieldId]?.type;
+    switch (fieldType) {
+      case FieldType.User:
+        return field?.[0]?.title;
+      case FieldType.Attachment:
+        return {
+          type: field?.[0]?.mimetype.split('/')[0],
+          url: field?.[0]?.presignedUrl,
+          transfer_method: 'remote_url',
+        };
+      case FieldType.LastModifiedBy:
+      case FieldType.CreatedBy:
+        return field?.title;
+      default:
+        return field;
+    }
+  };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getInputValueByType = (value: any, type: string) => {
+    if (type === 'file-list') {
+      return [value];
+    }
+    if (type === 'file') {
+      return value;
+    }
+    return value?.toString() || '';
+  };
+
+  const { mutate: runDifyAppMutation } = useMutation({
+    mutationFn: async () => {
+      // 根据 appInputConfig 中的字段映射，构建输入数据
+      const inputs: Record<string, string> = {};
+      if (firstRecord && appInputConfig) {
+        Object.entries(appInputConfig).forEach(([variable, fieldId]) => {
+          const value = (inputs[variable] = getFieldVauleByFieldId(firstRecord, fieldId));
+          const variableType = difyApp?.variables?.find((v) => v.variable === variable)?.type;
+          inputs[variable] = getInputValueByType(value, variableType as string);
+        });
+      }
+      console.log('inputs', inputs);
+      return runDifyApp({
+        appId: aiAppId!,
+        inputs,
+        context: null,
+      });
+    },
+    onSuccess: (data) => {
+      onChange?.({
+        aiConfig: {
+          ...aiConfig,
+          testResult: data.data.data as unknown as Record<string, string>,
+        } as IAiAppConfig,
+      });
+    },
+  });
+
+  const onTestResultChange = () => {
+    if (!records?.length) {
+      console.log('没有记录数据');
+      return;
+    }
+    runDifyAppMutation();
+  };
+
   return (
     <div className="flex flex-col gap-y-2">
       <span className="text-sm">来源信息配置</span>
@@ -151,13 +228,18 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
           />
         </div>
       ))}
-      <span>输出信息配置</span>
-      <JsonSelector
-        data={jsonSelectorData}
-        selectedPaths={appOutputConfig}
-        multiple={false}
-        onChange={(keys, paths) => onOutputConfigChange(paths)}
-      />
+      {!testResult && <Button onClick={() => onTestResultChange()}>测试运行</Button>}
+      {testResult && (
+        <>
+          <span>输出信息配置</span>
+          <JsonSelector
+            data={jsonSelectorData}
+            selectedPaths={appOutputConfig}
+            multiple={false}
+            onChange={(keys, paths) => onOutputConfigChange(paths)}
+          />
+        </>
+      )}
     </div>
   );
 };

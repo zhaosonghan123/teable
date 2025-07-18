@@ -12,7 +12,7 @@ import type {
 } from '@teable/core';
 import { FieldAIActionType } from '@teable/core';
 import { Edit, Export, Layers, Pencil, Translation } from '@teable/icons';
-import { getAvailableApps } from '@teable/openapi-ee';
+import { getAvailableApps } from '@teable/openapi';
 import { useBaseId } from '@teable/sdk/hooks';
 import { SelectorGroup } from '@teable/ui-lib/base';
 import { Input, Textarea } from '@teable/ui-lib/shadcn';

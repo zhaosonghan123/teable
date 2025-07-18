@@ -2,7 +2,7 @@ import { axios } from '../axios';
 import { registerRoute } from '../utils';
 import { z } from '../zod';
 
-export const RUN_DIFY_APP = '/api/dify-app/run';
+export const RUN_DIFY_APP = '/dify-app/run';
 
 export const runDifyAppRoSchema = z.object({
   appId: z.string(),
