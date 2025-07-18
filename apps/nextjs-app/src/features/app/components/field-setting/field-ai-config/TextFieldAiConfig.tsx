@@ -1,3 +1,5 @@
+import data from '@emoji-mart/data';
+import { useQuery } from '@tanstack/react-query';
 import type {
   IAiAppConfig,
   ISingleSelectFieldClassifyAIConfig,
@@ -10,16 +12,20 @@ import type {
 } from '@teable/core';
 import { FieldAIActionType } from '@teable/core';
 import { Edit, Export, Layers, Pencil, Translation } from '@teable/icons';
+import { getAvailableApps } from '@teable/openapi-ee';
+import { useBaseId } from '@teable/sdk/hooks';
 import { SelectorGroup } from '@teable/ui-lib/base';
 import { Input, Textarea } from '@teable/ui-lib/shadcn';
+import { init } from 'emoji-mart';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useMemo } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import type { IFieldEditorRo } from '../type';
 import { AttachmentSelect, FieldSelect, PromptEditorContainer } from './components';
 import { FieldDifyAppConfig } from './FieldDifyAppConfig';
 
+init({ data });
 interface ITextFieldAiConfigProps {
   field: Partial<IFieldEditorRo>;
   onChange?: (partialField: Partial<IFieldEditorRo>) => void;
@@ -49,13 +55,17 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
   const { type, aiAppId } = (aiConfig as IAiAppConfig) ?? {};
 
   const { t } = useTranslation(tableConfig.i18nNamespaces);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [difyAppList, setDifyAppList] = useState<IDifyApp[]>([]);
-  useEffect(() => {
-    getDifyAppList().then((res) => {
-      setDifyAppList(res?.data || []);
-    });
-  }, []);
+  const baseId = useBaseId() as string;
+  const { data: difyAppList = [] } = useQuery({
+    queryKey: ['available-apps', baseId],
+    queryFn: () =>
+      getAvailableApps({ baseId }).then((res) => {
+        console.log('res', res);
+        console.log('res.data', res.data);
+        return res.data.data;
+      }),
+    enabled: !!baseId,
+  });
 
   const candidates = useMemo(
     () => [
@@ -93,8 +103,13 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
       {
         label: '智能应用',
         groupType: 'aiApp',
-        children: difyAppList.map((app) => {
-          const icon = <Image src={app?.icon_url} width={16} height={16} alt={app?.name} />;
+        children: difyAppList?.map((app) => {
+          const icon =
+            app.icon_type === 'emoji' ? (
+              <em-emoji id={app.icon} size={14} />
+            ) : (
+              <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
+            );
           return {
             ...app,
             icon,

@@ -1,15 +1,14 @@
 import type { IAiAppConfig } from '@teable/core';
 import { FieldType, FieldAIActionType } from '@teable/core';
+import type { IDifyAppVo } from '@teable/openapi-ee';
 import { JsonSelector } from '@teable/ui-lib/base/selector/JsonSelector';
-import { useState } from 'react';
 import type { IFieldEditorRo } from '../type';
 import { FieldSelectForDifyApp } from './components/field-select';
-import type { IDifyApp } from './TextFieldAiConfig';
 
 interface IFieldDifyAppProps {
   field: Partial<IFieldEditorRo>;
   onChange?: (partialField: Partial<IFieldEditorRo>) => void;
-  difyAppList: IDifyApp[];
+  difyAppList: IDifyAppVo[];
 }
 
 export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
@@ -140,7 +139,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   return (
     <div className="flex flex-col gap-y-2">
       <span className="text-sm">来源信息配置</span>
-      {difyApp?.variables.map((variable) => (
+      {difyApp?.variables?.map((variable) => (
         <div key={variable.label}>
           <div className="mb-2">
             {variable.label}（字段类型：{getTypeText(variable.type)}）

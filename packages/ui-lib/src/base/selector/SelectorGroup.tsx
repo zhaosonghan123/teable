@@ -12,7 +12,6 @@ import {
   CommandItem,
   CommandList,
   CommandGroup,
-  CommandSeparator,
 } from '../../shadcn';
 
 interface ISelectorItem {
@@ -56,7 +55,7 @@ export const SelectorGroup: React.FC<ISelectorGroupProps> = ({
   const [searchValue, setSearchValue] = useState('');
   const ref = useRef<HTMLButtonElement>(null);
 
-  const { candidatesMap, selected, itemToGroupTypeMap } = useMemo(() => {
+  const { selected, itemToGroupTypeMap } = useMemo(() => {
     const map: Record<string, ISelectorItem> = {};
     const groupTypeMap: Record<string, string> = {};
     let selectedItem: ISelectorItem | undefined;
@@ -80,7 +79,7 @@ export const SelectorGroup: React.FC<ISelectorGroupProps> = ({
 
   // 过滤分组，只显示有匹配结果的分组
   const filteredGroups = useMemo(() => {
-    if (!searchValue) return candidates;
+    if (!searchValue) return candidates.filter((group) => group.children.length > 0);
 
     return candidates
       .map((group) => ({
@@ -134,7 +133,7 @@ export const SelectorGroup: React.FC<ISelectorGroupProps> = ({
           />
           <CommandEmpty>{emptyTip}</CommandEmpty>
           <CommandList>
-            {filteredGroups.map((group, groupIndex) => (
+            {filteredGroups.map((group) => (
               <div key={group.label}>
                 <CommandGroup heading={group.label}>
                   {group.children.map(({ id, name, icon }) => (

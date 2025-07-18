@@ -31,6 +31,7 @@
       "@teable/db-main-prisma": ["../../../packages/db-main-prisma/src/index"],
       "@teable/core": ["../../../packages/core/src/index"],
       "@teable/openapi": ["../../../packages/openapi/src/index"],
+      "@teable/openapi-ee": ["../../../../packages/openapi/src/index"],
       "@teable/icons": ["../../../packages/icons/src/index"]
     },
     "plugins": [
