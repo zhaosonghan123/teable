@@ -55,6 +55,8 @@ export const difyAppVoScheme = z.object({
   publish_permission: z.number(),
   variables: z.array(difyAppVariableVoScheme),
   api_key: z.string(),
+  isEnterprise: z.boolean(),
+  spaceName: z.string(),
 });
 
 export type IDifyAppVo = z.infer<typeof difyAppVoScheme>;
