@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { aiAppConfigSchema } from './ai-app';
 
 export enum FieldAIActionType {
   Summary = 'summary',
@@ -61,12 +60,22 @@ export const textFieldCustomizeAIConfigSchema = commonFieldAIConfig.extend({
 
 export type ITextFieldCustomizeAIConfig = z.infer<typeof textFieldCustomizeAIConfigSchema>;
 
+export const aiAppConfigSchema = commonFieldAIConfig.extend({
+  type: z.literal(FieldAIActionType.AIApp),
+  aiAppId: z.string(),
+  appInputConfig: z.record(z.string()),
+  appOutputConfig: z.array(z.string()),
+});
+
+export type IAiAppConfig = z.infer<typeof aiAppConfigSchema>;
+
 export const textFieldAIConfigSchema = z.union([
   textFieldExtractInfoAIConfigSchema,
   textFieldSummarizeAIConfigSchema,
   textFieldTranslateAIConfigSchema,
   textFieldImproveTextAIConfigSchema,
   textFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type ITextFieldAIConfig = z.infer<typeof textFieldAIConfigSchema>;

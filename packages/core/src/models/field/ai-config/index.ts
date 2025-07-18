@@ -1,13 +1,11 @@
 import { z } from 'zod';
 import { FieldType } from '../constant';
-import { aiAppConfigSchema } from './ai-app';
 import { attachmentFieldAIConfigSchema } from './attachment';
 import { multipleSelectFieldAIConfigSchema } from './multiple-select';
 import { ratingFieldAIConfigSchema } from './rating';
 import { singleSelectFieldAIConfigSchema } from './single-select';
 import { textFieldAIConfigSchema } from './text';
 
-export * from './ai-app';
 export * from './text';
 export * from './single-select';
 export * from './multiple-select';
@@ -20,7 +18,6 @@ export const fieldAIConfigSchema = z.union([
   multipleSelectFieldAIConfigSchema,
   attachmentFieldAIConfigSchema,
   ratingFieldAIConfigSchema,
-  aiAppConfigSchema,
 ]);
 
 export type IFieldAIConfig = z.infer<typeof fieldAIConfigSchema>;

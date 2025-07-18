@@ -1,5 +1,5 @@
 import type {
-  IAIAppConfig,
+  IAiAppConfig,
   ISingleSelectFieldClassifyAIConfig,
   ITextFieldAIConfig,
   ITextFieldCustomizeAIConfig,
@@ -46,7 +46,7 @@ export interface IDifyApp {
 export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
   const { field, onChange } = props;
   const { aiConfig } = field;
-  const { type } = aiConfig ?? {};
+  const { type, aiAppId } = (aiConfig as IAiAppConfig) ?? {};
 
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -143,7 +143,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
               modelKey: '',
               appInputConfig: {},
               appOutputConfig: [],
-            } as IAIAppConfig,
+            } as IAiAppConfig,
           });
         }
         return onChange?.({ aiConfig: { type: value } as ITextFieldAIConfig });
@@ -182,7 +182,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
         <SelectorGroup
           className="w-full"
           placeholder={t('table:field.aiConfig.placeholder.type')}
-          selectedId={type}
+          selectedId={type === FieldAIActionType.AIApp ? aiAppId : type}
           onChange={(id, groupType) => {
             onConfigChange('type', id, groupType);
           }}

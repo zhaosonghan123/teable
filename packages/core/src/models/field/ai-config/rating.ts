@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { aiAppConfigSchema } from './ai-app';
-import { commonFieldAIConfig, FieldAIActionType } from './text';
+import { commonFieldAIConfig, FieldAIActionType, aiAppConfigSchema } from './text';
 
 export const ratingFieldRatingAIConfigSchema = commonFieldAIConfig.extend({
   type: z.literal(FieldAIActionType.Rating),
