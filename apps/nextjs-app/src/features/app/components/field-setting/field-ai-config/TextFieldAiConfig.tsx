@@ -106,6 +106,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
         children: difyAppList?.map((app) => {
           const icon =
             app.icon_type === 'emoji' ? (
+              // @ts-expect-error emoji-mart 类型定义不正确
               <em-emoji id={app.icon} size={14} />
             ) : (
               <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />

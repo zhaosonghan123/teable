@@ -5,7 +5,7 @@ import type { IDifyAppVo } from '@teable/openapi';
 import { runDifyApp } from '@teable/openapi';
 import { useRecords } from '@teable/sdk/hooks';
 import { JsonSelector } from '@teable/ui-lib/base/selector/JsonSelector';
-import { Button } from '@teable/ui-lib/shadcn';
+import { Button, useToast } from '@teable/ui-lib/shadcn';
 import type { IFieldEditorRo } from '../type';
 import { FieldSelectForDifyApp } from './components/field-select';
 
@@ -24,6 +24,8 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const appOutputConfig = isAiApp ? (aiConfig as IAiAppConfig).appOutputConfig : undefined;
   const testResult = isAiApp ? (aiConfig as IAiAppConfig).testResult : undefined;
 
+  const { toast } = useToast();
+
   const onVariableChange = (variable: string, value: string) => {
     // console.log(variable, value);
     onChange?.({
@@ -33,6 +35,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
           ...(isAiApp ? (aiConfig as IAiAppConfig).appInputConfig : {}),
           [variable]: value,
         },
+        appVariables: difyApp?.variables,
       } as IAiAppConfig,
     });
   };
@@ -129,21 +132,6 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
 
   const difyApp = difyAppList.find((app) => app.id === aiAppId);
 
-  const jsonSelectorData = {
-    user: {
-      name: '张三',
-      age: 25,
-      address: {
-        city: '北京',
-        street: '长安街',
-      },
-    },
-    settings: {
-      theme: 'dark',
-      language: 'zh-CN',
-    },
-  };
-
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getFieldVauleByFieldId = (record: any, fieldId: string) => {
     // 根据 fieldId 获取 record 中的值
@@ -177,15 +165,18 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     return value?.toString() || '';
   };
 
-  const { mutate: runDifyAppMutation } = useMutation({
+  const { mutate: runDifyAppMutation, isLoading: isRunning } = useMutation({
     mutationFn: async () => {
       // 根据 appInputConfig 中的字段映射，构建输入数据
       const inputs: Record<string, string> = {};
       if (firstRecord && appInputConfig) {
         Object.entries(appInputConfig).forEach(([variable, fieldId]) => {
-          const value = (inputs[variable] = getFieldVauleByFieldId(firstRecord, fieldId));
-          const variableType = difyApp?.variables?.find((v) => v.variable === variable)?.type;
-          inputs[variable] = getInputValueByType(value, variableType as string);
+          const value = getFieldVauleByFieldId(firstRecord, fieldId);
+          const variableObject = difyApp?.variables?.find((v) => v.variable === variable);
+          // 非必填字段先跳过
+          if (variableObject?.required) {
+            inputs[variable] = getInputValueByType(value, variableObject?.type as string);
+          }
         });
       }
       console.log('inputs', inputs);
@@ -199,7 +190,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       onChange?.({
         aiConfig: {
           ...aiConfig,
-          testResult: data.data.data as unknown as Record<string, string>,
+          testResult: data.data.data?.outputs as unknown as Record<string, string>,
         } as IAiAppConfig,
       });
     },
@@ -210,6 +201,25 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       console.log('没有记录数据');
       return;
     }
+
+    // 检查必填字段是否都已选择
+    const requiredVariables = difyApp?.variables?.filter((v) => v.required) || [];
+    const missingRequiredFields: string[] = [];
+
+    requiredVariables.forEach((variable) => {
+      const fieldId = appInputConfig?.[variable.variable];
+      if (!fieldId) {
+        missingRequiredFields.push(variable.label);
+      }
+    });
+
+    if (missingRequiredFields.length > 0) {
+      toast({
+        title: `请先选择以下必填字段：${missingRequiredFields.join('、')}`,
+      });
+      return;
+    }
+
     runDifyAppMutation();
   };
 
@@ -218,8 +228,11 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       <span className="text-sm">来源信息配置</span>
       {difyApp?.variables?.map((variable) => (
         <div key={variable.label}>
-          <div className="mb-2">
+          <div className="relative mb-2">
             {variable.label}（字段类型：{getTypeText(variable.type)}）
+            {variable.required && (
+              <span className="absolute -right-1 -top-1 text-lg font-bold text-red-500">*</span>
+            )}
           </div>
           <FieldSelectForDifyApp
             selectedId={isAiApp ? appInputConfig?.[variable.variable] : undefined}
@@ -228,12 +241,16 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
           />
         </div>
       ))}
-      {!testResult && <Button onClick={() => onTestResultChange()}>测试运行</Button>}
+      {!testResult && (
+        <Button onClick={() => onTestResultChange()} disabled={isRunning}>
+          {isRunning ? '运行中...' : '测试运行'}
+        </Button>
+      )}
       {testResult && (
         <>
           <span>输出信息配置</span>
           <JsonSelector
-            data={jsonSelectorData}
+            data={testResult}
             selectedPaths={appOutputConfig}
             multiple={false}
             onChange={(keys, paths) => onOutputConfigChange(paths)}
