@@ -9,6 +9,46 @@
   --fc-border-color: hsl(var(--border));
 }
 
+/* 禁用浏览器左滑回退手势 */
+html,
+body {
+  /* 禁用触摸导航手势 */
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: none;
+  /* 对于WebKit浏览器（Safari, Chrome等）禁用默认的滑动手势 */
+  -webkit-overflow-scrolling: touch;
+  /* 禁用用户选择，防止意外触发手势 */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* 防止拖拽 */
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+
+/* 针对特定浏览器的额外控制 */
+* {
+  /* 禁用所有元素的触摸操作导致的默认行为 */
+  touch-action: manipulation;
+  /* 禁用拖拽 */
+  -webkit-user-drag: none;
+}
+
+/* 为了确保应用正常工作，对需要文本选择的元素重新启用 */
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  -khtml-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
 svg.icon {
   fill: currentColor;
 }
