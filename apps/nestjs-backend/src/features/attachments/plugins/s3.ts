@@ -172,18 +172,25 @@ export class S3Storage implements StorageAdapter {
       Bucket: bucket,
       Key: path,
       ResponseContentDisposition: respHeaders?.['Content-Disposition'],
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ...({ 'x-oss-request-method': 'HEAD' } as any),
     });
 
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-expect-error
-    return getSignedUrl(this.s3ClientPrivateNetwork, command, {
+    const signedUrl = await getSignedUrl(this.s3ClientPrivateNetwork, command, {
       expiresIn: expiresIn
         ? Math.min(second(this.config.tokenExpireIn), expiresIn)
         : second(this.config.tokenExpireIn),
-      conditions: [{ AllowedMethods: ['GET', 'HEAD'] }, { 'x-oss-request-method': 'HEAD' }],
     });
+
+    // 为阿里云 OSS 添加支持多种请求方法的参数
+    const url = new URL(signedUrl);
+
+    // 添加支持 GET 和 HEAD 请求的参数
+    // 阿里云 OSS 支持通过多个 x-oss-request-method 参数来支持多种方法
+    url.searchParams.set('x-oss-request-method', 'GET');
+    url.searchParams.append('x-oss-request-method', 'HEAD');
+
+    return url.toString();
   }
   uploadFileWidthPath(
     bucket: string,
