@@ -172,6 +172,8 @@ export class S3Storage implements StorageAdapter {
       Bucket: bucket,
       Key: path,
       ResponseContentDisposition: respHeaders?.['Content-Disposition'],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ...({ 'x-oss-request-method': 'HEAD' } as any),
     });
 
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -180,6 +182,7 @@ export class S3Storage implements StorageAdapter {
       expiresIn: expiresIn
         ? Math.min(second(this.config.tokenExpireIn), expiresIn)
         : second(this.config.tokenExpireIn),
+      conditions: [{ AllowedMethods: ['GET', 'HEAD'] }, { 'x-oss-request-method': 'HEAD' }],
     });
   }
   uploadFileWidthPath(
