@@ -8,11 +8,16 @@ interface IFieldSelectForDifyAppProps {
   selectedId?: string;
   activeTypes?: FieldType[];
   onChange: (fieldId: string) => void;
+  excludeFieldId?: string;
 }
 
 export const FieldSelectForDifyApp: React.FC<IFieldSelectForDifyAppProps> = (props) => {
-  const { selectedId, activeTypes = [], onChange } = props;
-  const fields = useFields({ withHidden: true, withDenied: true });
+  const { selectedId, activeTypes = [], onChange, excludeFieldId } = props;
+  let fields = useFields({ withHidden: true, withDenied: true });
+  // 如果是编辑，需要过滤掉正在编辑的字段
+  if (excludeFieldId) {
+    fields = fields.filter((f) => f.id !== excludeFieldId);
+  }
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   const getFieldStatic = useFieldStaticGetter();
   const disabledHoverText = '该字段类型与应用输入字段类型不匹配';

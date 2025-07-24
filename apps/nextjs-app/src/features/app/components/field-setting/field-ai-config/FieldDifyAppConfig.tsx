@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import type { IAiAppConfig } from '@teable/core';
+import type { IAiAppConfig, IAttachmentCellValue } from '@teable/core';
 import { FieldType, FieldAIActionType } from '@teable/core';
 import type { IDifyAppVo } from '@teable/openapi';
 import { runDifyApp } from '@teable/openapi';
@@ -36,6 +36,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
           [variable]: value,
         },
         appVariables: difyApp?.variables,
+        testResult: undefined,
       } as IAiAppConfig,
     });
   };
@@ -141,11 +142,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       case FieldType.User:
         return field?.[0]?.title;
       case FieldType.Attachment:
-        return {
-          type: field?.[0]?.mimetype.split('/')[0],
-          url: field?.[0]?.presignedUrl,
-          transfer_method: 'remote_url',
-        };
+        return getAttachmentValue(field);
       case FieldType.LastModifiedBy:
       case FieldType.CreatedBy:
         return field?.title;
@@ -154,8 +151,41 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     }
   };
 
+  const getAttachmentValue = (field: IAttachmentCellValue) => {
+    if (!field?.length) {
+      return;
+    }
+    return field.map((item) => ({
+      type: getFileTypeByUrl(item.name, item.mimetype),
+      url: item?.headPreviewUrl,
+      transfer_method: 'remote_url',
+    }));
+  };
+
+  const getFileTypeByUrl = (name: string, mimetype: string) => {
+    const extension = name.split('.').pop() || '';
+    const imageExts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
+    const documentExts = ['pdf', 'doc', 'docx', 'txt', 'md', 'xlsx', 'xls', 'ppt', 'pptx'];
+    const audioExts = ['mp3', 'm4a', 'wav', 'amr'];
+    const videoExts = ['mp4', 'mov', 'mpeg', 'webm'];
+
+    if (imageExts.includes(extension)) return 'image';
+    if (documentExts.includes(extension)) return 'document';
+    if (audioExts.includes(extension)) return 'audio';
+    if (videoExts.includes(extension)) return 'video';
+    const type = mimetype.toLowerCase();
+    if (type.startsWith('image/')) return 'image';
+    if (type.startsWith('video/')) return 'video';
+    if (type.startsWith('audio/')) return 'audio';
+    if (type.startsWith('text/') || type.includes('pdf')) return 'document';
+    return 'custom';
+  };
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getInputValueByType = (value: any, type: string) => {
+    if (!value) {
+      return '';
+    }
     if (type === 'file-list') {
       return [value];
     }
@@ -173,13 +203,10 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
         Object.entries(appInputConfig).forEach(([variable, fieldId]) => {
           const value = getFieldVauleByFieldId(firstRecord, fieldId);
           const variableObject = difyApp?.variables?.find((v) => v.variable === variable);
-          // 非必填字段先跳过
-          if (variableObject?.required) {
-            inputs[variable] = getInputValueByType(value, variableObject?.type as string);
-          }
+
+          inputs[variable] = getInputValueByType(value, variableObject?.type as string);
         });
       }
-      console.log('inputs', inputs);
       return runDifyApp({
         appId: aiAppId!,
         inputs,
@@ -187,6 +214,12 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       });
     },
     onSuccess: (data) => {
+      if (data.data.status) {
+        toast({
+          title: data.data.message,
+        });
+        return;
+      }
       onChange?.({
         aiConfig: {
           ...aiConfig,
@@ -238,6 +271,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
             selectedId={isAiApp ? appInputConfig?.[variable.variable] : undefined}
             onChange={(fieldId) => onVariableChange(variable.variable, fieldId)}
             activeTypes={getActiveTypes(variable.type)}
+            excludeFieldId={field?.id}
           />
         </div>
       ))}
