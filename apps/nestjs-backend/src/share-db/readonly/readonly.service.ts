@@ -17,9 +17,6 @@ export class ReadonlyService {
         config.headers['gaotu-cas-authorization'] = casHeader;
       }
       config.baseURL = `http://localhost:${process.env.PORT}/api`;
-      if (!cookie) {
-        this.logger.error('Auth session cookie is not found in request headers');
-      }
       return config;
     });
   }
