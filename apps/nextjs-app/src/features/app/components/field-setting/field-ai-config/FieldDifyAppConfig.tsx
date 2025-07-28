@@ -187,10 +187,10 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       return '';
     }
     if (type === 'file-list') {
-      return [value];
+      return value;
     }
     if (type === 'file') {
-      return value;
+      return value?.[0];
     }
     return value?.toString() || '';
   };
