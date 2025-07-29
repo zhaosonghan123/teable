@@ -42,15 +42,9 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  Button,
 } from '@teable/ui-lib/shadcn';
 import { useTranslation } from 'next-i18next';
-import { Fragment, useRef, useState, useEffect } from 'react';
+import { Fragment, useRef } from 'react';
 import { useClickAway } from 'react-use';
 import { FieldOperator } from '@/features/app/components/field-setting/type';
 import { tableConfig } from '@/features/i18n/table.config';
@@ -89,10 +83,6 @@ export const FieldMenu = () => {
   const { fields, aiEnable, onSelectionClear, onAutoFill } = headerMenu ?? {};
   const { filterRef, sortRef, groupRef } = useToolBarStore();
 
-  // 添加确认弹窗状态
-  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
-  const [pendingAutoFillFieldId, setPendingAutoFillFieldId] = useState<string | null>(null);
-
   const { mutateAsync: duplicateFieldFn } = useMutation({
     mutationFn: ({
       tableId,
@@ -109,14 +99,6 @@ export const FieldMenu = () => {
     closeHeaderMenu();
   });
 
-  // 监听菜单状态变化，当菜单关闭时重置弹窗状态
-  useEffect(() => {
-    if (!headerMenu && isConfirmDialogOpen) {
-      setIsConfirmDialogOpen(false);
-      setPendingAutoFillFieldId(null);
-    }
-  }, [headerMenu, isConfirmDialogOpen]);
-
   if (!view || !fields?.length || !allFields.length) return null;
 
   const fieldIds = fields.map((f) => f.id);
@@ -129,29 +111,6 @@ export const FieldMenu = () => {
         top: position.y,
       }
     : {};
-
-  // 处理 AutoFill 确认
-  const handleAutoFillConfirm = () => {
-    if (pendingAutoFillFieldId) {
-      onAutoFill?.(pendingAutoFillFieldId);
-    }
-    setIsConfirmDialogOpen(false);
-    setPendingAutoFillFieldId(null);
-    onSelectionClear?.();
-    closeHeaderMenu();
-  };
-
-  // 处理 AutoFill 取消
-  const handleAutoFillCancel = () => {
-    setIsConfirmDialogOpen(false);
-    setPendingAutoFillFieldId(null);
-  };
-
-  // 处理 AutoFill 点击
-  const handleAutoFillClick = (fieldId: string) => {
-    setPendingAutoFillFieldId(fieldId);
-    setIsConfirmDialogOpen(true);
-  };
 
   const insertField = async (isInsertAfter: boolean = true) => {
     const fieldId = fieldIds[0];
@@ -226,8 +185,7 @@ export const FieldMenu = () => {
         hidden:
           !aiEnable || !fields[0].aiConfig || fieldIds.length !== 1 || !permission['record|update'],
         onClick: async () => {
-          handleAutoFillClick(fieldIds[0]);
-          // 不立即关闭菜单，让弹窗处理
+          onAutoFill?.(fieldIds[0]);
         },
       },
     ],
@@ -423,11 +381,8 @@ export const FieldMenu = () => {
                     if (disabled) return;
 
                     await onClick();
-                    // 对于 AutoFill 菜单项，不立即关闭菜单，让弹窗处理
-                    if (type !== MenuItemType.AutoFill) {
-                      onSelectionClear?.();
-                      closeHeaderMenu();
-                    }
+                    onSelectionClear?.();
+                    closeHeaderMenu();
                   }}
                 >
                   {icon}
@@ -469,11 +424,8 @@ export const FieldMenu = () => {
                                 return;
                               }
                               await onClick();
-                              // 对于 AutoFill 菜单项，不立即关闭菜单，让弹窗处理
-                              if (type !== MenuItemType.AutoFill) {
-                                onSelectionClear?.();
-                                closeHeaderMenu();
-                              }
+                              onSelectionClear?.();
+                              closeHeaderMenu();
                             }}
                           >
                             {icon}
@@ -490,26 +442,6 @@ export const FieldMenu = () => {
           </PopoverContent>
         </Popover>
       )}
-
-      {/* AutoFill 确认弹窗 */}
-      <Dialog open={isConfirmDialogOpen} onOpenChange={setIsConfirmDialogOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>{t('table:menu.autoFill')}</DialogTitle>
-          </DialogHeader>
-          <div className="py-4">
-            <p className="text-sm text-muted-foreground">
-              更新将修改列表内容，并覆盖现有记录。若数据量较大，操作耗时可能较久，请耐心等候。
-            </p>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={handleAutoFillCancel}>
-              {t('common:actions.cancel')}
-            </Button>
-            <Button onClick={handleAutoFillConfirm}>{t('common:actions.confirm')}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </>
   );
 };

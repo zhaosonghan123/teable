@@ -1196,7 +1196,7 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
         }}
         closeable={false}
         title={t('table:field.aiConfig.autoFillFieldDialog.title')}
-        description={t('table:field.aiConfig.autoFillFieldDialog.description')}
+        description="更新将修改列表内容，并覆盖现有记录。若数据量较大，操作耗时可能较久，请耐心等候"
         onCancel={() => setAutoFillFieldId(undefined)}
         cancelText={t('common:actions.cancel')}
         confirmText={t('common:actions.update')}
