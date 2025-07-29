@@ -65,7 +65,7 @@ export const aiAppConfigSchema = commonFieldAIConfig.extend({
   aiAppId: z.string(),
   appInputConfig: z.record(z.string()),
   appOutputConfig: z.array(z.string()),
-  testResult: z.record(z.string()).optional(),
+  testResult: z.record(z.union([z.string(), z.number()])).optional(),
   appVariables: z
     .array(
       z.object({
