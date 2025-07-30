@@ -13,7 +13,7 @@ export class NextController {
   @Public()
   @Get('/consumer')
   public redirectToConsumerApplication(@Res() res: express.Response) {
-    return res.redirect('/consumer/apps');
+    return res.redirect('/consumer/my-apps');
   }
 
   @ApiExcludeEndpoint()
