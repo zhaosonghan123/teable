@@ -1,6 +1,6 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import type { INestApplication } from '@nestjs/common';
-import type { IFieldRo, ISelectFieldOptions } from '@teable/core';
+import type { IFieldRo, IFieldVo, ISelectFieldOptions } from '@teable/core';
 import { CellFormat, DriverClient, FieldKeyType, FieldType, Relationship } from '@teable/core';
 import { updateRecords, type ITableFullVo } from '@teable/openapi';
 import {
@@ -811,6 +811,189 @@ describe('OpenAPI RecordController (e2e)', () => {
         fieldKeyType: FieldKeyType.Id,
       });
       expect(records2[0].fields[field.id]).toEqual(undefined);
+    });
+  });
+
+  describe('create record with link field', () => {
+    let table: ITableFullVo;
+    let table2: ITableFullVo;
+    beforeAll(async () => {
+      table = await createTable(baseId, {
+        name: 'table1',
+        records: [],
+      });
+      table2 = await createTable(baseId, {
+        name: 'table2',
+      });
+    });
+
+    afterAll(async () => {
+      await permanentDeleteTable(baseId, table.id);
+      await permanentDeleteTable(baseId, table2.id);
+    });
+
+    it('should create a record with constraint link field', async () => {
+      const linkField = await createField(table.id, {
+        type: FieldType.Link,
+        options: {
+          relationship: Relationship.ManyMany,
+          foreignTableId: table2.id,
+          isOneWay: true,
+        },
+        name: 'link field',
+        dbFieldName: 'link_field',
+      });
+
+      await convertField(table.id, linkField.id, {
+        type: FieldType.Link,
+        options: {
+          relationship: Relationship.ManyMany,
+          foreignTableId: table2.id,
+          isOneWay: true,
+        },
+        name: 'link field',
+        dbFieldName: 'link_field',
+        notNull: true,
+      });
+
+      const textField = await table2.fields[0];
+      await createField(table.id, {
+        dbFieldName: 'lookup_field',
+        type: textField.type,
+        isLookup: true,
+        lookupOptions: {
+          foreignTableId: table2.id,
+          lookupFieldId: textField.id,
+          linkFieldId: linkField.id,
+        },
+      });
+
+      const { records } = await createRecords(table.id, {
+        fieldKeyType: FieldKeyType.Id,
+        records: [
+          {
+            fields: {
+              [linkField.id]: [{ id: table2.records[0].id, title: '' }],
+            },
+          },
+        ],
+      });
+
+      expect(records).toBeDefined();
+    });
+  });
+
+  describe('ops index conflict', () => {
+    let table: ITableFullVo;
+    let tableLinkField: IFieldVo;
+    let linkTable: ITableFullVo;
+    beforeAll(async () => {
+      table = await createTable(baseId, {
+        name: 'table1',
+        fields: [
+          {
+            type: FieldType.SingleLineText,
+            name: 'field1',
+          },
+        ],
+      });
+      linkTable = await createTable(baseId, {
+        name: 'linkTable',
+        fields: [
+          {
+            type: FieldType.SingleLineText,
+            name: 'field1',
+          },
+        ],
+        records: [
+          {
+            fields: {
+              field1: 'test1',
+            },
+          },
+          {
+            fields: {
+              field1: 'test2',
+            },
+          },
+          {
+            fields: {
+              field1: 'test3',
+            },
+          },
+          {
+            fields: {
+              field1: 'test4',
+            },
+          },
+        ],
+      });
+      tableLinkField = await createField(table.id, {
+        name: 'linkField',
+        type: FieldType.Link,
+        options: {
+          relationship: Relationship.ManyMany,
+          foreignTableId: linkTable.id,
+        },
+      });
+    });
+
+    afterAll(async () => {
+      await permanentDeleteTable(baseId, table.id);
+      await permanentDeleteTable(baseId, linkTable.id);
+    });
+
+    it('should create a record with link field', async () => {
+      await Promise.all([
+        createRecords(table.id, {
+          records: [
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[0].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[1].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[2].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[3].id }],
+              },
+            },
+          ],
+        }),
+        createRecords(table.id, {
+          records: [
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[0].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[1].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[2].id }],
+              },
+            },
+            {
+              fields: {
+                [tableLinkField.id]: [{ id: linkTable.records[3].id }],
+              },
+            },
+          ],
+        }),
+      ]);
     });
   });
 });
