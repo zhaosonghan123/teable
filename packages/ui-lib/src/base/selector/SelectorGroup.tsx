@@ -140,6 +140,7 @@ export const SelectorGroup: React.FC<ISelectorGroupProps> = ({
                     <CommandItem
                       key={id}
                       value={id}
+                      title={name}
                       onSelect={() => {
                         const groupType = itemToGroupTypeMap[id];
                         onChange?.(id, groupType);
