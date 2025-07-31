@@ -1027,6 +1027,13 @@ export class FieldDuplicateService {
       aiConfig.sourceFieldId = sourceToTargetFieldMap[aiConfig.sourceFieldId as string];
     }
 
+    if ('appInputConfig' in aiConfig) {
+      const { appInputConfig } = aiConfig;
+      for (const [key, value] of Object.entries(appInputConfig)) {
+        aiConfig.appInputConfig[key] = sourceToTargetFieldMap[value as string];
+      }
+    }
+
     if ('prompt' in aiConfig) {
       const { prompt, attachmentFieldIds = [] } = aiConfig;
       Object.entries(sourceToTargetFieldMap).forEach(([key, value]) => {
@@ -1136,6 +1143,13 @@ export class FieldDuplicateService {
 
       if ('sourceFieldId' in aiConfig) {
         return Boolean(fieldMap[aiConfig.sourceFieldId]);
+      }
+
+      if ('appInputConfig' in aiConfig) {
+        const { appInputConfig } = aiConfig;
+        const referenceFieldIds = Object.values(appInputConfig);
+        const keys = Object.keys(fieldMap);
+        return referenceFieldIds.every((field) => keys.includes(field));
       }
 
       if ('prompt' in aiConfig) {

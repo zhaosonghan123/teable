@@ -14,6 +14,7 @@ import type {
   IUserFieldOptions,
   ITextFieldCustomizeAIConfig,
   ITextFieldSummarizeAIConfig,
+  IAiAppConfig,
 } from '@teable/core';
 import {
   assertNever,
@@ -1488,6 +1489,20 @@ export class FieldSupplementService {
       const { prompt, attachmentFieldIds = [] } = aiConfig as ITextFieldCustomizeAIConfig;
       const fieldIds = extractFieldReferences(prompt);
       const allFieldIds = Array.from(new Set([...fieldIds, ...attachmentFieldIds]));
+      const fieldIdsToCreate = allFieldIds.filter((id) => existingFieldIdSet.has(id));
+
+      return await this.prismaService.txClient().taskReference.createMany({
+        data: fieldIdsToCreate.map((id) => ({
+          fromFieldId: id,
+          toFieldId: fieldId,
+        })),
+      });
+    }
+
+    if (type === FieldAIActionType.AIApp) {
+      const { appInputConfig } = aiConfig as IAiAppConfig;
+      const referenceFieldIds = Object.values(appInputConfig);
+      const allFieldIds = Array.from(new Set([...referenceFieldIds]));
       const fieldIdsToCreate = allFieldIds.filter((id) => existingFieldIdSet.has(id));
 
       return await this.prismaService.txClient().taskReference.createMany({
