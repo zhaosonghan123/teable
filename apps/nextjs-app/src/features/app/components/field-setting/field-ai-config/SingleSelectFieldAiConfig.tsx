@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useQuery } from '@tanstack/react-query';
 import type {
   IAiAppConfig,
@@ -12,13 +13,13 @@ import { getAvailableApps } from '@teable/openapi';
 import { useBaseId } from '@teable/sdk/hooks';
 import { SelectorGroup } from '@teable/ui-lib/base/selector/SelectorGroup';
 import { Textarea } from '@teable/ui-lib/shadcn';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { Fragment, useMemo } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import type { IFieldEditorRo } from '../type';
 import { AttachmentSelect, FieldSelect, PromptEditorContainer } from './components';
 import { FieldDifyAppConfig } from './FieldDifyAppConfig';
+import { getGroupFromDifyAppList } from './TextFieldAiConfig';
 
 interface ISingleSelectFieldAiConfigProps {
   field: Partial<IFieldEditorRo>;
@@ -44,8 +45,10 @@ export const SingleSelectFieldAiConfig = (props: ISingleSelectFieldAiConfigProps
     enabled: !!baseId,
   });
 
-  const candidates = useMemo(
-    () => [
+  const candidates = useMemo(() => {
+    const group = getGroupFromDifyAppList(difyAppList);
+    console.log('group', group);
+    return [
       {
         label: '基础',
         groupType: 'base',
@@ -62,26 +65,9 @@ export const SingleSelectFieldAiConfig = (props: ISingleSelectFieldAiConfigProps
           },
         ],
       },
-      {
-        label: '智能应用',
-        groupType: 'aiApp',
-        children: difyAppList?.map((app) => {
-          const icon =
-            app.icon_type === 'emoji' ? (
-              // @ts-expect-error emoji-mart 类型定义不正确
-              <em-emoji id={app.icon} size={14} />
-            ) : (
-              <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
-            );
-          return {
-            ...app,
-            icon,
-          };
-        }),
-      },
-    ],
-    [t, difyAppList]
-  );
+      ...group,
+    ];
+  }, [t, difyAppList]);
 
   const onConfigChange = (
     key: keyof ISingleSelectFieldClassifyAIConfig | keyof ISingleSelectFieldCustomizeAIConfig,

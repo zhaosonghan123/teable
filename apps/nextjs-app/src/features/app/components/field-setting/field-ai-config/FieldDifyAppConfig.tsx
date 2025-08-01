@@ -8,7 +8,7 @@ import {
 } from '@teable/core';
 import type { IDifyAppVo } from '@teable/openapi';
 import { runDifyApp } from '@teable/openapi';
-import { useRecords, useLanDayjs } from '@teable/sdk/hooks';
+import { useRecords } from '@teable/sdk/hooks';
 import { JsonSelector } from '@teable/ui-lib/base/selector/JsonSelector';
 import { Button, useToast } from '@teable/ui-lib/shadcn';
 import type { IFieldEditorRo } from '../type';
@@ -30,7 +30,6 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const testResult = isAiApp ? (aiConfig as IAiAppConfig).testResult : undefined;
 
   const { toast } = useToast();
-  const dayjs = useLanDayjs();
   const onVariableChange = (variable: string, value: string) => {
     // console.log(variable, value);
     onChange?.({
@@ -172,7 +171,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     }
     return field.map((item) => ({
       type: getFileTypeByUrl(item.name, item.mimetype),
-      url: item?.headPreviewUrl,
+      url: item?.presignedUrl,
       transfer_method: 'remote_url',
     }));
   };

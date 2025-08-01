@@ -36,6 +36,45 @@ export const getDifyAppList = async () => {
   return res?.json();
 };
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const getGroupFromDifyAppList = (difyAppList: any[]) => {
+  const spaceIdMap: Record<string, any> = {};
+  for (const app of difyAppList) {
+    if (spaceIdMap[app.space_id]) {
+      const icon =
+        app.icon_type === 'emoji' ? (
+          // @ts-expect-error emoji-mart 类型定义不正确
+          <em-emoji id={app.icon} size={14} />
+        ) : (
+          <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
+        );
+      spaceIdMap[app.space_id].children.push({
+        ...app,
+        icon,
+      });
+    } else {
+      const icon =
+        app.icon_type === 'emoji' ? (
+          // @ts-expect-error emoji-mart 类型定义不正确
+          <em-emoji id={app.icon} size={14} />
+        ) : (
+          <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
+        );
+      spaceIdMap[app.space_id] = {
+        label: app.spaceName + '的应用',
+        groupType: 'aiApp',
+        children: [
+          {
+            ...app,
+            icon,
+          },
+        ],
+      };
+    }
+  }
+  return Object.values(spaceIdMap);
+};
+
 export interface IDifyApp {
   id: string;
   name: string;
@@ -100,23 +139,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
           },
         ],
       },
-      {
-        label: '智能应用',
-        groupType: 'aiApp',
-        children: difyAppList?.map((app) => {
-          const icon =
-            app.icon_type === 'emoji' ? (
-              // @ts-expect-error emoji-mart 类型定义不正确
-              <em-emoji id={app.icon} size={14} />
-            ) : (
-              <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
-            );
-          return {
-            ...app,
-            icon,
-          };
-        }),
-      },
+      ...getGroupFromDifyAppList(difyAppList),
     ],
     [t, difyAppList]
   );

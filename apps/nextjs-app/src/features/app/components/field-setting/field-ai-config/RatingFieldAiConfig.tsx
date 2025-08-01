@@ -10,13 +10,13 @@ import { getAvailableApps } from '@teable/openapi';
 import { useBaseId } from '@teable/sdk/hooks';
 import { SelectorGroup } from '@teable/ui-lib/base/selector/SelectorGroup';
 import { Textarea } from '@teable/ui-lib/shadcn';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { Fragment, useMemo } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import type { IFieldEditorRo } from '../type';
 import { AttachmentSelect, FieldSelect, PromptEditorContainer } from './components';
 import { FieldDifyAppConfig } from './FieldDifyAppConfig';
+import { getGroupFromDifyAppList } from './TextFieldAiConfig';
 
 interface IRatingFieldAiConfigProps {
   field: Partial<IFieldEditorRo>;
@@ -61,25 +61,7 @@ export const RatingFieldAiConfig = (props: IRatingFieldAiConfigProps) => {
           },
         ],
       },
-      {
-        label: 'AI应用',
-        groupType: 'aiApp',
-        // 由于本文件未定义 difyAppList 和 Image，这里暂时返回空数组，后续如需支持 AI 应用类型请参考 SingleSelectFieldAiConfig 的实现
-        children:
-          difyAppList?.map((app) => {
-            const icon =
-              app.icon_type === 'emoji' ? (
-                // @ts-expect-error emoji-mart 类型定义不正确
-                <em-emoji id={app.icon} size={14} />
-              ) : (
-                <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
-              );
-            return {
-              ...app,
-              icon,
-            };
-          }) || [],
-      },
+      ...getGroupFromDifyAppList(difyAppList),
     ];
   }, [difyAppList, t]);
 

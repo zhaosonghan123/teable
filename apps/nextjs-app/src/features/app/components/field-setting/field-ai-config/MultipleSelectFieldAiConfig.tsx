@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import type {
   IMultipleSelectFieldCustomizeAIConfig,
   IMultipleSelectFieldAIConfig,
-  ITextFieldAIConfig,
   IMultipleSelectFieldTagAIConfig,
   IAiAppConfig,
 } from '@teable/core';
@@ -13,13 +12,13 @@ import { useBaseId } from '@teable/sdk/hooks';
 import { SelectorGroup } from '@teable/ui-lib/base/selector/SelectorGroup';
 import { Textarea } from '@teable/ui-lib/shadcn';
 import { TagIcon } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { Fragment, useMemo } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import type { IFieldEditorRo } from '../type';
 import { AttachmentSelect, FieldSelect, PromptEditorContainer } from './components';
 import { FieldDifyAppConfig } from './FieldDifyAppConfig';
+import { getGroupFromDifyAppList } from './TextFieldAiConfig';
 
 interface IMultipleSelectFieldAiConfigProps {
   field: Partial<IFieldEditorRo>;
@@ -66,24 +65,7 @@ export const MultipleSelectFieldAiConfig = (props: IMultipleSelectFieldAiConfigP
           },
         ],
       },
-      {
-        label: 'AI应用',
-        groupType: 'aiApp',
-        children:
-          difyAppList?.map((app) => {
-            const icon =
-              app.icon_type === 'emoji' ? (
-                // @ts-expect-error emoji-mart 类型定义不正确
-                <em-emoji id={app.icon} size={14} />
-              ) : (
-                <Image src={app.icon_url || ''} width={16} height={16} alt={app.name} />
-              );
-            return {
-              ...app,
-              icon,
-            };
-          }) || [],
-      },
+      ...getGroupFromDifyAppList(difyAppList),
     ];
   }, [difyAppList, t]);
 
