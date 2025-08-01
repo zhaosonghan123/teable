@@ -194,7 +194,7 @@ export const TextFieldAiConfig = (props: ITextFieldAiConfigProps) => {
   return (
     <Fragment>
       <div className="flex flex-col gap-y-2">
-        <span>{t('table:field.aiConfig.label.type')}</span>
+        {/* <span>{t('table:field.aiConfig.label.type')}</span> */}
         <SelectorGroup
           className="w-full"
           placeholder={t('table:field.aiConfig.placeholder.type')}

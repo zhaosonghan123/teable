@@ -1,9 +1,14 @@
 import { useMutation } from '@tanstack/react-query';
 import type { IAiAppConfig, IAttachmentCellValue } from '@teable/core';
-import { FieldType, FieldAIActionType } from '@teable/core';
+import {
+  FieldType,
+  FieldAIActionType,
+  DateFormattingPreset,
+  formatDateToString,
+} from '@teable/core';
 import type { IDifyAppVo } from '@teable/openapi';
 import { runDifyApp } from '@teable/openapi';
-import { useRecords } from '@teable/sdk/hooks';
+import { useRecords, useLanDayjs } from '@teable/sdk/hooks';
 import { JsonSelector } from '@teable/ui-lib/base/selector/JsonSelector';
 import { Button, useToast } from '@teable/ui-lib/shadcn';
 import type { IFieldEditorRo } from '../type';
@@ -25,7 +30,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   const testResult = isAiApp ? (aiConfig as IAiAppConfig).testResult : undefined;
 
   const { toast } = useToast();
-
+  const dayjs = useLanDayjs();
   const onVariableChange = (variable: string, value: string) => {
     // console.log(variable, value);
     onChange?.({
@@ -72,7 +77,6 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
         FieldType.Checkbox,
         FieldType.Formula,
         FieldType.Rollup,
-        FieldType.Link,
         FieldType.CreatedTime,
         FieldType.LastModifiedTime,
         FieldType.CreatedBy,
@@ -92,7 +96,6 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
         FieldType.Checkbox,
         FieldType.Formula,
         FieldType.Rollup,
-        FieldType.Link,
         FieldType.CreatedTime,
         FieldType.LastModifiedTime,
         FieldType.CreatedBy,
@@ -138,15 +141,26 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     // 根据 fieldId 获取 record 中的值
     const field = record.fields?.[fieldId];
     const fieldType = record.fieldMap?.[fieldId]?.type;
+    const fieldInfo = record.fieldMap?.[fieldId];
     switch (fieldType) {
       case FieldType.User:
-        return field?.[0]?.title;
+        return field?.map((item: { title: string }) => item.title).join(',');
       case FieldType.Attachment:
         return getAttachmentValue(field);
       case FieldType.LastModifiedBy:
       case FieldType.CreatedBy:
         return field?.title;
+      case FieldType.Rating:
+      case FieldType.Rollup:
+      case FieldType.Formula:
+        return field || 0;
       default:
+        if (fieldInfo.cellValueType === 'dateTime') {
+          return formatDateToString(
+            field,
+            fieldInfo?.options?.formatting || DateFormattingPreset.ISO
+          );
+        }
         return field;
     }
   };
@@ -257,14 +271,22 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-y-2">
-      <span className="text-sm">来源信息配置</span>
+    <div style={{ marginTop: '16px' }} className="flex flex-col gap-y-2">
+      {/* <span className="text-sm">来源信息配置</span> */}
       {difyApp?.variables?.map((variable) => (
-        <div key={variable.label}>
-          <div className="relative mb-2">
-            {variable.label}（字段类型：{getTypeText(variable.type)}）
+        <div key={variable.label} className="mb-2">
+          <div className="relative mb-2 pl-2">
+            <span>{variable.label}</span>
+            <span className="ml-1 text-xs text-gray-400">
+              （字段类型：{getTypeText(variable.type)}）
+            </span>
             {variable.required && (
-              <span className="absolute -right-1 -top-1 text-lg font-bold text-red-500">*</span>
+              <span
+                style={{ left: '-5px', top: '15%' }}
+                className="absolute text-lg font-bold text-red-500"
+              >
+                *
+              </span>
             )}
           </div>
           <FieldSelectForDifyApp

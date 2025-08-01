@@ -171,7 +171,7 @@ export const SelectorActive: React.FC<ISelectorActiveProps> = ({
               </span>
             </>
           ) : (
-            <span className="shrink-0">{placeholder}</span>
+            <span className="shrink-0 text-gray-400">{placeholder}</span>
           )}
           <div className="grow"></div>
           <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />

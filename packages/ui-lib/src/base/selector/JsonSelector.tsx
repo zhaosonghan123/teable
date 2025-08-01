@@ -93,7 +93,7 @@ export const JsonSelector: React.FC<JsonSelectorProps> = ({
 
   // 获取选中项的显示文本
   const selectedText = useMemo(() => {
-    if (selectedKeys.length === 0) return placeholder;
+    if (selectedKeys.length === 0) return <span className="text-gray-400">{placeholder}</span>;
     if (selectedKeys.length === 1) return selectedKeys[0];
     return `${selectedKeys.length} items selected`;
   }, [selectedKeys, placeholder]);
