@@ -151,8 +151,6 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       case FieldType.CreatedBy:
         return field?.title;
       case FieldType.Rating:
-      case FieldType.Rollup:
-      case FieldType.Formula:
         if (Number.isNaN(Number(field))) {
           return 0;
         }
@@ -200,7 +198,7 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getInputValueByType = (value: any, type: string) => {
-    if (!value) {
+    if (value === undefined || value === null) {
       return '';
     }
     if (type === 'file-list') {
@@ -208,6 +206,13 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
     }
     if (type === 'file') {
       return value?.[0];
+    }
+
+    if (type === 'number') {
+      if (Number.isNaN(Number(value))) {
+        return 0;
+      }
+      return Number(value) || 0;
     }
     return value?.toString() || '';
   };
