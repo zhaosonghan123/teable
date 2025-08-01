@@ -153,7 +153,10 @@ export const FieldDifyAppConfig = (props: IFieldDifyAppProps) => {
       case FieldType.Rating:
       case FieldType.Rollup:
       case FieldType.Formula:
-        return field || 0;
+        if (Number.isNaN(Number(field))) {
+          return 0;
+        }
+        return Number(field) || 0;
       default:
         if (fieldInfo.cellValueType === 'dateTime') {
           return formatDateToString(

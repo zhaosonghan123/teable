@@ -99,7 +99,12 @@ export const JsonSelector: React.FC<JsonSelectorProps> = ({
   }, [selectedKeys, placeholder]);
 
   // 处理选择
-  const handleSelect = (key: string, path: string) => {
+  const handleSelect = (key: string, path: string, isObject: boolean) => {
+    // 只允许选择叶子节点（非对象节点）
+    if (isObject) {
+      return;
+    }
+
     if (multiple) {
       const keyIndex = selectedKeys.indexOf(key);
       const pathIndex = selectedPaths.indexOf(path);
@@ -148,7 +153,7 @@ export const JsonSelector: React.FC<JsonSelectorProps> = ({
         <div key={node.path} onMouseEnter={() => handleMouseEnter(node.path)}>
           <CommandItem
             value={node.key}
-            onSelect={() => handleSelect(node.key, node.path)}
+            onSelect={() => handleSelect(node.key, node.path, node.isObject)}
             className="flex items-center justify-between"
           >
             <div className="flex items-center flex-1 min-w-0">
@@ -178,7 +183,7 @@ export const JsonSelector: React.FC<JsonSelectorProps> = ({
         <CommandItem
           key={node.path}
           value={node.key}
-          onSelect={() => handleSelect(node.key, node.path)}
+          onSelect={() => handleSelect(node.key, node.path, node.isObject)}
           className="flex items-center justify-between"
         >
           <div className="flex items-center flex-1 min-w-0">
