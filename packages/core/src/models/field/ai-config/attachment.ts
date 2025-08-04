@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { commonFieldAIConfig, FieldAIActionType } from './text';
+import { commonFieldAIConfig, FieldAIActionType, aiAppConfigSchema } from './text';
 
 export enum ImageQuality {
   Low = 'low',

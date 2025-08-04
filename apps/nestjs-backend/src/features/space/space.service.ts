@@ -84,7 +84,13 @@ export class SpaceService {
     };
   }
 
-  async filterSpaceListWithAccessToken(spaceList: { id: string; name: string }[]) {
+  async filterSpaceListWithAccessToken(
+    spaceList: {
+      id: string;
+      name: string;
+      spaceType: 'TEAM' | 'PERSONAL' | 'ENTERPRISE';
+    }[]
+  ) {
     const accessTokenId = this.cls.get('accessTokenId');
     if (!accessTokenId) {
       return spaceList;

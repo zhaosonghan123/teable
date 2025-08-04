@@ -874,7 +874,24 @@ export class SelectionService {
     if (diffRecordIds.length) {
       throw new ForbiddenException(`You don't have permission to delete records: ${diffRecordIds}`);
     }
-    await this.recordOpenApiService.deleteRecords(tableId, filteredRecordIds, windowId);
-    return { ids: filteredRecordIds };
+
+    // 分组删除逻辑：当数据大于1000条时，分批删除
+    const batchSize = 1000;
+    const allDeletedIds: string[] = [];
+
+    if (filteredRecordIds.length <= batchSize) {
+      // 数据量小于等于1000条，直接删除
+      await this.recordOpenApiService.deleteRecords(tableId, filteredRecordIds, windowId);
+      allDeletedIds.push(...filteredRecordIds);
+    } else {
+      // 数据量大于1000条，分批删除
+      for (let i = 0; i < filteredRecordIds.length; i += batchSize) {
+        const batchIds = filteredRecordIds.slice(i, i + batchSize);
+        await this.recordOpenApiService.deleteRecords(tableId, batchIds, windowId);
+        allDeletedIds.push(...batchIds);
+      }
+    }
+
+    return { ids: allDeletedIds };
   }
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { commonFieldAIConfig, FieldAIActionType } from './text';
+import { commonFieldAIConfig, FieldAIActionType, aiAppConfigSchema } from './text';
 
 export const multipleSelectFieldTagAIConfigSchema = commonFieldAIConfig.extend({
   type: z.literal(FieldAIActionType.Tag),
@@ -23,6 +23,7 @@ export type IMultipleSelectFieldCustomizeAIConfig = z.infer<
 export const multipleSelectFieldAIConfigSchema = z.union([
   multipleSelectFieldTagAIConfigSchema,
   multipleSelectFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type IMultipleSelectFieldAIConfig = z.infer<typeof multipleSelectFieldAIConfigSchema>;

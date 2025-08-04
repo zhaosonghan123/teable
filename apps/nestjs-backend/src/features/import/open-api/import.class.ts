@@ -150,7 +150,8 @@ export abstract class Importer {
     const result: IAnalyzeVo['worksheets'] = {};
 
     for (const [sheetName, cols] of Object.entries(parseResult)) {
-      const zipColumnInfo = zip(...cols);
+      // 避免使用扩展运算符，直接处理数组转置
+      const zipColumnInfo = cols[0]?.map((_, colIndex) => cols.map((row) => row[colIndex])) || [];
       const existNames: string[] = [];
       const calculatedColumnHeaders = zipColumnInfo.map((column, index) => {
         let isColumnEmpty = true;

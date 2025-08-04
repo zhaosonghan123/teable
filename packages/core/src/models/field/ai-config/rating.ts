@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { commonFieldAIConfig, FieldAIActionType } from './text';
+import { commonFieldAIConfig, FieldAIActionType, aiAppConfigSchema } from './text';
 
 export const ratingFieldRatingAIConfigSchema = commonFieldAIConfig.extend({
   type: z.literal(FieldAIActionType.Rating),
@@ -20,6 +20,7 @@ export type IRatingFieldCustomizeAIConfig = z.infer<typeof ratingFieldCustomizeA
 export const ratingFieldAIConfigSchema = z.union([
   ratingFieldRatingAIConfigSchema,
   ratingFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type IRatingFieldAIConfig = z.infer<typeof ratingFieldAIConfigSchema>;

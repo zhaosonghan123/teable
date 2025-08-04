@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { IdPrefix } from '../../../utils';
-import { commonFieldAIConfig, FieldAIActionType } from './text';
+import { commonFieldAIConfig, FieldAIActionType, aiAppConfigSchema } from './text';
 
 export const singleSelectFieldClassifyAIConfigSchema = commonFieldAIConfig.extend({
   type: z.literal(FieldAIActionType.Classification),
@@ -25,6 +25,7 @@ export type ISingleSelectFieldCustomizeAIConfig = z.infer<
 export const singleSelectFieldAIConfigSchema = z.union([
   singleSelectFieldClassifyAIConfigSchema,
   singleSelectFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type ISingleSelectFieldAIConfig = z.infer<typeof singleSelectFieldAIConfigSchema>;

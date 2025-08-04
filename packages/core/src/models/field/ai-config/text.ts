@@ -11,12 +11,14 @@ export enum FieldAIActionType {
   Customization = 'customization',
   ImageGeneration = 'imageGeneration',
   Rating = 'rating',
+  AIApp = 'aiApp',
 }
 
 export const commonFieldAIConfig = z.object({
   modelKey: z.string(),
   isAutoFill: z.boolean().nullable().optional(),
   attachPrompt: z.string().optional(),
+  type: z.nativeEnum(FieldAIActionType).optional(),
 });
 
 export type ICommonFieldAIConfig = z.infer<typeof commonFieldAIConfig>;
@@ -58,12 +60,33 @@ export const textFieldCustomizeAIConfigSchema = commonFieldAIConfig.extend({
 
 export type ITextFieldCustomizeAIConfig = z.infer<typeof textFieldCustomizeAIConfigSchema>;
 
+export const aiAppConfigSchema = commonFieldAIConfig.extend({
+  type: z.literal(FieldAIActionType.AIApp),
+  aiAppId: z.string(),
+  appInputConfig: z.record(z.string()),
+  appOutputConfig: z.array(z.string()),
+  testResult: z.record(z.any()).optional(),
+  appVariables: z
+    .array(
+      z.object({
+        variable: z.string(),
+        type: z.string(),
+        required: z.boolean(),
+      })
+    )
+    .optional(),
+  appInput: z.record(z.string()).optional(),
+});
+
+export type IAiAppConfig = z.infer<typeof aiAppConfigSchema>;
+
 export const textFieldAIConfigSchema = z.union([
   textFieldExtractInfoAIConfigSchema,
   textFieldSummarizeAIConfigSchema,
   textFieldTranslateAIConfigSchema,
   textFieldImproveTextAIConfigSchema,
   textFieldCustomizeAIConfigSchema,
+  aiAppConfigSchema,
 ]);
 
 export type ITextFieldAIConfig = z.infer<typeof textFieldAIConfigSchema>;

@@ -12,6 +12,7 @@ import {
 import { second } from '../../utils/second';
 import { ATTACHMENT_LG_THUMBNAIL_HEIGHT, ATTACHMENT_SM_THUMBNAIL_HEIGHT } from './constant';
 import StorageAdapter from './plugins/adapter';
+import type { S3Storage } from './plugins/s3';
 import { InjectStorageAdapter } from './plugins/storage';
 import type { IRespHeaders } from './plugins/types';
 
@@ -90,6 +91,14 @@ export class AttachmentsStorageService {
       );
     }
     return url;
+  }
+
+  async getHeadPreviewUrlByPath(
+    bucket: string,
+    path: string,
+    expiresIn: number = this.urlExpireIn
+  ) {
+    return (this.storageAdapter as S3Storage).getHeadPreviewUrl(bucket, path, expiresIn);
   }
 
   async getTableThumbnailUrl(path: string, mimetype: string) {

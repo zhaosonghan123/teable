@@ -3,6 +3,7 @@
 import { join, resolve } from 'path';
 import type { Readable } from 'stream';
 import {
+  DeleteObjectsCommand,
   GetObjectCommand,
   HeadObjectCommand,
   PutObjectCommand,
@@ -172,6 +173,24 @@ export class S3Storage implements StorageAdapter {
       Bucket: bucket,
       Key: path,
       ResponseContentDisposition: respHeaders?.['Content-Disposition'],
+    });
+
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    return getSignedUrl(this.s3ClientPrivateNetwork, command, {
+      expiresIn: expiresIn
+        ? Math.min(second(this.config.tokenExpireIn), expiresIn)
+        : second(this.config.tokenExpireIn),
+    });
+  }
+  async getHeadPreviewUrl(
+    bucket: string,
+    path: string,
+    expiresIn: number = second(this.config.urlExpireIn)
+  ): Promise<string> {
+    const command = new HeadObjectCommand({
+      Bucket: bucket,
+      Key: path,
     });
 
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment

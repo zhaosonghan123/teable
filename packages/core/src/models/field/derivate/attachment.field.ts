@@ -19,6 +19,7 @@ export const attachmentItemSchema = z.object({
   height: z.number().optional(),
   smThumbnailUrl: z.string().optional(),
   lgThumbnailUrl: z.string().optional(),
+  headPreviewUrl: z.string().optional(),
 });
 
 export type IAttachmentItem = z.infer<typeof attachmentItemSchema>;

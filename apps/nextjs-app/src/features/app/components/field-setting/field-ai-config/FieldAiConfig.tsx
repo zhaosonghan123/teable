@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 import { useQuery } from '@tanstack/react-query';
 import type { IFieldAIConfig } from '@teable/core';
-import { FieldType } from '@teable/core';
+import { FieldType, FieldAIActionType } from '@teable/core';
 import { ChevronDown, ChevronRight, HelpCircle, MagicAi } from '@teable/icons';
 import { getAIConfig } from '@teable/openapi';
 import { useBaseId } from '@teable/sdk/hooks';
@@ -148,7 +148,7 @@ export const FieldAiConfig: React.FC<FieldAiConfigProps> = ({ field, onChange })
         {isExpanded && (
           <div className="space-y-2 border-t p-3">
             {getAiConfigRenderer()}
-            {type && (
+            {type && type !== FieldAIActionType.AIApp && (
               <Fragment>
                 <div className="flex flex-col gap-y-2">
                   <span>{t('table:field.aiConfig.label.model')}</span>
@@ -163,32 +163,34 @@ export const FieldAiConfig: React.FC<FieldAiConfigProps> = ({ field, onChange })
                     needGroup
                   />
                 </div>
-                <div className="flex items-center">
-                  <Label htmlFor="autoFill" className="font-normal">
-                    {t('table:field.aiConfig.autoFill.title')}
-                  </Label>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <div className="ml-1 cursor-pointer">
-                          <HelpCircle className="size-4" />
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p className="max-w-[320px]">{t('table:field.aiConfig.autoFill.tip')}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                  <Switch
-                    id="autoFill"
-                    className="ml-2"
-                    checked={Boolean(aiConfig?.isAutoFill)}
-                    onCheckedChange={(checked) => {
-                      onConfigChange('isAutoFill', checked);
-                    }}
-                  />
-                </div>
               </Fragment>
+            )}
+            {type && (
+              <div className="flex items-center">
+                <Label htmlFor="autoFill" className="font-normal">
+                  {t('table:field.aiConfig.autoFill.title')}
+                </Label>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="ml-1 cursor-pointer">
+                        <HelpCircle className="size-4" />
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="max-w-[320px]">{t('table:field.aiConfig.autoFill.tip')}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+                <Switch
+                  id="autoFill"
+                  className="ml-2"
+                  checked={Boolean(aiConfig?.isAutoFill)}
+                  onCheckedChange={(checked) => {
+                    onConfigChange('isAutoFill', checked);
+                  }}
+                />
+              </div>
             )}
           </div>
         )}

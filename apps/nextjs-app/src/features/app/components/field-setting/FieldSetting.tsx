@@ -1,5 +1,5 @@
-import type { IFieldRo } from '@teable/core';
-import { convertFieldRoSchema, FieldType, getOptionsSchema } from '@teable/core';
+import type { IFieldRo, IAiAppConfig } from '@teable/core';
+import { convertFieldRoSchema, FieldType, getOptionsSchema, FieldAIActionType } from '@teable/core';
 import { Share2 } from '@teable/icons';
 import { type IPlanFieldConvertVo } from '@teable/openapi';
 import { useTable, useTableId, useView, useFieldOperations } from '@teable/sdk/hooks';
@@ -209,10 +209,60 @@ const FieldSettingBase = (props: IFieldSettingBase) => {
     onCancel?.();
   };
 
+  // eslint-disable-next-line sonarjs/cognitive-complexity
   const onSave = async () => {
     if (!updateCount) {
       onConfirm?.();
       return;
+    }
+
+    // 验证 AI 配置
+    // 只有 type 为 AIApp 时，才需要验证 AI 配置
+    if (field.aiConfig?.type === FieldAIActionType.AIApp) {
+      const aiConfig = field.aiConfig as IAiAppConfig;
+      const errors: string[] = [];
+
+      // 检查是否选择了 AI 应用
+      if (!aiConfig.aiAppId) {
+        errors.push('请选择AI应用');
+      }
+
+      // 检查必填字段是否已选择
+      if (aiConfig.appVariables && aiConfig.appInputConfig) {
+        const requiredVariables = aiConfig.appVariables.filter((v) => v.required);
+        const missingRequiredFields: string[] = [];
+
+        requiredVariables.forEach((variable) => {
+          const fieldId = aiConfig.appInputConfig?.[variable.variable];
+          if (!fieldId) {
+            missingRequiredFields.push(variable.variable);
+          }
+        });
+
+        if (missingRequiredFields.length > 0) {
+          errors.push(`请先选择以下必填字段：${missingRequiredFields.join('、')}`);
+        }
+      }
+
+      // 检查是否已运行测试
+      if (!aiConfig.testResult) {
+        errors.push('请先运行测试以验证AI应用配置');
+      }
+
+      // 检查是否已选择输出字段
+      if (
+        aiConfig.testResult &&
+        (!aiConfig.appOutputConfig || aiConfig.appOutputConfig.length === 0)
+      ) {
+        errors.push('请选择输出字段配置');
+      }
+
+      if (errors.length > 0) {
+        toast.error('AI配置验证失败', {
+          description: errors.join('\n'),
+        });
+        return;
+      }
     }
 
     const result = convertFieldRoSchema.safeParse(field);

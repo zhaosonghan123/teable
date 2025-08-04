@@ -1258,6 +1258,10 @@ export class RecordService {
               'Content-Disposition': `attachment; filename="${item.name}"`,
             }
           ));
+        const headPreviewUrl = await this.attachmentStorageService.getHeadPreviewUrlByPath(
+          StorageAdapter.getBucket(UploadType.Table),
+          path
+        );
         let smThumbnailUrl: string | undefined;
         let lgThumbnailUrl: string | undefined;
         if (thumbnailPathTokenMap && thumbnailPathTokenMap[token]) {
@@ -1279,6 +1283,7 @@ export class RecordService {
           presignedUrl,
           smThumbnailUrl: isImage ? smThumbnailUrl || presignedUrl : undefined,
           lgThumbnailUrl: isImage ? lgThumbnailUrl || presignedUrl : undefined,
+          headPreviewUrl,
         };
       })
     );

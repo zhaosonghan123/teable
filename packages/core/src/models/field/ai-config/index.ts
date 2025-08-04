@@ -11,6 +11,7 @@ export * from './single-select';
 export * from './multiple-select';
 export * from './attachment';
 export * from './rating';
+
 export const fieldAIConfigSchema = z.union([
   textFieldAIConfigSchema,
   singleSelectFieldAIConfigSchema,
