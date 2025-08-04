@@ -45,9 +45,7 @@ const validateZodSchemaMap: Record<IValidateTypes, ZodType> = {
   [FieldType.Number]: z.any().refine((value) => {
     return !isNaN(Number(value));
   }),
-  [FieldType.LongText]: z
-    .string()
-    .refine((value) => z.string().safeParse(value) && /\n/.test(value)),
+  [FieldType.LongText]: z.string().refine((value) => typeof value === 'string' && /\n/.test(value)),
   [FieldType.SingleLineText]: z.string(),
 };
 
