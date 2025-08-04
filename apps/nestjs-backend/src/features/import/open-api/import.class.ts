@@ -45,7 +45,9 @@ const validateZodSchemaMap: Record<IValidateTypes, ZodType> = {
   [FieldType.Number]: z.any().refine((value) => {
     return !isNaN(Number(value));
   }),
-  [FieldType.LongText]: z.string().refine((value) => typeof value === 'string' && /\n/.test(value)),
+  [FieldType.LongText]: z
+    .string()
+    .refine((value) => z.string().safeParse(value) && /\n/.test(value)),
   [FieldType.SingleLineText]: z.string(),
 };
 
@@ -148,7 +150,8 @@ export abstract class Importer {
     const result: IAnalyzeVo['worksheets'] = {};
 
     for (const [sheetName, cols] of Object.entries(parseResult)) {
-      const zipColumnInfo = zip(...cols);
+      // 避免使用扩展运算符，直接处理数组转置
+      const zipColumnInfo = cols[0]?.map((_, colIndex) => cols.map((row) => row[colIndex])) || [];
       const existNames: string[] = [];
       const calculatedColumnHeaders = zipColumnInfo.map((column, index) => {
         let isColumnEmpty = true;
