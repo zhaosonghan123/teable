@@ -13,10 +13,10 @@ interface IContext {
   userSets?: IUser[];
 }
 
-const userIdSchema = z
-  .string()
-  .startsWith('usr')
-  .or(z.enum(['me']));
+const userIdSchema = z.string();
+// 用户id已经切成casId
+// .startsWith('usr')
+// .or(z.enum(['me']));
 
 export const userFieldOptionsSchema = z.object({
   isMultiple: z.boolean().optional().openapi({

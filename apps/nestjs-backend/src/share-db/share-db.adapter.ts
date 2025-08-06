@@ -256,10 +256,16 @@ export class ShareDbAdapter extends ShareDb.DB {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private async getSnapshotData(docType: IdPrefix, collectionId: string, id: string, options: any) {
     const { cookie, shareId } = this.getCookieAndShareId(options);
+    const gaotuCasAuthorization =
+      options?.casHeader ||
+      options?.['gaotu-cas-authorization'] ||
+      options?.agentCustom?.casHeader ||
+      options?.agentCustom?.['gaotu-cas-authorization'];
     return await this.cls.runWith(
       {
         ...this.cls.get(),
         cookie,
+        gaotuCasAuthorization,
         shareViewId: shareId,
       },
       async () => {
