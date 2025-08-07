@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { hasPermission } from '@teable/core';
-import { ChevronDown, Search } from '@teable/icons';
+import { Search } from '@teable/icons';
 import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase } from '@teable/sdk/hooks';
@@ -68,7 +68,7 @@ export const BaseSidebarHeaderLeft = () => {
   return (
     <div className="flex max-w-full shrink grow items-center">
       <div
-        className="relative size-6 shrink-0 cursor-pointer"
+        className="relative ml-2 h-6 w-3 shrink-0 cursor-pointer"
         onClick={backSpace}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -114,9 +114,9 @@ export const BaseSidebarHeaderLeft = () => {
             {base.name}
           </p>
         )}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <QuickAction>
-            <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
+            <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
               <Search className="size-4 text-[#7A818D]" />
             </Button>
           </QuickAction>
@@ -131,7 +131,7 @@ export const BaseSidebarHeaderLeft = () => {
             onRename={onRename}
             align="start"
           >
-            <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
+            <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
               <Image
                 src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'}
                 alt="back"

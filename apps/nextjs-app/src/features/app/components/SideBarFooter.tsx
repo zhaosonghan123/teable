@@ -1,4 +1,3 @@
-import { Sidebar } from '@teable/icons';
 // import { useSession } from '@teable/sdk';
 import {
   Button,
@@ -7,6 +6,7 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import React from 'react';
 // import { NotificationsManage } from '@/features/app/components/notifications/NotificationsManage';
 // import { UserAvatar } from '@/features/app/components/user/UserAvatar';
@@ -36,7 +36,7 @@ export const SideBarFooter: React.FC = () => {
         <SpaceSubscriptionModal />
         <NotificationsManage /> */}
       </div>
-      <div className="flex w-full justify-start">
+      <div className="flex w-full justify-end">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -46,7 +46,13 @@ export const SideBarFooter: React.FC = () => {
                 size="xs"
                 onClick={toggleSidebar}
               >
-                <Sidebar className="size-4"></Sidebar>
+                <Image
+                  src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sidebar-collapse.svg'}
+                  alt="back"
+                  width={14}
+                  height={14}
+                  className="size-[14px]"
+                />
               </Button>
             </TooltipTrigger>
             <TooltipContent hideWhenDetached={true}>

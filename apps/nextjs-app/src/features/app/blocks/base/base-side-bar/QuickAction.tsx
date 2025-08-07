@@ -39,7 +39,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
 
   return (
     <>
-      <Button className="px-0" size="sm" variant="ghost" onClick={() => setOpen(true)}>
+      <Button className="px-0 h-6" variant="ghost" onClick={() => setOpen(true)}>
         {children}
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
