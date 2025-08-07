@@ -31,7 +31,7 @@ export const HoverWrapper = (props: IHoverWrapperProps) => {
       {
         <div
           className={cn(
-            'fixed flex h-full top-0 transition-[z-index] will-change-auto',
+            'fixed flex h-full top-0 left-0 transition-[z-index] will-change-auto',
             hover ? 'z-30 w-full' : 'w-auto z-0'
           )}
         >
