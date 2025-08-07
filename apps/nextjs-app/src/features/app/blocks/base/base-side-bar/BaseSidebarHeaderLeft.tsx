@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { hasPermission } from '@teable/core';
-import { ChevronsLeft, ChevronDown } from '@teable/icons';
+import { ChevronDown } from '@teable/icons';
 import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase } from '@teable/sdk/hooks';
@@ -11,7 +11,7 @@ import { useRef, useState } from 'react';
 // import { Emoji } from '@/features/app/components/emoji/Emoji';
 import { BaseActionTrigger } from '../../space/component/BaseActionTrigger';
 // import { BaseListTrigger } from '../../space/component/BaseListTrigger';
-
+import BaseBack from './assets/base-back.svg';
 export const BaseSidebarHeaderLeft = () => {
   const base = useBase();
   const router = useRouter();
@@ -61,16 +61,6 @@ export const BaseSidebarHeaderLeft = () => {
     router.push({
       pathname: '/consumer/bases',
     });
-    // if (base.collaboratorType === CollaboratorType.Base) {
-    //   router.push({
-    //     pathname: '/space/shared-base',
-    //   });
-    // } else {
-    //   router.push({
-    //     pathname: '/space/[spaceId]',
-    //     query: { spaceId: base.spaceId },
-    //   });
-    // }
   };
 
   return (
@@ -86,15 +76,8 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        {/* <div className="absolute top-0 size-6 transition-all group-hover/sidebar:opacity-0">
-          {base.icon ? (
-            <Emoji emoji={base.icon} size={'1.5rem'} />
-          ) : (
-            <TeableLogo className="size-6 text-black" />
-          )}
-        </div> */}
-        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" />
-        <ChevronsLeft className="absolute top-0 size-6 transition-all" />
+        <BaseBack className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all group-hover/sidebar:opacity-100" />
+        <BaseBack className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 transition-all" />
       </div>
       <div className="flex shrink grow items-center gap-1 overflow-hidden p-1">
         {renaming ? (
