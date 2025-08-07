@@ -1,16 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { hasPermission } from '@teable/core';
-import { ChevronsLeft, ChevronDown, Menu } from '@teable/icons';
-import { CollaboratorType, deleteBase, updateBase } from '@teable/openapi';
+import { ChevronsLeft, ChevronDown } from '@teable/icons';
+import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase } from '@teable/sdk/hooks';
 import { Button, Input } from '@teable/ui-lib';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
-import { TeableLogo } from '@/components/TeableLogo';
-import { Emoji } from '@/features/app/components/emoji/Emoji';
+// import { TeableLogo } from '@/components/TeableLogo';
+// import { Emoji } from '@/features/app/components/emoji/Emoji';
 import { BaseActionTrigger } from '../../space/component/BaseActionTrigger';
-import { BaseListTrigger } from '../../space/component/BaseListTrigger';
+// import { BaseListTrigger } from '../../space/component/BaseListTrigger';
 
 export const BaseSidebarHeaderLeft = () => {
   const base = useBase();
@@ -92,8 +92,8 @@ export const BaseSidebarHeaderLeft = () => {
           ) : (
             <TeableLogo className="size-6 text-black" />
           )}
-        </div>
-        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" /> */}
+        </div> */}
+        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" />
         <ChevronsLeft className="absolute top-0 size-6 transition-all" />
       </div>
       <div className="flex shrink grow items-center gap-1 overflow-hidden p-1">
@@ -133,11 +133,11 @@ export const BaseSidebarHeaderLeft = () => {
           </Button>
         </BaseActionTrigger>
       </div>
-      <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
+      {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
         <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
           <Menu className="size-4" />
         </Button>
-      </BaseListTrigger>
+      </BaseListTrigger> */}
     </div>
   );
 };
