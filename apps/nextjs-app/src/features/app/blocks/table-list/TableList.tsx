@@ -17,6 +17,7 @@ import { GUIDE_CREATE_TABLE } from '@/components/Guide';
 import type { ICreateDashboardDialogRef } from '../../dashboard/components/CreateDashboardDialog';
 import { CreateDashboardDialog } from '../../dashboard/components/CreateDashboardDialog';
 import { TableImport } from '../import-table';
+import { DashboardList } from './DashboardList';
 import { DraggableList } from './DraggableList';
 import { NoDraggableList } from './NoDraggableList';
 import { useAddTable } from './useAddTable';
@@ -100,8 +101,11 @@ export const TableList: React.FC = () => {
         />
       )}
 
-      <div className="overflow-y-auto px-3">
+      <div className="flex flex-col gap-1 overflow-y-auto px-3">
+        {/* 展示表格列表 */}
         {connected && permission?.['table|update'] ? <DraggableList /> : <NoDraggableList />}
+        {/* 展示仪表盘列表 */}
+        <DashboardList />
       </div>
     </div>
   );
