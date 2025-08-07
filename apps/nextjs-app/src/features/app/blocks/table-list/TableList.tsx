@@ -43,6 +43,7 @@ export const TableList: React.FC = () => {
             {permission?.['table|create'] && (
               <Button variant={'outline'} size={'xs'} className={`${GUIDE_CREATE_TABLE} w-full`}>
                 <AddBoldIcon />
+                新建
               </Button>
             )}
           </div>

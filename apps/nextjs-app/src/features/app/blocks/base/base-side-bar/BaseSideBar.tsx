@@ -1,4 +1,4 @@
-import { Gauge, Lock, MoreHorizontal, Settings, Trash2 } from '@teable/icons';
+import { Lock, MoreHorizontal, Settings, Trash2 } from '@teable/icons';
 import { useBasePermission } from '@teable/sdk/hooks';
 import {
   DropdownMenu,
@@ -20,7 +20,7 @@ import { useMemo } from 'react';
 import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { TableList } from '../../table-list/TableList';
-import { QuickAction } from './QuickAction';
+// import { QuickAction } from './QuickAction';
 
 export const BaseSideBar = () => {
   const router = useRouter();
@@ -40,12 +40,12 @@ export const BaseSideBar = () => {
   }[] = useMemo(
     () =>
       [
-        {
-          href: `/base/${baseId}/dashboard`,
-          label: t('common:noun.dashboard'),
-          Icon: Gauge,
-          hidden: !basePermission?.['base|read'],
-        },
+        // {
+        //   href: `/base/${baseId}/dashboard`,
+        //   label: t('common:noun.dashboard'),
+        //   Icon: Gauge,
+        //   hidden: !basePermission?.['base|read'],
+        // },
         {
           href: `/base/${baseId}/automation`,
           label: t('common:noun.automation'),
@@ -67,9 +67,9 @@ export const BaseSideBar = () => {
   return (
     <>
       <div className="flex flex-col gap-2 px-3">
-        <div>
+        {/* <div>
           <QuickAction>{t('common:quickAction.title')}</QuickAction>
-        </div>
+        </div> */}
         <ul>
           {pageRoutes.map(({ href, label, Icon, disabled }) => {
             return (
