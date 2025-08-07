@@ -2,7 +2,7 @@ import { ChevronsLeft } from '@teable/icons';
 import { useIsMobile } from '@teable/sdk';
 import { Button, cn } from '@teable/ui-lib';
 import type { FC, PropsWithChildren, ReactNode } from 'react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { SIDE_BAR_WIDTH } from '../toggle-side-bar/constant';
 import { HoverWrapper } from '../toggle-side-bar/HoverWrapper';
@@ -13,14 +13,28 @@ interface ISidebarProps {
   headerLeft: ReactNode;
 }
 
+interface ISidebarContextValue {
+  toggleSidebar: () => void;
+}
+
+const SidebarContext = React.createContext<ISidebarContextValue | null>(null);
+
+export const useSidebarContext = () => {
+  const context = React.useContext(SidebarContext);
+  if (!context) {
+    throw new Error('useSidebarContext must be used within a Sidebar component');
+  }
+  return context;
+};
+
 export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
   const { headerLeft, children } = props;
   const isMobile = useIsMobile();
   const [leftVisible, setLeftVisible] = useState(true);
 
-  useHotkeys(`meta+b`, () => {
-    setLeftVisible(!leftVisible);
-  });
+  const toggleSidebar = () => setLeftVisible(!leftVisible);
+
+  useHotkeys(`meta+b`, toggleSidebar);
 
   return (
     <>
@@ -28,7 +42,7 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
         <SheetWrapper>
           <div className="group/sidebar flex size-full flex-col overflow-hidden bg-popover p-5">
             <SidebarHeader headerLeft={headerLeft} />
-            {children}
+            <SidebarContext.Provider value={{ toggleSidebar }}>{children}</SidebarContext.Provider>
           </div>
         </SheetWrapper>
       ) : (
@@ -40,8 +54,10 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="group/sidebar flex size-full flex-col overflow-hidden rounded-lg bg-popover">
-            <SidebarHeader headerLeft={headerLeft} onExpand={() => setLeftVisible(!leftVisible)} />
-            {leftVisible && children}
+            <SidebarHeader headerLeft={headerLeft} />
+            <SidebarContext.Provider value={{ toggleSidebar }}>
+              {leftVisible && children}
+            </SidebarContext.Provider>
           </div>
         </div>
       )}
@@ -53,9 +69,7 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
               className={cn('absolute top-7 p-1 rounded-none -left-0 rounded-r-full z-40')}
               variant={'outline'}
               size="xs"
-              onClick={() => {
-                setLeftVisible(!leftVisible);
-              }}
+              onClick={toggleSidebar}
             >
               <ChevronsLeft className="size-5 rotate-180" />
             </Button>
@@ -66,7 +80,9 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
               onContextMenu={(e) => e.preventDefault()}
             >
               <SidebarHeader headerLeft={headerLeft} />
-              {children}
+              <SidebarContext.Provider value={{ toggleSidebar }}>
+                {children}
+              </SidebarContext.Provider>
             </div>
           </HoverWrapper.content>
         </HoverWrapper>
