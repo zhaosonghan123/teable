@@ -43,10 +43,10 @@ export const BaseLayout: React.FC<{
                 <TableProvider serverData={tableServerData}>
                   <div
                     id="portal"
-                    className="relative flex h-screen w-full items-start overflow-hidden bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)] p-4"
+                    className="relative flex h-screen w-full items-start overflow-hidden bg-[linear-gradient(180deg,#EEF3FF_2.05%,#EFF4FF_100%)] p-4"
                     onContextMenu={(e) => e.preventDefault()}
                   >
-                    <div className="flex size-full">
+                    <div className="flex size-full bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)]">
                       <Sidebar headerLeft={<BaseSidebarHeaderLeft />}>
                         <Fragment>
                           <div className="flex flex-col gap-2 divide-y divide-solid overflow-auto py-2">
@@ -56,7 +56,7 @@ export const BaseLayout: React.FC<{
                           <SideBarFooter />
                         </Fragment>
                       </Sidebar>
-                      <div className="min-w-80 flex-1 bg-white px-3 py-4 peer-[.sidebar-expanded]:ml-3">
+                      <div className="my-4 min-w-80 flex-1 rounded-lg bg-white px-3 peer-[.sidebar-expanded]:ml-3">
                         {children}
                       </div>
                     </div>

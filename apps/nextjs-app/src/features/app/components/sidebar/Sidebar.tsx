@@ -35,11 +35,11 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
         <div
           className={cn('peer flex w-0 flex-shrink-0 h-full rounded-lg', {
             'overflow-hidden sidebar-collapsed': !leftVisible,
-            'w-[216px] sidebar-expanded': leftVisible,
+            'w-[200px] sidebar-expanded': leftVisible,
           })}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <div className="group/sidebar flex size-full flex-col overflow-hidden bg-popover rounded-lg">
+          <div className="group/sidebar flex size-full flex-col overflow-hidden rounded-lg bg-popover">
             <SidebarHeader headerLeft={headerLeft} onExpand={() => setLeftVisible(!leftVisible)} />
             {leftVisible && children}
           </div>
