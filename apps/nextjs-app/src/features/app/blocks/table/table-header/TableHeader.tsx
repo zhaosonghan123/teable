@@ -345,7 +345,7 @@ export const TableHeader: React.FC = () => {
     <Fragment>
       <div
         className={cn(
-          'flex h-[42px] shrink-0 flex-row items-center gap-2 px-4 @container/view-header',
+          'flex h-[42px] shrink-0 flex-row items-center gap-2 @container/view-header',
           tipVisible && 'border-b'
         )}
       >

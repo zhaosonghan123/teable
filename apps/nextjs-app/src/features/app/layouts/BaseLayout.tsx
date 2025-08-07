@@ -56,7 +56,7 @@ export const BaseLayout: React.FC<{
                           <SideBarFooter />
                         </Fragment>
                       </Sidebar>
-                      <div className="my-4 min-w-80 flex-1 rounded-lg bg-white px-3 peer-[.sidebar-collapsed]:mx-4 peer-[.sidebar-expanded]:mx-3">
+                      <div className="my-4 min-w-80 flex-1 rounded-lg peer-[.sidebar-collapsed]:mx-4 peer-[.sidebar-expanded]:mx-3">
                         {children}
                       </div>
                     </div>

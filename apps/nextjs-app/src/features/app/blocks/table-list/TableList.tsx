@@ -43,7 +43,11 @@ export const TableList: React.FC = () => {
         <DropdownMenuTrigger asChild>
           <div className="px-4">
             {permission?.['table|create'] && (
-              <Button variant={'outline'} size={'xs'} className={`${GUIDE_CREATE_TABLE} w-full`}>
+              <Button
+                variant={'outline'}
+                size={'xs'}
+                className={`${GUIDE_CREATE_TABLE} h-[30px] w-full shadow-none`}
+              >
                 <AddBoldIcon />
                 新建
               </Button>
