@@ -1,4 +1,4 @@
-import { File, FileCsv, FileExcel } from '@teable/icons';
+import { File, FileCsv, FileExcel, BarChart2 } from '@teable/icons';
 import { SUPPORTEDTYPE } from '@teable/openapi';
 import { useBasePermission, useConnection } from '@teable/sdk';
 import {
@@ -12,8 +12,10 @@ import {
 import AddBoldIcon from '@teable/ui-lib/icons/app/add-bold.svg';
 import { Button } from '@teable/ui-lib/shadcn/ui/button';
 import { useTranslation } from 'next-i18next';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { GUIDE_CREATE_TABLE } from '@/components/Guide';
+import type { ICreateDashboardDialogRef } from '../../dashboard/components/CreateDashboardDialog';
+import { CreateDashboardDialog } from '../../dashboard/components/CreateDashboardDialog';
 import { TableImport } from '../import-table';
 import { DraggableList } from './DraggableList';
 import { NoDraggableList } from './NoDraggableList';
@@ -26,6 +28,7 @@ export const TableList: React.FC = () => {
   const { t } = useTranslation(['table']);
   const [dialogVisible, setDialogVisible] = useState(false);
   const [fileType, setFileType] = useState<SUPPORTEDTYPE>(SUPPORTEDTYPE.CSV);
+  const createDashboardDialogRef = useRef<ICreateDashboardDialogRef>(null);
   const importFile = (type: SUPPORTEDTYPE) => {
     setDialogVisible(true);
     setFileType(type);
@@ -50,6 +53,20 @@ export const TableList: React.FC = () => {
               {t('table.operator.createBlank')}
             </Button>
           </DropdownMenuItem>
+          <CreateDashboardDialog ref={createDashboardDialogRef}>
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault();
+                createDashboardDialogRef.current?.open();
+              }}
+              className="cursor-pointer"
+            >
+              <Button variant="ghost" size="xs" className="h-4">
+                <BarChart2 className="size-4" />
+                创建一个仪表盘
+              </Button>
+            </DropdownMenuItem>
+          </CreateDashboardDialog>
           <DropdownMenuSeparator />
           <DropdownMenuLabel className="px-4 text-xs font-normal text-muted-foreground">
             {t('table:import.menu.addFromOtherSource')}
