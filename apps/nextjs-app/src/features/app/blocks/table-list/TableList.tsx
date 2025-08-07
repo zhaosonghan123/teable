@@ -1,4 +1,4 @@
-import { File, FileCsv, FileExcel, BarChart2 } from '@teable/icons';
+import { FileCsv, FileExcel } from '@teable/icons';
 import { SUPPORTEDTYPE } from '@teable/openapi';
 import { useBasePermission, useConnection } from '@teable/sdk';
 import {
@@ -17,6 +17,8 @@ import { GUIDE_CREATE_TABLE } from '@/components/Guide';
 import type { ICreateDashboardDialogRef } from '../../dashboard/components/CreateDashboardDialog';
 import { CreateDashboardDialog } from '../../dashboard/components/CreateDashboardDialog';
 import { TableImport } from '../import-table';
+import Dashboard from './assets/dashboard.svg';
+import Table from './assets/table.svg';
 import { DashboardList } from './DashboardList';
 import { DraggableList } from './DraggableList';
 import { NoDraggableList } from './NoDraggableList';
@@ -39,7 +41,7 @@ export const TableList: React.FC = () => {
     <div className="flex w-full flex-col gap-2 overflow-auto pt-4">
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <div className="px-3">
+          <div className="px-4">
             {permission?.['table|create'] && (
               <Button variant={'outline'} size={'xs'} className={`${GUIDE_CREATE_TABLE} w-full`}>
                 <AddBoldIcon />
@@ -48,10 +50,12 @@ export const TableList: React.FC = () => {
             )}
           </div>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-64">
+        <DropdownMenuContent className="w-[168px]">
           <DropdownMenuItem onClick={addTable} className="cursor-pointer">
             <Button variant="ghost" size="xs" className="h-4">
-              <File className="size-4" />
+              <div className="flex size-4 items-center justify-center">
+                <Table />
+              </div>
               {t('table.operator.createBlank')}
             </Button>
           </DropdownMenuItem>
@@ -64,7 +68,9 @@ export const TableList: React.FC = () => {
               className="cursor-pointer"
             >
               <Button variant="ghost" size="xs" className="h-4">
-                <BarChart2 className="size-4" />
+                <div className="flex size-4 items-center justify-center">
+                  <Dashboard />
+                </div>
                 创建一个仪表盘
               </Button>
             </DropdownMenuItem>
