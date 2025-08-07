@@ -1,17 +1,19 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { hasPermission } from '@teable/core';
-import { ChevronDown } from '@teable/icons';
+import { ChevronDown, Search } from '@teable/icons';
 import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase } from '@teable/sdk/hooks';
 import { Button, Input } from '@teable/ui-lib';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
 // import { TeableLogo } from '@/components/TeableLogo';
 // import { Emoji } from '@/features/app/components/emoji/Emoji';
 import { BaseActionTrigger } from '../../space/component/BaseActionTrigger';
 // import { BaseListTrigger } from '../../space/component/BaseListTrigger';
-import BaseBack from './assets/base-back.svg';
+import { QuickAction } from './QuickAction';
+
 export const BaseSidebarHeaderLeft = () => {
   const base = useBase();
   const router = useRouter();
@@ -64,9 +66,9 @@ export const BaseSidebarHeaderLeft = () => {
   };
 
   return (
-    <div className="flex max-w-[calc(100%-28px)] shrink grow items-center">
+    <div className="flex max-w-full shrink grow items-center">
       <div
-        className="relative mr-2 size-6 shrink-0 cursor-pointer"
+        className="relative size-6 shrink-0 cursor-pointer"
         onClick={backSpace}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -76,10 +78,22 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        <BaseBack className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all group-hover/sidebar:opacity-100" />
-        <BaseBack className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 transition-all" />
+        <Image
+          src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
+          alt="back"
+          width={7}
+          height={12}
+          className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all group-hover/sidebar:opacity-100"
+        />
+        <Image
+          src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
+          alt="back"
+          width={7}
+          height={12}
+          className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 transition-all"
+        />
       </div>
-      <div className="flex shrink grow items-center gap-1 overflow-hidden p-1">
+      <div className="flex shrink grow items-center justify-between gap-1 overflow-hidden p-1">
         {renaming ? (
           <form
             onSubmit={(e) => {
@@ -100,21 +114,34 @@ export const BaseSidebarHeaderLeft = () => {
             {base.name}
           </p>
         )}
-        <BaseActionTrigger
-          base={base}
-          showRename={hasUpdatePermission}
-          showDuplicate={hasUpdatePermission}
-          showDelete={hasDeletePermission}
-          showExport={hasUpdatePermission}
-          showMove={hasMovePermission}
-          onDelete={() => deleteBaseMutator(base.id)}
-          onRename={onRename}
-          align="start"
-        >
-          <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
-            <ChevronDown className="size-4" />
-          </Button>
-        </BaseActionTrigger>
+        <div className="flex items-center gap-2">
+          <QuickAction>
+            <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
+              <Search className="size-4 text-[#7A818D]" />
+            </Button>
+          </QuickAction>
+          <BaseActionTrigger
+            base={base}
+            showRename={hasUpdatePermission}
+            showDuplicate={hasUpdatePermission}
+            showDelete={hasDeletePermission}
+            showExport={hasUpdatePermission}
+            showMove={hasMovePermission}
+            onDelete={() => deleteBaseMutator(base.id)}
+            onRename={onRename}
+            align="start"
+          >
+            <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
+              <Image
+                src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'}
+                alt="back"
+                width={12}
+                height={10}
+                className="size-4"
+              />
+            </Button>
+          </BaseActionTrigger>
+        </div>
       </div>
       {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
         <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">

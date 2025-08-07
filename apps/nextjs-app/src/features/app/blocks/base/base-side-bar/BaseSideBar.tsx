@@ -20,7 +20,6 @@ import { useMemo } from 'react';
 import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { TableList } from '../../table-list/TableList';
-// import { QuickAction } from './QuickAction';
 
 export const BaseSideBar = () => {
   const router = useRouter();
@@ -67,9 +66,6 @@ export const BaseSideBar = () => {
   return (
     <>
       <div className="flex flex-col gap-2 px-3">
-        {/* <div>
-          <QuickAction>{t('common:quickAction.title')}</QuickAction>
-        </div> */}
         <ul>
           {pageRoutes.map(({ href, label, Icon, disabled }) => {
             return (
