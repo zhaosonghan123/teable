@@ -1769,6 +1769,7 @@ export class RecordService {
       filter,
     });
     const dbName = viewCte ?? dbTableName;
+    this.logger.log(`autodebug_filterRecordIdsByFilter: ${queryBuilder.toQuery()}`);
     queryBuilder.whereIn(`${dbName}.__id`, recordIds);
     queryBuilder.select(this.knex.ref(`${dbName}.__id`));
     const result = await this.prismaService
