@@ -46,13 +46,13 @@ import { tableConfig } from '@/features/i18n/table.config';
 import { usePluginPanelStorage } from '../../../components/plugin-panel/hooks/usePluginPanelStorage';
 import { TableTrash } from '../../trash/components/TableTrash';
 import { TableTrashDialog } from '../../trash/components/TableTrashDialog';
-import { ExpandViewList } from '../../view/list/ExpandViewList';
+// import { ExpandViewList } from '../../view/list/ExpandViewList';
 import { ViewList } from '../../view/list/ViewList';
 import { useLockedViewTipStore } from '../store';
 import { AddView } from './AddView';
 import { Collaborators } from './Collaborators';
 import { LockedViewTip } from './LockedViewTip';
-import { TableInfo } from './TableInfo';
+// import { TableInfo } from './TableInfo';
 
 const RightList = ({
   className,
@@ -91,6 +91,21 @@ const RightList = ({
   return (
     <div className={cn('flex', className)}>
       {isHydrated && <Collaborators className="flex" />}
+      {/* Gaotu 需要可编辑/可搭建/可管理 */}
+      {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
+        <BaseCollaboratorModalTrigger
+          base={{
+            name: base.name,
+            role: base.role,
+            id: base.id,
+          }}
+        >
+          <Button variant="default" size="xs" className="flex">
+            <UserPlus className="size-4" />{' '}
+            <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
+          </Button>
+        </BaseCollaboratorModalTrigger>
+      )}
       <div className="flex">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -177,21 +192,6 @@ const RightList = ({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {/* Gaotu 需要可编辑/可搭建/可管理 */}
-      {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
-        <BaseCollaboratorModalTrigger
-          base={{
-            name: base.name,
-            role: base.role,
-            id: base.id,
-          }}
-        >
-          <Button variant="default" size="xs" className="flex">
-            <UserPlus className="size-4" />{' '}
-            <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
-          </Button>
-        </BaseCollaboratorModalTrigger>
-      )}
       {/* 
       <BaseCollaboratorModalTrigger
         base={{
@@ -357,8 +357,8 @@ export const TableHeader: React.FC = () => {
           </div>
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
-        <AddView />
-        <div className="grow basis-0"></div>
+        <AddView />1<div className="grow basis-0"></div>
+        2
         <RightList className="hidden gap-2 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
