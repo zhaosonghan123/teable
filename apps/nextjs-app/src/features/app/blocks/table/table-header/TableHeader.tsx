@@ -113,10 +113,11 @@ const RightList = ({
           </Button>
         </AutomationModal>
       )}
+      <ChatTriggerButton />
       <div className="flex">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="xs" className={cn('flex', buttonClassName)}>
+            <Button variant="ghost" size="xs" className={cn('flex p-0', buttonClassName)}>
               <Menu className="size-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -184,11 +185,6 @@ const RightList = ({
             <DropdownMenuItem onSelect={togglePluginPanel}>
               <Puzzle className="mr-1 size-4" />
               {t('plugin:title', '插件')}
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <span className="ml-[-10px] flex">
-                <ChatTriggerButton buttonClassName={buttonClassName} />
-              </span>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <a href={t('help.mainLink')} title={t('help.title')} target="_blank" rel="noreferrer">
@@ -366,7 +362,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="hidden gap-3 @md/view-header:flex" />
+        <RightList className="mr-3 hidden gap-3 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}

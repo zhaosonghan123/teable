@@ -1,4 +1,3 @@
-import { MagicAi } from '@teable/icons';
 import {
   Button,
   cn,
@@ -8,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useChatEnabled } from '../hooks/useChatEnabled';
 import { useChatPanelStore } from '../store/useChatPanelStore';
@@ -25,13 +25,16 @@ export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
     <TooltipWrapper>
       <Button
         variant="ghost"
-        size="xs"
-        className={cn('w-full flex justify-normal relative', buttonClassName)}
+        size="sm"
+        className={cn('h-auto p-0 !hover:bg-transparent', buttonClassName)}
         onClick={toggleChatPanel}
-        disabled={!chatEnabled}
       >
-        <MagicAi className="size-4 text-orange-500" />
-        AI对话
+        <Image
+          src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ai-chat.svg"
+          alt="AI对话"
+          width={16}
+          height={16}
+        />
       </Button>
     </TooltipWrapper>
   );
