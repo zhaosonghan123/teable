@@ -50,6 +50,7 @@ import { TableTrashDialog } from '../../trash/components/TableTrashDialog';
 import { ViewList } from '../../view/list/ViewList';
 import { useLockedViewTipStore } from '../store';
 import { AddView } from './AddView';
+import { AutomationModal } from './AutomationModal';
 import { Collaborators } from './Collaborators';
 import { LockedViewTip } from './LockedViewTip';
 // import { TableInfo } from './TableInfo';
@@ -90,7 +91,7 @@ const RightList = ({
 
   return (
     <div className={cn('flex', className)}>
-      {isHydrated && <Collaborators className="flex" />}
+      {isHydrated && <Collaborators className="mr-1 flex" />}
       {/* Gaotu 需要可编辑/可搭建/可管理 */}
       {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
         <BaseCollaboratorModalTrigger
@@ -100,11 +101,17 @@ const RightList = ({
             id: base.id,
           }}
         >
-          <Button variant="default" size="xs" className="flex">
-            <UserPlus className="size-4" />{' '}
-            <span className="hidden @md/view-header:inline">{t('space:action.invite')}</span>
+          <Button variant="default" size="xs" className="flex px-3 py-[3px]">
+            <span className="hidden @md/view-header:inline">分享</span>
           </Button>
         </BaseCollaboratorModalTrigger>
+      )}
+      {(base.role === 'creator' || base.role === 'owner') && (
+        <AutomationModal>
+          <Button variant="secondary" size="xs" className="flex px-3 py-[3px]">
+            <span className="hidden @md/view-header:inline">{t('common:noun.automation')}</span>
+          </Button>
+        </AutomationModal>
       )}
       <div className="flex">
         <DropdownMenu>
@@ -357,9 +364,9 @@ export const TableHeader: React.FC = () => {
           </div>
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
-        <AddView />1<div className="grow basis-0"></div>
-        2
-        <RightList className="hidden gap-2 @md/view-header:flex" />
+        <AddView />
+        <div className="grow basis-0"></div>
+        <RightList className="hidden gap-3 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
