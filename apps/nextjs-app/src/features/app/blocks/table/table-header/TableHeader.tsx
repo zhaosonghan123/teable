@@ -42,6 +42,7 @@ import { useTranslation } from 'next-i18next';
 import { Fragment, useState } from 'react';
 import { ChatTriggerButton } from '@/features/app/components/ai-chat/panel/ChatTriggerButton';
 import { BaseCollaboratorModalTrigger } from '@/features/app/components/collaborator-manage/base/BaseCollaboratorModal';
+import { NotificationsManage } from '@/features/app/components/notifications/NotificationsManage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { usePluginPanelStorage } from '../../../components/plugin-panel/hooks/usePluginPanelStorage';
 import { TableTrash } from '../../trash/components/TableTrash';
@@ -114,6 +115,7 @@ const RightList = ({
         </AutomationModal>
       )}
       <ChatTriggerButton />
+      <NotificationsManage />
       <div className="flex">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
