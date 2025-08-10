@@ -1,10 +1,6 @@
-import { Lock, MoreHorizontal, Settings, Trash2 } from '@teable/icons';
+import { Lock } from '@teable/icons';
 import { useBasePermission } from '@teable/sdk/hooks';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
   Tooltip,
   TooltipContent,
   TooltipProvider,
@@ -113,7 +109,7 @@ export const BaseSideBar = () => {
               </li>
             );
           })}
-          <DropdownMenu>
+          {/* <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
@@ -157,7 +153,7 @@ export const BaseSideBar = () => {
                 </Button>
               </DropdownMenuItem>
             </DropdownMenuContent>
-          </DropdownMenu>
+          </DropdownMenu> */}
         </ul>
       </div>
       <TableList />

@@ -3,7 +3,7 @@ import { hasPermission } from '@teable/core';
 import { Search } from '@teable/icons';
 import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
-import { useBase } from '@teable/sdk/hooks';
+import { useBase, useBasePermission } from '@teable/sdk/hooks';
 import { Button, Input } from '@teable/ui-lib';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -11,12 +11,14 @@ import { useRef, useState } from 'react';
 // import { TeableLogo } from '@/components/TeableLogo';
 // import { Emoji } from '@/features/app/components/emoji/Emoji';
 import { BaseActionTrigger } from '../../space/component/BaseActionTrigger';
+import { DatabaseTrashModal } from './DatabaseTrashModal';
 // import { BaseListTrigger } from '../../space/component/BaseListTrigger';
 import { QuickAction } from './QuickAction';
 
 export const BaseSidebarHeaderLeft = () => {
   const base = useBase();
   const router = useRouter();
+  const basePermission = useBasePermission();
   const [renaming, setRenaming] = useState<boolean>();
   const [baseName, setBaseName] = useState<string>(base.name);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -58,6 +60,7 @@ export const BaseSidebarHeaderLeft = () => {
   const hasUpdatePermission = hasPermission(base.role, 'base|update');
   const hasDeletePermission = hasPermission(base.role, 'base|delete');
   const hasMovePermission = hasPermission(base.role, 'space|create');
+  const hasTableTrashPermission = basePermission?.['table|trash_read'];
 
   const backSpace = () => {
     router.push({
@@ -120,27 +123,30 @@ export const BaseSidebarHeaderLeft = () => {
               <Search className="size-4 text-[#7A818D]" />
             </Button>
           </QuickAction>
-          <BaseActionTrigger
-            base={base}
-            showRename={hasUpdatePermission}
-            showDuplicate={hasUpdatePermission}
-            showDelete={hasDeletePermission}
-            showExport={hasUpdatePermission}
-            showMove={hasMovePermission}
-            onDelete={() => deleteBaseMutator(base.id)}
-            onRename={onRename}
-            align="start"
-          >
-            <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-              <Image
-                src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'}
-                alt="back"
-                width={12}
-                height={10}
-                className="size-4"
-              />
-            </Button>
-          </BaseActionTrigger>
+          <DatabaseTrashModal>
+            <BaseActionTrigger
+              base={base}
+              showRename={hasUpdatePermission}
+              showDuplicate={hasUpdatePermission}
+              showDelete={hasDeletePermission}
+              showExport={hasUpdatePermission}
+              showMove={hasMovePermission}
+              showTrash={hasTableTrashPermission}
+              onDelete={() => deleteBaseMutator(base.id)}
+              onRename={onRename}
+              align="start"
+            >
+              <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                <Image
+                  src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'}
+                  alt="back"
+                  width={12}
+                  height={10}
+                  className="size-4"
+                />
+              </Button>
+            </BaseActionTrigger>
+          </DatabaseTrashModal>
         </div>
       </div>
       {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>

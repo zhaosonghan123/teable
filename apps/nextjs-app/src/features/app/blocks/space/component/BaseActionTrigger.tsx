@@ -24,8 +24,10 @@ interface IBaseActionTrigger {
   showDuplicate: boolean;
   showExport: boolean;
   showMove: boolean;
+  showTrash?: boolean;
   onRename?: () => void;
   onDelete?: () => void;
+  onTrash?: () => void;
   align?: 'center' | 'end' | 'start';
 }
 
@@ -38,8 +40,10 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
     showDuplicate,
     showExport,
     showMove,
+    showTrash,
     onDelete,
     onRename,
+    onTrash,
     align = 'end',
   } = props;
   const { t } = useTranslation(['common', 'space']);
@@ -143,6 +147,12 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
             >
               <ArrowRight className="mr-2" />
               {t('actions.move')}
+            </DropdownMenuItem>
+          )}
+          {showTrash && (
+            <DropdownMenuItem onClick={onTrash}>
+              <Trash2 className="mr-2" />
+              回收站
             </DropdownMenuItem>
           )}
           {showDelete && (
