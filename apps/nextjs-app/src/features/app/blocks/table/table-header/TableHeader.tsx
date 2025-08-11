@@ -43,12 +43,13 @@ import { Fragment, useState } from 'react';
 import { ChatTriggerButton } from '@/features/app/components/ai-chat/panel/ChatTriggerButton';
 import { BaseCollaboratorModalTrigger } from '@/features/app/components/collaborator-manage/base/BaseCollaboratorModal';
 import { NotificationsManage } from '@/features/app/components/notifications/NotificationsManage';
+import { useSidebarContext } from '@/features/app/components/sidebar/Sidebar';
 import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { usePluginPanelStorage } from '../../../components/plugin-panel/hooks/usePluginPanelStorage';
 import { TableTrash } from '../../trash/components/TableTrash';
 import { TableTrashDialog } from '../../trash/components/TableTrashDialog';
-// import { ExpandViewList } from '../../view/list/ExpandViewList';
+import { ExpandViewList } from '../../view/list/ExpandViewList';
 import { ViewList } from '../../view/list/ViewList';
 import { useLockedViewTipStore } from '../store';
 import { AddView } from './AddView';
@@ -368,6 +369,7 @@ const RightMenu = ({ className }: { className?: string }) => {
 export const TableHeader: React.FC = () => {
   const view = useView();
   const { visible } = useLockedViewTipStore();
+  const { leftVisible } = useSidebarContext();
   const tipVisible = view?.isLocked && visible;
 
   return (
@@ -378,8 +380,13 @@ export const TableHeader: React.FC = () => {
           tipVisible && 'border-b'
         )}
       >
-        {/* <TableInfo className="shrink-0 grow-0" />
-        <ExpandViewList /> */}
+        {/* <TableInfo className="shrink-0 grow-0" /> */}
+        {!leftVisible && (
+          <span>
+            <ExpandViewList />
+            <span className="ml-1 text-xs text-[#D9D9D9]">/</span>
+          </span>
+        )}
         <ScrollArea className="h-[40px]">
           <div className="flex h-[40px] items-center">
             <ViewList />

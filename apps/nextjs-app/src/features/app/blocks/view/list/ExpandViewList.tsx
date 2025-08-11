@@ -1,6 +1,6 @@
 import { verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { ChevronDown, DraggableHandle } from '@teable/icons';
-import { useTablePermission } from '@teable/sdk/hooks';
+import { useTablePermission, useView, useViewId } from '@teable/sdk/hooks';
 import {
   Popover,
   PopoverTrigger,
@@ -25,11 +25,14 @@ export const ExpandViewList = () => {
   const [isDraggable, setIsDraggable] = useState(true);
   const router = useRouter();
   const permission = useTablePermission();
+  const currentView = useView();
+  const currentViewId = useViewId();
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button className="size-7 shrink-0 px-0" size="xs" variant="ghost">
+        <Button className="shrink-0 gap-1 pl-2 pr-1 hover:bg-white" size="sm" variant="ghost">
+          <span className="max-w-20 truncate text-xs">{currentView?.name || '无视图'}</span>
           <ChevronDown className="size-4" />
         </Button>
       </PopoverTrigger>
@@ -52,6 +55,7 @@ export const ExpandViewList = () => {
                 isDragging,
               }) => {
                 const Icon = VIEW_ICON_MAP[type];
+                const isCurrentView = id === currentViewId;
 
                 return (
                   <CommandItem
@@ -62,6 +66,7 @@ export const ExpandViewList = () => {
                       ...style,
                       opacity: isDragging ? '0.6' : '1',
                     }}
+                    className={isCurrentView ? 'bg-muted' : ''}
                     onSelect={() => {
                       router.push(
                         {
