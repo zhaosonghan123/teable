@@ -1,8 +1,9 @@
 import type { RowHeightLevel, IGridViewOptions } from '@teable/core';
-import { ArrowUpDown, Filter as FilterIcon, EyeOff, LayoutList, Share2 } from '@teable/icons';
+import { Share2 } from '@teable/icons';
 import { HideFields, RowHeight, Sort, Group, ViewFilter } from '@teable/sdk';
 import { useView } from '@teable/sdk/hooks/use-view';
 import { cn } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useEffect, useRef } from 'react';
 import { GUIDE_VIEW_FILTERING, GUIDE_VIEW_SORTING, GUIDE_VIEW_GROUPING } from '@/components/Guide';
@@ -46,7 +47,12 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             text={text}
             textClassName="@2xl/toolbar:inline"
           >
-            <EyeOff className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/setting.svg"
+              alt="eye-off"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </HideFields>
@@ -76,7 +82,12 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             )}
             textClassName="@2xl/toolbar:inline"
           >
-            <FilterIcon className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/filter.svg"
+              alt="filter"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </ViewFilter>
@@ -95,7 +106,12 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             )}
             textClassName="@2xl/toolbar:inline"
           >
-            <ArrowUpDown className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sort.svg"
+              alt="sort"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </Sort>
@@ -114,7 +130,12 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             )}
             textClassName="@2xl/toolbar:inline"
           >
-            <LayoutList className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/group.svg"
+              alt="group"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </Group>

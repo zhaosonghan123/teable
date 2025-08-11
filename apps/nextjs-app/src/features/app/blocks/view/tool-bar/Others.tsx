@@ -6,6 +6,7 @@ import { useTranslation } from 'next-i18next';
 import { GUIDE_API_BUTTON } from '@/components/Guide';
 import { SearchButton } from '../search/SearchButton';
 import { PersonalViewSwitch } from './components';
+import { UndoRedoButtons } from './components/UndoRedoButtons';
 import { SharePopover } from './SharePopover';
 import { ToolBarButton } from './ToolBarButton';
 
@@ -119,6 +120,8 @@ const OthersMenu = ({ className, showApi = false }: { className?: string; showAp
 export const Others: React.FC<{ showApi?: boolean }> = ({ showApi = false }) => {
   return (
     <div className="flex flex-1 justify-end @container/toolbar-others md:gap-1">
+      <UndoRedoButtons />
+      <div className="h-4 w-px shrink-0 bg-slate-200"></div>
       <SearchButton />
       <OthersList
         className="hidden @md/toolbar:flex"
