@@ -129,9 +129,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       role="button"
       tabIndex={0}
       className={cn(
-        'flex h-7 max-w-52 items-center overflow-hidden rounded-md bg-popover p-1 text-sm hover:bg-secondary',
+        'flex h-[40px] max-w-52 items-center overflow-hidden rounded-md py-1 px-4 text-sm hover:bg-white rounded-bl-none rounded-br-none',
         {
-          'bg-secondary': isActive,
+          'bg-white': isActive,
         }
       )}
       onDoubleClick={() => {
@@ -157,12 +157,25 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
         <Button
           variant="ghost"
           size="xs"
-          className={cn('m-0 flex w-full rounded-sm p-0', {
-            'bg-secondary': isActive,
-          })}
+          className={cn(
+            'm-0 flex h-[40px] w-full rounded-sm p-0 hover:bg-white rounded-bl-none rounded-br-none',
+            {
+              'bg-white': isActive,
+            }
+          )}
         >
           {isActive && showViewMenu ? (
-            <PopoverTrigger asChild>{commonPart}</PopoverTrigger>
+            <>
+              <PopoverTrigger asChild>{commonPart}</PopoverTrigger>
+              <Button variant="ghost" size="xs" onClick={() => setOpen(true)}>
+                <Image
+                  src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ellipsis-vertical.svg"
+                  alt="ellipsis-vertical"
+                  width={2}
+                  height={12}
+                />
+              </Button>
+            </>
           ) : (
             <PopoverAnchor asChild>{commonPart}</PopoverAnchor>
           )}
