@@ -350,14 +350,14 @@ export const TableHeader: React.FC = () => {
     <Fragment>
       <div
         className={cn(
-          'flex h-[42px] shrink-0 flex-row items-center gap-2 @container/view-header',
+          'flex h-[42px] shrink-0 flex-row items-end gap-2 @container/view-header',
           tipVisible && 'border-b'
         )}
       >
         {/* <TableInfo className="shrink-0 grow-0" />
         <ExpandViewList /> */}
         <ScrollArea className="h-[42px]">
-          <div className="flex h-[42px] items-center gap-2">
+          <div className="flex h-[42px] items-end gap-2">
             <ViewList />
           </div>
           <ScrollBar orientation="horizontal" />

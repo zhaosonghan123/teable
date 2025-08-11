@@ -1,4 +1,3 @@
-import { Undo2, Redo2 } from '@teable/icons';
 import { useTablePermission, useUndoRedo } from '@teable/sdk/hooks';
 import {
   Button,
@@ -7,6 +6,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useModKeyStr } from '@/features/app/utils/get-mod-key-str';
 
@@ -30,7 +30,12 @@ export const UndoRedoButtons = () => {
               disabled={!permission['record|update']}
               onClick={undo}
             >
-              <Undo2 className="size-4" />
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/undo.svg"
+                alt="undo"
+                width={14}
+                height={14}
+              />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
@@ -50,7 +55,12 @@ export const UndoRedoButtons = () => {
               disabled={!permission['record|update']}
               onClick={redo}
             >
-              <Redo2 className="size-4" />
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/redo.svg"
+                alt="redo"
+                width={14}
+                height={14}
+              />
             </Button>
           </TooltipTrigger>
           <TooltipContent>

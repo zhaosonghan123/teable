@@ -1,6 +1,7 @@
-import { ArrowUpRight, Code2, Database, MoreHorizontal } from '@teable/icons';
+import { Code2, Database, MoreHorizontal } from '@teable/icons';
 import { useBaseId, useTableId, useTablePermission } from '@teable/sdk/hooks';
 import { Button, cn, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import { GUIDE_API_BUTTON } from '@/components/Guide';
@@ -32,12 +33,16 @@ const OthersList = ({
         {(text, isActive) => (
           <ToolBarButton
             isActive={isActive}
-            text={text}
             textClassName={textClassName}
             className={buttonClassName}
             disabled={!permission['view|update']}
           >
-            <ArrowUpRight className="size-4" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
+              alt="share"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </SharePopover>
@@ -119,9 +124,9 @@ const OthersMenu = ({ className, showApi = false }: { className?: string; showAp
 
 export const Others: React.FC<{ showApi?: boolean }> = ({ showApi = false }) => {
   return (
-    <div className="flex flex-1 justify-end @container/toolbar-others md:gap-1">
+    <div className="flex flex-1 items-center justify-end @container/toolbar-others md:gap-1">
       <UndoRedoButtons />
-      <div className="h-4 w-px shrink-0 bg-slate-200"></div>
+      <div className="ml-2 h-4 w-px shrink-0 bg-slate-200"></div>
       <SearchButton />
       <OthersList
         className="hidden @md/toolbar:flex"

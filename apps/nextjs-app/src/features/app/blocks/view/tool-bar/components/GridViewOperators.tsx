@@ -180,9 +180,17 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
           if (type === 'fieldNameDisplayLines') onFieldNameDisplayLinesChange(value as number);
         }}
       >
-        {(_, isActive, Icon) => (
+        {(_, isActive) => (
           <ToolBarButton disabled={disabled} isActive={isActive}>
-            <Icon className="text-sm" />
+            <>
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/row-height-config.svg"
+                alt="row-height"
+                width={14}
+                height={14}
+              />
+              行高
+            </>
           </ToolBarButton>
         )}
       </RowHeight>

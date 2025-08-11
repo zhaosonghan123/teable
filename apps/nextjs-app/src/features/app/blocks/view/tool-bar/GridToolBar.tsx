@@ -11,13 +11,13 @@ export const GridToolBar: React.FC = () => {
   const { isViewConfigurable } = useViewConfigurable();
 
   return (
-    <div className="flex items-center px-1 py-2 sm:gap-1 sm:px-2 md:gap-2 md:px-4">
+    <div className="flex items-center px-1 py-2 sm:gap-1 md:gap-2">
       <CreateRecordModal>
         <Button
           size={'xs'}
           variant={'outline'}
           disabled={!permission['record|create']}
-          className="border-none text-[#2266FF] shadow-none"
+          className="ml-1 border-none text-[#2266FF] shadow-none hover:text-[#2266FF]"
         >
           <div className="flex size-[14px] items-center justify-center rounded-full bg-[#2266FF]">
             <Plus className="size-[12px] text-white" />

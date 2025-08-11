@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ViewType } from '@teable/core';
-import { AlertCircle, Search, X } from '@teable/icons';
+import { AlertCircle, X } from '@teable/icons';
 import {
   getTableActivatedIndex,
   TableIndex,
@@ -34,6 +34,7 @@ import {
   TooltipTrigger,
 } from '@teable/ui-lib/shadcn';
 import { isEqual } from 'lodash';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
@@ -423,7 +424,12 @@ export const SearchButton = (props: ISearchButtonProps) => {
               setActive(false);
             }}
           />
-          <Search className="size-4 shrink-0" />
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/close.svg"
+            alt="close"
+            width={14}
+            height={14}
+          />
         </div>
       </div>
 
@@ -496,7 +502,12 @@ export const SearchButton = (props: ISearchButtonProps) => {
         setActive(true);
       }}
     >
-      <Search className="size-4" />
+      <Image
+        src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/search.svg"
+        alt="search"
+        width={14}
+        height={14}
+      />
     </ToolBarButton>
   );
 };
