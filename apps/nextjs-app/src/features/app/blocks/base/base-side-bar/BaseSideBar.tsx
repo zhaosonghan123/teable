@@ -1,4 +1,3 @@
-import { Lock } from '@teable/icons';
 import { useBasePermission } from '@teable/sdk/hooks';
 import {
   Tooltip,
@@ -8,24 +7,24 @@ import {
   cn,
 } from '@teable/ui-lib/shadcn';
 import { Button } from '@teable/ui-lib/shadcn/ui/button';
-import { Bot } from 'lucide-react';
+// import { Bot } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { useMemo } from 'react';
-import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
+// import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { TableList } from '../../table-list/TableList';
 
 export const BaseSideBar = () => {
   const router = useRouter();
-  const { baseId } = router.query;
+  // const { baseId } = router.query;
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   const basePermission = useBasePermission();
   console.log('basePermission', basePermission);
-  const usage = useBaseUsage();
+  // const usage = useBaseUsage();
 
-  const { automationEnable = true, advancedPermissionsEnable = true } = usage?.limit ?? {};
+  // const { automationEnable = true } = usage?.limit ?? {};
 
   const pageRoutes: {
     href: string;
@@ -33,30 +32,23 @@ export const BaseSideBar = () => {
     Icon: React.FC<{ className?: string }>;
     disabled?: boolean;
   }[] = useMemo(
-    () =>
-      [
-        // {
-        //   href: `/base/${baseId}/dashboard`,
-        //   label: t('common:noun.dashboard'),
-        //   Icon: Gauge,
-        //   hidden: !basePermission?.['base|read'],
-        // },
-        {
-          href: `/base/${baseId}/automation`,
-          label: t('common:noun.automation'),
-          Icon: Bot,
-          hidden: !basePermission?.['automation|read'],
-          disabled: !automationEnable,
-        },
-        {
-          href: `/base/${baseId}/authority-matrix`,
-          label: t('common:noun.authorityMatrix'),
-          Icon: Lock,
-          hidden: !basePermission?.['base|authority_matrix_config'],
-          disabled: !advancedPermissionsEnable,
-        },
-      ].filter((item) => !item.hidden),
-    [advancedPermissionsEnable, automationEnable, baseId, basePermission, t]
+    () => [],
+    // [
+    // {
+    //   href: `/base/${baseId}/dashboard`,
+    //   label: t('common:noun.dashboard'),
+    //   Icon: Gauge,
+    //   hidden: !basePermission?.['base|read'],
+    // },
+    // {
+    //   href: `/base/${baseId}/automation`,
+    //   label: t('common:noun.automation'),
+    //   Icon: Bot,
+    //   hidden: !basePermission?.['automation|read'],
+    //   disabled: !automationEnable,
+    // },
+    // ].filter((item) => !item.hidden),
+    []
   );
 
   return (

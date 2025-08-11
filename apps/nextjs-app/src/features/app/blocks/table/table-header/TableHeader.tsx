@@ -43,6 +43,7 @@ import { Fragment, useState } from 'react';
 import { ChatTriggerButton } from '@/features/app/components/ai-chat/panel/ChatTriggerButton';
 import { BaseCollaboratorModalTrigger } from '@/features/app/components/collaborator-manage/base/BaseCollaboratorModal';
 import { NotificationsManage } from '@/features/app/components/notifications/NotificationsManage';
+import { useBaseUsage } from '@/features/app/hooks/useBaseUsage';
 import { tableConfig } from '@/features/i18n/table.config';
 import { usePluginPanelStorage } from '../../../components/plugin-panel/hooks/usePluginPanelStorage';
 import { TableTrash } from '../../trash/components/TableTrash';
@@ -51,7 +52,6 @@ import { TableTrashDialog } from '../../trash/components/TableTrashDialog';
 import { ViewList } from '../../view/list/ViewList';
 import { useLockedViewTipStore } from '../store';
 import { AddView } from './AddView';
-import { AutomationModal } from './AutomationModal';
 import { Collaborators } from './Collaborators';
 import { LockedViewTip } from './LockedViewTip';
 // import { TableInfo } from './TableInfo';
@@ -69,6 +69,9 @@ const RightList = ({
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   const basePermission = useBasePermission();
   const isHydrated = useIsHydrated();
+  const usage = useBaseUsage();
+
+  const { automationEnable = true, advancedPermissionsEnable = true } = usage?.limit ?? {};
 
   const hasTableHistoryPermission = basePermission?.['table_record_history|read'];
   const hasTableTrashPermission = basePermission?.['table|trash_read'];
@@ -107,12 +110,33 @@ const RightList = ({
           </Button>
         </BaseCollaboratorModalTrigger>
       )}
-      {(base.role === 'creator' || base.role === 'owner') && (
-        <AutomationModal>
-          <Button variant="secondary" size="xs" className="flex px-3 py-[3px]">
-            <span className="hidden @md/view-header:inline">{t('common:noun.automation')}</span>
-          </Button>
-        </AutomationModal>
+      {basePermission?.['automation|read'] && (
+        <Button variant="secondary" size="xs" disabled={!automationEnable} asChild>
+          <Link
+            href={{
+              pathname: '/base/[baseId]/automation',
+              query: { baseId: base.id },
+            }}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('common:noun.automation')}
+          </Link>
+        </Button>
+      )}
+      {basePermission?.['base|authority_matrix_config'] && (
+        <Button variant="secondary" size="xs" disabled={!advancedPermissionsEnable} asChild>
+          <Link
+            href={{
+              pathname: '/base/[baseId]/authority-matrix',
+              query: { baseId: base.id },
+            }}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            权限矩阵
+          </Link>
+        </Button>
       )}
       <ChatTriggerButton />
       <NotificationsManage />
@@ -364,7 +388,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mr-3 hidden gap-3 @md/view-header:flex" />
+        <RightList className="mr-3 hidden min-w-[336px] gap-3 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
