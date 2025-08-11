@@ -38,7 +38,7 @@ export const TableList: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-2 overflow-auto pt-4">
+    <div className="flex w-full flex-col gap-2 overflow-auto">
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <div className="px-4">
