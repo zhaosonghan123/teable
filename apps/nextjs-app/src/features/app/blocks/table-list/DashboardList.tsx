@@ -18,7 +18,7 @@ export const DashboardList: React.FC = () => {
   });
 
   const navigateToDashboard = (dashboardId: string) => {
-    router.push(`/base/${baseId}/dashboard?id=${dashboardId}`);
+    router.push(`/base/${baseId}/dashboard?dashboardId=${dashboardId}`);
   };
 
   return (
