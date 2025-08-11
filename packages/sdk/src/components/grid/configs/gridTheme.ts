@@ -83,11 +83,11 @@ export const gridTheme: IGridTheme = {
 
   // Cell
   cellBg: colors.white,
-  cellBgHovered: colors.slate[100],
+  cellBgHovered: '#F3F3F3',
   cellBgSelected: hexToRGBA(colors.zinc[200], 0.5),
   // cellBgSelected: colors.zinc[100],
   cellBgLoading: colors.violet[50],
-  cellLineColor: colors.slate[200],
+  cellLineColor: '#ebebeb',
   cellLineColorActived: colors.black,
   cellTextColor: colors.zinc[800],
   cellTextColorHighlight: colors.violet[500],
@@ -101,8 +101,8 @@ export const gridTheme: IGridTheme = {
   groupHeaderBgTertiary: colors.slate[200],
 
   // Column Header
-  columnHeaderBg: colors.slate[50],
-  columnHeaderBgHovered: colors.slate[100],
+  columnHeaderBg: colors.white,
+  columnHeaderBgHovered: '#F3F3F3',
   columnHeaderBgSelected: colors.slate[200],
   columnHeaderNameColor: colors.zinc[800],
   columnResizeHandlerBg: colors.slate[400],

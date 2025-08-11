@@ -1035,7 +1035,7 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
   };
 
   return (
-    <div ref={containerRef} className="relative size-full">
+    <div ref={containerRef} className="relative size-full rounded-md border border-[#ebebeb]">
       <Grid
         ref={gridRef}
         theme={theme}

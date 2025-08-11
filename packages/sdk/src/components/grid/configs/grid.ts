@@ -4,7 +4,7 @@ export const GRID_CONTAINER_ATTR = 'data-t-grid-container';
 
 export const GRID_DEFAULT = {
   // Row
-  rowHeight: 32,
+  rowHeight: 34,
   rowHeadWidth: 70,
   rowHeadIconPaddingTop: 8,
   appendRowHeight: 32,
@@ -24,7 +24,7 @@ export const GRID_DEFAULT = {
   columnFreezeHandlerHeight: 30,
 
   // Cell
-  cellHorizontalPadding: 8,
+  cellHorizontalPadding: 10,
   cellVerticalPaddingXS: 3,
   cellVerticalPaddingSM: 6,
   cellVerticalPaddingMD: 10,
