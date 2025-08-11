@@ -106,6 +106,7 @@ export class ExportOpenApiService {
     csvStream.push('\uFEFF');
     csvStream.push(headerData);
 
+    // 合并视图过滤器和导出查询过滤器
     const mergedFilter = viewRaw?.filter
       ? mergeFilter(JSON.parse(viewRaw?.filter), exportQuery?.recordFilter)
       : exportQuery?.recordFilter;
@@ -115,7 +116,8 @@ export class ExportOpenApiService {
         const { records } = await this.recordService.getRecords(tableId, {
           take: 1000,
           skip: count,
-          viewId: viewRaw?.id ? viewRaw?.id : undefined,
+          // 设置 ignoreViewQuery 为 true，因为我们已经在导出服务中手动处理了视图过滤器
+          ignoreViewQuery: true,
           filter: mergedFilter,
         });
         if (records.length === 0) {
