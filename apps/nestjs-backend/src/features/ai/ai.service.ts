@@ -59,7 +59,7 @@ export class AiService {
     );
 
     if (!providerConfig) {
-      throw new Error('AI provider configuration is not set');
+      throw new Error(`AI provider configuration is not set: ${modelKey}`);
     }
 
     const { baseUrl, apiKey } = providerConfig;
