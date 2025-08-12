@@ -116,7 +116,7 @@ export const gridTheme: IGridTheme = {
 
   // Append Row
   appendRowBg: colors.slate[50],
-  appendRowBgHovered: colors.slate[100],
+  appendRowBgHovered: '#F3F3F3',
 
   // Avatar Theme
   avatarBg: colors.gray[100],
