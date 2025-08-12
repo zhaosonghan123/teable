@@ -101,9 +101,9 @@ export const DashboardList: React.FC = () => {
               <Button
                 variant="ghost"
                 className={cn(
-                  'group w-full justify-start rounded px-[10px] hover:bg-[#F0F5FF] text-[#1F1F1F] hover:text-[#2266FF]',
+                  'group w-full justify-start rounded px-[10px] hover:bg-[#F3F3F3] text-[#1F1F1F]',
                   {
-                    'bg-[#F0F5FF] text-[#2266FF]': isActive,
+                    '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
                   }
                 )}
                 onClick={() => navigateToDashboard(dashboard.id)}
@@ -112,12 +112,9 @@ export const DashboardList: React.FC = () => {
                 <div className="flex w-full items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div
-                      className={cn(
-                        'flex size-5 items-center justify-center text-[#7A818D] group-hover:text-[#2266FF]',
-                        {
-                          'text-[#2266FF]': isActive,
-                        }
-                      )}
+                      className={cn('flex size-5 items-center justify-center text-[#7A818D]', {
+                        '!text-[#2266FF]': isActive,
+                      })}
                     >
                       <Dashboard />
                     </div>
