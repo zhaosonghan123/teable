@@ -15,7 +15,7 @@ import withEnv from '@/lib/withEnv';
 const Node: NextPageWithLayout = () => {
   const { t } = useTranslation(dashboardConfig.i18nNamespaces);
   return (
-    <div className="h-full flex-col md:flex">
+    <div className="h-full flex-col rounded-lg bg-white md:flex">
       <div className="flex h-full flex-1 flex-col gap-2 lg:gap-4">
         <div className="items-center justify-between space-y-2 px-8 pb-2 pt-6 lg:flex">
           <h2 className="text-3xl font-bold tracking-tight">{t('table:welcome.title')}</h2>
