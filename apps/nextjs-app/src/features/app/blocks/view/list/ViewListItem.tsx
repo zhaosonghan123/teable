@@ -92,7 +92,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
         </Fragment>
       )}
       <div className="flex flex-1 items-center justify-center overflow-hidden">
-        <div className="truncate text-xs font-medium leading-5">{view.name}</div>
+        <div className="truncate text-xs font-normal leading-5">{view.name}</div>
       </div>
       {isPin && <Star className="ml-1 size-4 shrink-0 fill-yellow-400 text-yellow-400" />}
       {isEditing && (
@@ -207,6 +207,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                   className="flex justify-start"
                 >
                   <Export className="size-3 shrink-0" />
+
                   {t('import.menu.downAsCsv')}
                 </Button>
               )}

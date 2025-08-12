@@ -81,7 +81,7 @@ export const AddView: React.FC = () => {
         <Button
           className={cn(GUIDE_CREATE_VIEW, 'size-7 shrink-0 px-0')}
           size={'xs'}
-          variant={'outline'}
+          variant={'ghost'}
         >
           <Plus className="size-4" />
         </Button>
