@@ -88,7 +88,7 @@ export const gridTheme: IGridTheme = {
   // cellBgSelected: colors.zinc[100],
   cellBgLoading: colors.violet[50],
   cellLineColor: '#ebebeb',
-  cellLineColorActived: colors.black,
+  cellLineColorActived: '#ECF1FC',
   cellTextColor: colors.zinc[800],
   cellTextColorHighlight: colors.violet[500],
   cellOptionBg: colors.gray[300],

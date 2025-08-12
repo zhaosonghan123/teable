@@ -403,7 +403,7 @@ export const TableHeader: React.FC = () => {
         {!leftVisible && (
           <span>
             <ExpandViewList />
-            <span className="ml-1 text-xs text-[#D9D9D9]">/</span>
+            <span className="ml-1 text-xs text-muted-foreground">/</span>
           </span>
         )}
         <ScrollArea className="h-[40px]">

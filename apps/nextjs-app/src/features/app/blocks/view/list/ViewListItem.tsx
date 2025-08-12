@@ -119,7 +119,14 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
         </Fragment>
       )}
       <div className="flex flex-1 items-center justify-center overflow-hidden">
-        <div className="truncate text-[13px] font-normal leading-5">{view.name}</div>
+        <div
+          className={cn(
+            'truncate text-[13px] font-normal leading-5 text-[#373946]',
+            isActive && 'text-primary-foreground'
+          )}
+        >
+          {view.name}
+        </div>
       </div>
       {isPin && <Star className="ml-1 size-4 shrink-0 fill-yellow-400 text-yellow-400" />}
       {isEditing && (

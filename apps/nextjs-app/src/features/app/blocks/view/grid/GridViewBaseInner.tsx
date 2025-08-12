@@ -1169,7 +1169,7 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
           />
         </PresortRowContainer>
       )}
-      <RowCounter rowCount={realRowCount} className="absolute bottom-3 left-0" />
+      <RowCounter rowCount={realRowCount} className="absolute bottom-2 left-0" />
       <DomBox id={componentId} />
       {!onRowExpand && <ExpandRecordContainer ref={expandRecordRef} recordServerData={ssrRecord} />}
       {expandRecord != null && (

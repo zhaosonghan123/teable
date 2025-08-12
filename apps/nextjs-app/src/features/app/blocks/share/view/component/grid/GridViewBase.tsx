@@ -299,7 +299,7 @@ export const GridViewBase = (props: IGridViewProps) => {
             onCollapsedGroupChanged={onCollapsedGroupChanged}
             onGroupHeaderContextMenu={onGroupHeaderContextMenu}
           />
-          <RowCounter rowCount={realRowCount} className="absolute bottom-3 left-0" />
+          <RowCounter rowCount={realRowCount} className="absolute bottom-2 left-0" />
         </>
       ) : (
         <div className="flex w-full items-center space-x-4">
