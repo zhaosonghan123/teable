@@ -45,7 +45,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             disabled={disabled}
             isActive={isActive}
             text={text}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/setting.svg"
@@ -80,7 +80,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-violet-100 dark:bg-violet-600/30 hover:bg-violet-200 dark:hover:bg-violet-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/filter.svg"
@@ -104,7 +104,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-orange-100 dark:bg-orange-600/30 hover:bg-orange-200 dark:hover:bg-orange-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sort.svg"
@@ -128,7 +128,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-green-100 dark:bg-green-600/30 hover:bg-green-200 dark:hover:bg-green-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/group.svg"
@@ -181,7 +181,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
         }}
       >
         {(_, isActive) => (
-          <ToolBarButton disabled={disabled} isActive={isActive}>
+          <ToolBarButton disabled={disabled} isActive={isActive} textClassName="text-[13px]">
             <>
               <Image
                 src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/row-height-config.svg"
@@ -189,7 +189,7 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
                 width={14}
                 height={14}
               />
-              行高
+              <span className="text-[13px]">行高</span>
             </>
           </ToolBarButton>
         )}

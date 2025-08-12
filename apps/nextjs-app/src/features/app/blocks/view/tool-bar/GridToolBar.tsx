@@ -17,7 +17,7 @@ export const GridToolBar: React.FC = () => {
           size={'xs'}
           variant={'outline'}
           disabled={!permission['record|create']}
-          className="ml-1 border-none text-[#2266FF] shadow-none hover:text-[#2266FF]"
+          className="ml-1 border-none text-[13px] text-[#2266FF] shadow-none hover:text-[#2266FF]"
         >
           <div className="flex size-[14px] items-center justify-center rounded-full bg-[#2266FF]">
             <Plus className="size-[12px] text-white" />

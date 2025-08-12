@@ -1127,7 +1127,7 @@ export const drawRowHeader = (ctx: CanvasRenderingContext2D, props: IRowHeaderDr
   });
   const halfSize = iconSizeXS / 2;
 
-  ctx.font = `${10}px ${theme.fontFamily}`;
+  ctx.font = `${12}px ${theme.fontFamily}`;
 
   if (commentCount) {
     const controlSize = width / rowControls.length;

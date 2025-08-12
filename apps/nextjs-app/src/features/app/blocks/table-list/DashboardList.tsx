@@ -30,7 +30,7 @@ export const DashboardList: React.FC = () => {
             <Button
               variant="ghost"
               className={cn(
-                'w-full justify-start rounded px-[10px] hover:bg-[#F0F5FF] hover:text-[#2266FF]',
+                'group w-full justify-start rounded px-[10px] hover:bg-[#F0F5FF] text-[#1F1F1F] hover:text-[#2266FF]',
                 {
                   'bg-[#F0F5FF] text-[#2266FF]': isActive,
                 }
@@ -38,14 +38,16 @@ export const DashboardList: React.FC = () => {
               onClick={() => navigateToDashboard(dashboard.id)}
             >
               <div
-                className={cn('flex size-5 items-center justify-center', {
-                  'text-[#7A818D]': !isActive,
-                  'text-[#2266FF]': isActive,
-                })}
+                className={cn(
+                  'flex size-5 items-center justify-center text-[#7A818D] group-hover:text-[#2266FF]',
+                  {
+                    'text-[#2266FF]': isActive,
+                  }
+                )}
               >
                 <Dashboard />
               </div>
-              <span className="truncate">{dashboard.name}</span>
+              <span className="truncate font-normal">{dashboard.name}</span>
             </Button>
           </div>
         );

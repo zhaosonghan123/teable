@@ -54,7 +54,7 @@ export const TableListItem: React.FC<IProps> = ({
         variant={'ghost'}
         asChild
         className={cn(
-          'w-full px-[10px] justify-start text-sm font-normal gap-2 group bg-popover hover:bg-[#F0F5FF] hover:text-[#2266FF]',
+          'w-full px-[10px] justify-start text-sm font-normal gap-2 group bg-popover hover:bg-[#F0F5FF] text-[#1F1F1F] hover:text-[#2266FF]',
           className,
           {
             'bg-[#F0F5FF] text-[#2266FF]': isActive,
@@ -75,10 +75,12 @@ export const TableListItem: React.FC<IProps> = ({
                 <Emoji emoji={table.icon} size={'1rem'} />
               ) : (
                 <div
-                  className={cn('flex size-5 items-center justify-center', {
-                    'text-[#7A818D]': !isActive,
-                    'text-[#2266FF]': isActive,
-                  })}
+                  className={cn(
+                    'flex size-5 items-center justify-center text-[#7A818D] group-hover:text-[#2266FF] hover:!text-[#2266FF]',
+                    {
+                      'text-[#2266FF]': isActive,
+                    }
+                  )}
                 >
                   <TableIcon />
                 </div>
