@@ -89,7 +89,7 @@ export const gridTheme: IGridTheme = {
   cellBgLoading: colors.violet[50],
   cellLineColor: '#ebebeb',
   cellLineColorActived: '#ECF1FC',
-  cellTextColor: colors.zinc[800],
+  cellTextColor: '#1F1F1F',
   cellTextColorHighlight: colors.violet[500],
   cellOptionBg: colors.gray[300],
   cellOptionBgHighlight: colors.slate[200],
@@ -132,7 +132,7 @@ export const gridTheme: IGridTheme = {
 
   // interaction
   interactionLineColorCommon: colors.slate[300],
-  interactionLineColorHighlight: colors.violet[500],
+  interactionLineColorHighlight: '#2266FF',
 
   // search cursor
   searchCursorBg: colors.amber[400],
