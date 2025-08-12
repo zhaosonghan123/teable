@@ -93,7 +93,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
     <div className="relative flex w-full items-center overflow-hidden px-0.5">
       {view.type === ViewType.Plugin ? (
         <Image
-          className="mr-1 size-4 shrink-0"
+          className="mr-[6px] size-4 shrink-0"
           width={16}
           height={16}
           src={view.options.pluginLogo}
@@ -104,7 +104,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
           {view.isLocked && <Lock className="mr-[2px] size-4 shrink-0" />}
           {getViewIconUrl(view.type) ? (
             <Image
-              className="mr-1 shrink-0"
+              className={cn('mr-[6px] shrink-0', {
+                '[filter:brightness(0)_saturate(100%)_invert(27%)_sepia(98%)_saturate(7495%)_hue-rotate(230deg)_brightness(97%)_contrast(103%)]': isActive,
+              })}
               width={13}
               height={13}
               src={getViewIconUrl(view.type)}
