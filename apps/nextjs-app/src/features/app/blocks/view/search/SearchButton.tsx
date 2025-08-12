@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ViewType } from '@teable/core';
-import { AlertCircle, X } from '@teable/icons';
+import { AlertCircle, X, Search } from '@teable/icons';
 import {
   getTableActivatedIndex,
   TableIndex,
@@ -424,12 +424,7 @@ export const SearchButton = (props: ISearchButtonProps) => {
               setActive(false);
             }}
           />
-          <Image
-            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/close.svg"
-            alt="close"
-            width={14}
-            height={14}
-          />
+          <Search className="size-4 shrink-0" />
         </div>
       </div>
 

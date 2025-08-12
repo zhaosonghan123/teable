@@ -105,7 +105,8 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
           {getViewIconUrl(view.type) ? (
             <Image
               className={cn('mr-[6px] shrink-0', {
-                '[filter:brightness(0)_saturate(100%)_invert(27%)_sepia(98%)_saturate(7495%)_hue-rotate(230deg)_brightness(97%)_contrast(103%)]': isActive,
+                '[filter:brightness(0)_saturate(100%)_invert(27%)_sepia(98%)_saturate(7495%)_hue-rotate(230deg)_brightness(97%)_contrast(103%)]':
+                  isActive,
               })}
               width={13}
               height={13}

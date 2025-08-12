@@ -203,7 +203,7 @@ export class BaseService {
         ],
         views: [
           {
-            name: '网格视图',
+            name: '表格视图',
             type: ViewType.Grid,
             columnMeta: {},
           },
