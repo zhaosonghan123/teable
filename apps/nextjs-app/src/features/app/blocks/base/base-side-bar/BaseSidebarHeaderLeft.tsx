@@ -142,7 +142,6 @@ export const BaseSidebarHeaderLeft = () => {
                   alt="back"
                   width={12}
                   height={10}
-                  // className="size-4"
                 />
               </Button>
             </BaseActionTrigger>

@@ -94,7 +94,7 @@ export const AddView: React.FC = () => {
               key={type}
               variant={'ghost'}
               size={'xs'}
-              className="w-full justify-start font-normal"
+              className="w-full justify-start text-[13px] font-normal"
               onClick={() => onClick(type, name)}
             >
               <Image
