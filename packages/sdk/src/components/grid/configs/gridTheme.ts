@@ -103,7 +103,7 @@ export const gridTheme: IGridTheme = {
   // Column Header
   columnHeaderBg: colors.white,
   columnHeaderBgHovered: '#F3F3F3',
-  columnHeaderBgSelected: colors.slate[200],
+  columnHeaderBgSelected: '#F3F3F3',
   columnHeaderNameColor: colors.zinc[800],
   columnResizeHandlerBg: colors.slate[400],
   columnDraggingPlaceholderBg: hexToRGBA(colors.black, 0.2),
