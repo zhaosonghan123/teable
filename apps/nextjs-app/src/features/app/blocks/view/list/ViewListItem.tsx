@@ -84,8 +84,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       [ViewType.Calendar]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/calendar.svg',
       [ViewType.Kanban]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/kanban.svg',
       [ViewType.Form]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/form.svg',
+      [ViewType.Plugin]: '',
     };
-    return iconMap[viewType];
+    return iconMap[viewType] as string;
   };
 
   const commonPart = (

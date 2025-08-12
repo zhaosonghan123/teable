@@ -64,9 +64,7 @@ export const BaseLayout: React.FC<{
                             <SideBarFooter />
                           </Fragment>
                         </Sidebar>
-                        <div className="my-4 min-w-80 flex-1 rounded-lg peer-[.sidebar-collapsed]:mx-4 peer-[.sidebar-expanded]:mx-3">
-                          {children}
-                        </div>
+                        <div className="mx-3 my-4 min-w-80 flex-1 rounded-lg">{children}</div>
                       </div>
                     </div>
                     <UsageLimitModal />

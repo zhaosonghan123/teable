@@ -37,7 +37,12 @@ export const DashboardList: React.FC = () => {
               )}
               onClick={() => navigateToDashboard(dashboard.id)}
             >
-              <div className="flex size-5 items-center justify-center text-[#676C74]">
+              <div
+                className={cn('flex size-5 items-center justify-center', {
+                  'text-[#7A818D]': !isActive,
+                  'text-[#2266FF]': isActive,
+                })}
+              >
                 <Dashboard />
               </div>
               <span className="truncate">{dashboard.name}</span>
