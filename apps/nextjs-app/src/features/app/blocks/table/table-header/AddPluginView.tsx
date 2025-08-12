@@ -58,6 +58,7 @@ export const AddPluginView = (props: IAddPluginViewProps) => {
           alt="plugin"
           width={13}
           height={13}
+          className="mr-[2px]"
         />
         {t('table:view.addPluginView')}
       </Button>

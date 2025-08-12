@@ -192,20 +192,10 @@ export const HideFieldsBase = (props: IHideFieldsBaseProps) => {
       </Command>
       {dragHandleVisible && (
         <div className="flex justify-between p-2">
-          <Button
-            variant="secondary"
-            size="xs"
-            className="w-32 text-muted-foreground hover:text-secondary-foreground"
-            onClick={showAll}
-          >
+          <Button variant="secondary" size="xs" className="w-32" onClick={showAll}>
             {t('hidden.showAll')}
           </Button>
-          <Button
-            variant="secondary"
-            size="xs"
-            className="w-32 text-muted-foreground hover:text-secondary-foreground"
-            onClick={hideAll}
-          >
+          <Button variant="secondary" size="xs" className="w-32" onClick={hideAll}>
             {t('hidden.hideAll')}
           </Button>
         </div>

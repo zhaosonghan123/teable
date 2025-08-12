@@ -97,7 +97,13 @@ export const AddView: React.FC = () => {
               className="w-full justify-start font-normal"
               onClick={() => onClick(type, name)}
             >
-              <Image src={Icon} alt={name} width={13} height={13} />
+              <Image
+                src={Icon}
+                alt={name}
+                width={13}
+                height={13}
+                className="mr-[2px] [filter:brightness(0)_saturate(100%)_invert(41%)_sepia(7%)_saturate(1126%)_hue-rotate(185deg)_brightness(95%)_contrast(89%)]"
+              />
               {name}
             </Button>
           );
