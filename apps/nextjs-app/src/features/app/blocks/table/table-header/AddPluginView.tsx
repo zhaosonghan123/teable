@@ -55,7 +55,7 @@ export const AddPluginView = (props: IAddPluginViewProps) => {
       <Button
         variant={'ghost'}
         size={'xs'}
-        className="mb-1 mt-2 w-full justify-start text-[13px] font-normal"
+        className="mb-[3px] mt-[4px] w-full justify-start text-[13px] font-normal"
       >
         <Image
           src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/gallery.svg'}

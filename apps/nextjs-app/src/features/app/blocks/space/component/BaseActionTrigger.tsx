@@ -114,7 +114,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
         <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
         <DropdownMenuContent
           align={align}
-          className="flex w-[160px] flex-col gap-1 px-[6px] py-2"
+          className="flex w-[160px] flex-col gap-1 p-[6px]"
           onClick={(e) => e.stopPropagation()}
         >
           {showRename && (
@@ -164,7 +164,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="h-7 px-2 text-[13px] text-destructive"
+                className="mt-px mb-[3px] h-7 px-2 text-[13px] text-destructive"
                 onClick={() => setDeleteConfirm(true)}
               >
                 <Trash2 className="mr-2" />

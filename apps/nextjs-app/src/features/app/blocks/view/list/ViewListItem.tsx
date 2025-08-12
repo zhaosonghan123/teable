@@ -215,9 +215,12 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
           )}
         </Button>
         {open && (
-          <PopoverContent className="w-auto p-1">
+          <PopoverContent className="w-auto p-[6px]">
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions */}
-            <div className="flex flex-col" onClick={(ev) => ev.stopPropagation()}>
+            <div
+              className="flex min-w-[130px] flex-col gap-1"
+              onClick={(ev) => ev.stopPropagation()}
+            >
               {permission['view|update'] && (
                 <Button
                   size="xs"
@@ -225,9 +228,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                   onClick={() => {
                     setIsEditing(true);
                   }}
-                  className="flex justify-start"
+                  className="flex justify-start text-[13px]"
                 >
-                  <Pencil className="size-3 shrink-0" />
+                  <Pencil className="size-[13px] shrink-0" />
                   {t('view.action.rename')}
                 </Button>
               )}
@@ -238,9 +241,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                   onClick={() => {
                     trigger?.();
                   }}
-                  className="flex justify-start"
+                  className="flex justify-start text-[13px]"
                 >
-                  <Export className="size-3 shrink-0" />
+                  <Export className="size-[13px] shrink-0" />
 
                   {t('import.menu.downAsCsv')}
                 </Button>
@@ -254,29 +257,28 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                       await duplicateView();
                       setOpen(false);
                     }}
-                    className="flex justify-start"
+                    className="flex justify-start text-[13px]"
                   >
-                    <Copy className="size-3" />
+                    <Copy className="size-[13px]" />
                     {t('view.action.duplicate')}
                   </Button>
                 </>
               )}
               {permission['view|update'] && (
                 <>
-                  <Separator className="my-0.5" />
                   <Button
                     size="xs"
                     variant="ghost"
-                    className="flex justify-start"
+                    className="flex justify-start text-[13px]"
                     onClick={(e) => {
                       e.preventDefault();
                       view.updateLocked(!view.isLocked);
                     }}
                   >
                     {view.isLocked ? (
-                      <Unlock className="size-3 shrink-0" />
+                      <Unlock className="size-[13px] shrink-0" />
                     ) : (
-                      <Lock className="size-3 shrink-0" />
+                      <Lock className="size-[13px] shrink-0" />
                     )}
                     {view.isLocked ? t('view.action.unlock') : t('view.action.lock')}
                   </Button>
@@ -290,13 +292,13 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                     size="xs"
                     disabled={!removable}
                     variant="ghost"
-                    className="flex justify-start text-red-500"
+                    className="my-1 flex justify-start text-[13px] text-red-500"
                     onClick={(e) => {
                       e.preventDefault();
                       deleteView();
                     }}
                   >
-                    <Trash2 className="size-3 shrink-0" />
+                    <Trash2 className="size-[13px] shrink-0" />
                     {t('view.action.delete')}
                   </Button>
                 </>

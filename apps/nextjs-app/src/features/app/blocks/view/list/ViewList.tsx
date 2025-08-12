@@ -19,7 +19,7 @@ export const ViewList = () => {
             {...attributes}
             {...listeners}
             style={style}
-            className={cn('relative', {
+            className={cn('relative flex flex-col gap-1', {
               'opacity-50': isDragging,
             })}
           >
