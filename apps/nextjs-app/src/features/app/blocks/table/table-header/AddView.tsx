@@ -10,10 +10,11 @@ import {
   Separator,
   cn,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useCallback, useState } from 'react';
 import { GUIDE_CREATE_VIEW } from '@/components/Guide';
-import { VIEW_ICON_MAP } from '../../view/constant';
+// import { VIEW_ICON_MAP } from '../../view/constant';
 import { useAddView } from '../../view/list/useAddView';
 import { AddPluginView } from './AddPluginView';
 
@@ -32,27 +33,32 @@ export const AddView: React.FC = () => {
     {
       name: t('view.category.table'),
       type: ViewType.Grid,
-      Icon: VIEW_ICON_MAP[ViewType.Grid],
+      // Icon: VIEW_ICON_MAP[ViewType.Grid],
+      Icon: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sheet.svg',
     },
     {
       name: t('view.category.gallery'),
       type: ViewType.Gallery,
-      Icon: VIEW_ICON_MAP[ViewType.Gallery],
+      // Icon: VIEW_ICON_MAP[ViewType.Gallery],
+      Icon: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/gallery.svg',
     },
     {
       name: t('view.category.kanban'),
       type: ViewType.Kanban,
-      Icon: VIEW_ICON_MAP[ViewType.Kanban],
+      // Icon: VIEW_ICON_MAP[ViewType.Kanban],
+      Icon: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/kanban.svg',
     },
     {
       name: t('view.category.calendar'),
       type: ViewType.Calendar,
-      Icon: VIEW_ICON_MAP[ViewType.Calendar],
+      // Icon: VIEW_ICON_MAP[ViewType.Calendar],
+      Icon: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/calendar.svg',
     },
     {
       name: t('view.category.form'),
       type: ViewType.Form,
-      Icon: VIEW_ICON_MAP[ViewType.Form],
+      // Icon: VIEW_ICON_MAP[ViewType.Form],
+      Icon: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/form.svg',
     },
   ];
 
@@ -80,7 +86,7 @@ export const AddView: React.FC = () => {
           <Plus className="size-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent side="bottom" align="start" className="w-36 p-1">
+      <PopoverContent side="bottom" align="start" className="flex w-36 flex-col gap-1 p-[6px]">
         {viewInfoList.map((item) => {
           const { name, type, Icon } = item;
           return (
@@ -91,7 +97,7 @@ export const AddView: React.FC = () => {
               className="w-full justify-start font-normal"
               onClick={() => onClick(type, name)}
             >
-              <Icon className="pr-1 text-lg" />
+              <Image src={Icon} alt={name} width={13} height={13} />
               {name}
             </Button>
           );

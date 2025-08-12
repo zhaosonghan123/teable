@@ -167,7 +167,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
           {isActive && showViewMenu ? (
             <>
               <PopoverTrigger asChild>{commonPart}</PopoverTrigger>
-              <Button variant="ghost" size="xs" onClick={() => setOpen(true)}>
+              <Button variant="ghost" size="xs" className="shrink-0" onClick={() => setOpen(true)}>
                 <Image
                   src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ellipsis-vertical.svg"
                   alt="ellipsis-vertical"

@@ -1,18 +1,19 @@
 import { useMutation } from '@tanstack/react-query';
-import { ViewType } from '@teable/core';
+// import { ViewType } from '@teable/core';
 import type { IViewInstallPluginRo } from '@teable/openapi';
 import { installViewPlugin, PluginPosition } from '@teable/openapi';
 import { useTableId } from '@teable/sdk/hooks';
 import { Button } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { useRef } from 'react';
 import type { IPluginCenterDialogRef } from '@/features/app/components/plugin/PluginCenterDialog';
 import { PluginCenterDialog } from '@/features/app/components/plugin/PluginCenterDialog';
 import { tableConfig } from '@/features/i18n/table.config';
-import { VIEW_ICON_MAP } from '../../view/constant';
+// import { VIEW_ICON_MAP } from '../../view/constant';
 
-const PluginViewIcon = VIEW_ICON_MAP[ViewType.Plugin];
+// const PluginViewIcon = VIEW_ICON_MAP[ViewType.Plugin];
 
 interface IAddPluginViewProps {
   onClose: () => void;
@@ -51,8 +52,13 @@ export const AddPluginView = (props: IAddPluginViewProps) => {
         onClose();
       }}
     >
-      <Button variant={'ghost'} size={'xs'} className="w-full justify-start font-normal">
-        <PluginViewIcon className="pr-1 text-lg" />
+      <Button variant={'ghost'} size={'xs'} className="mb-1 mt-2 w-full justify-start font-normal">
+        <Image
+          src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/gallery.svg'}
+          alt="plugin"
+          width={13}
+          height={13}
+        />
         {t('table:view.addPluginView')}
       </Button>
     </PluginCenterDialog>
