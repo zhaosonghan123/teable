@@ -12,15 +12,18 @@ interface ITx {
   rawOpMaps?: unknown;
 }
 
-function proxyClient(tx: Prisma.TransactionClient) {
+function proxyClient(tx: Prisma.TransactionClient, logger: Logger) {
   return new Proxy(tx, {
     get(target, p) {
       if (p === '$queryRawUnsafe' || p === '$executeRawUnsafe') {
         return async function (query: string, ...args: unknown[]) {
+          const startTime = Date.now();
           try {
             return await target[p](query, ...args);
           } catch (e: unknown) {
             if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2028') {
+              const duration = Date.now() - startTime;
+              logger.error(`TIMEOUT_SQL: ${query}, cost: ${duration}ms`);
               throw new TimeoutHttpException();
             }
             throw e;
@@ -95,7 +98,7 @@ export class PrismaService
 
     await this.cls.runWith(this.cls.get(), async () => {
       result = await super.$transaction<R>(async (prisma) => {
-        prisma = proxyClient(prisma);
+        prisma = proxyClient(prisma, this.logger);
         this.cls.set('tx.client', prisma);
         this.cls.set('tx.id', nanoid());
         this.cls.set('tx.timeStr', new Date().toISOString());
@@ -118,7 +121,7 @@ export class PrismaService
     const txClient = this.cls.get('tx.client');
     if (!txClient) {
       // console.log('transactionId', 'none');
-      return this;
+      return proxyClient(this, this.logger);
     }
     // const id = this.cls.get('tx.id');
     // console.log('transactionId', id);
