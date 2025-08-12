@@ -167,18 +167,24 @@ const RightList = ({
               <Menu className="size-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-52">
+          <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
             {(hasTableHistoryPermission || hasTableTrashPermission) && (
               <>
                 {hasTableHistoryPermission && (
-                  <DropdownMenuItem onSelect={() => setHistoryDialogOpen(true)}>
-                    <History className="mr-1 size-4" />
+                  <DropdownMenuItem
+                    onSelect={() => setHistoryDialogOpen(true)}
+                    className="h-7 text-[13px]"
+                  >
+                    <History className="mr-1 size-[13px]" />
                     {t('table:table.tableRecordHistory')}
                   </DropdownMenuItem>
                 )}
                 {hasTableTrashPermission && (
-                  <DropdownMenuItem onSelect={() => setTrashDialogOpen(true)}>
-                    <Trash2 className="mr-1 size-4" />
+                  <DropdownMenuItem
+                    onSelect={() => setTrashDialogOpen(true)}
+                    className="h-7 text-[13px]"
+                  >
+                    <Trash2 className="mr-1 size-[13px]" />
                     {t('table:tableTrash.title')}
                   </DropdownMenuItem>
                 )}
@@ -186,12 +192,12 @@ const RightList = ({
               </>
             )}
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger className="mr-1 h-7 text-[13px]">
                 <Code2 className="mr-1 size-4" />
                 API
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild className="h-7 text-[13px]">
                   <Link
                     href={{
                       pathname: '/developer/tool/query-builder',
@@ -199,24 +205,24 @@ const RightList = ({
                     }}
                     target="_blank"
                   >
-                    <Code2 className="size-4" />
+                    <Code2 className="mr-1 size-[13px]" />
                     {t('toolbar.others.api.restfulApi', 'RESTful API')}
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild className="h-7 text-[13px]">
                   <Link
                     href={{
                       pathname: '/base/[baseId]/design',
                       query: { baseId: base.id, tableId },
                     }}
                   >
-                    <Database className="pr-1 text-lg" />
+                    <Database className="size-4 pr-1" />
                     {t('toolbar.others.api.databaseConnection', '数据库连接')}
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem asChild className="h-7 text-[13px]">
               <Link
                 href={{
                   pathname: '/base/[baseId]/design',
@@ -224,17 +230,17 @@ const RightList = ({
                 }}
                 title={t('common:noun.design')}
               >
-                <Settings className="mr-1 size-4" />
+                <Settings className="mr-1 size-[13px]" />
                 {t('common:noun.design')}
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={togglePluginPanel}>
-              <Puzzle className="mr-1 size-4" />
+            <DropdownMenuItem onSelect={togglePluginPanel} className="h-7 text-[13px]">
+              <Puzzle className="mr-1 size-[13px]" />
               {t('plugin:title', '插件')}
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem asChild className="h-7 text-[13px]">
               <a href={t('help.mainLink')} title={t('help.title')} target="_blank" rel="noreferrer">
-                <HelpCircle className="mr-1 size-4" />
+                <HelpCircle className="mr-1 size-[13px]" />
                 {t('help.title')}
               </a>
             </DropdownMenuItem>

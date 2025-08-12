@@ -164,7 +164,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="mt-px mb-[3px] h-7 px-2 text-[13px] text-destructive"
+                className="mb-[3px] mt-px h-7 px-2 text-[13px] text-destructive"
                 onClick={() => setDeleteConfirm(true)}
               >
                 <Trash2 className="mr-2" />
