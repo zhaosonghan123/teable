@@ -113,14 +113,14 @@ export const BaseSidebarHeaderLeft = () => {
             />
           </form>
         ) : (
-          <p className="shrink truncate text-sm" title={base.name}>
+          <p className="shrink truncate text-sm font-medium" title={base.name}>
             {base.name}
           </p>
         )}
         <div className="flex items-center gap-1">
           <QuickAction>
             <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-              <Search className="size-4 text-[#7A818D]" />
+              <Search className="size-[14px] text-[#7A818D]" />
             </Button>
           </QuickAction>
           <DatabaseTrashModal>
@@ -142,7 +142,7 @@ export const BaseSidebarHeaderLeft = () => {
                   alt="back"
                   width={12}
                   height={10}
-                  className="size-4"
+                  // className="size-4"
                 />
               </Button>
             </BaseActionTrigger>

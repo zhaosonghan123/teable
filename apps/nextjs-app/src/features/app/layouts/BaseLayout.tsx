@@ -57,7 +57,7 @@ export const BaseLayout: React.FC<{
                           toggleSidebar={toggleSidebar}
                         >
                           <Fragment>
-                            <div className="flex flex-col gap-2 divide-y divide-solid overflow-auto py-2">
+                            <div className="flex flex-col gap-2 divide-y divide-solid overflow-auto">
                               <BaseSideBar />
                             </div>
                             <div className="grow basis-0" />

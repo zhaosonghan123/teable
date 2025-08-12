@@ -74,7 +74,7 @@ export const TableListItem: React.FC<IProps> = ({
               {table.icon ? (
                 <Emoji emoji={table.icon} size={'1rem'} />
               ) : (
-                <div className="flex size-5 items-center justify-center">
+                <div className="flex size-5 items-center justify-center text-[#7A818D]">
                   <TableIcon />
                 </div>
               )}

@@ -7,5 +7,5 @@ export interface ISidebarHeaderProps {
 export const SidebarHeader = (prop: ISidebarHeaderProps) => {
   const { headerLeft } = prop;
 
-  return <div className="flex h-10 w-full items-center gap-1 px-2 py-4">{headerLeft}</div>;
+  return <div className="flex h-[52px] w-full items-center gap-1 px-2 py-4">{headerLeft}</div>;
 };

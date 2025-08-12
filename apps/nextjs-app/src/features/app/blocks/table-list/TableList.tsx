@@ -46,7 +46,7 @@ export const TableList: React.FC = () => {
               <Button
                 variant={'outline'}
                 size={'xs'}
-                className={`${GUIDE_CREATE_TABLE} h-[30px] w-full shadow-none`}
+                className={`${GUIDE_CREATE_TABLE} h-[30px] w-full font-normal text-[#505968] shadow-none`}
               >
                 <AddBoldIcon />
                 新建
