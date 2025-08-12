@@ -75,6 +75,19 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
 
   const showViewMenu = !isEditing && (permission['view|delete'] || permission['view|update']);
 
+  // 图标URL映射
+  const getViewIconUrl = (viewType: ViewType) => {
+    const iconMap = {
+      [ViewType.Grid]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sheet.svg',
+      [ViewType.Gantt]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sheet.svg',
+      [ViewType.Gallery]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/gallery.svg',
+      [ViewType.Calendar]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/calendar.svg',
+      [ViewType.Kanban]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/kanban.svg',
+      [ViewType.Form]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/form.svg',
+    };
+    return iconMap[viewType];
+  };
+
   const commonPart = (
     <div className="relative flex w-full items-center overflow-hidden px-0.5">
       {view.type === ViewType.Plugin ? (
@@ -88,7 +101,17 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       ) : (
         <Fragment>
           {view.isLocked && <Lock className="mr-[2px] size-4 shrink-0" />}
-          <ViewIcon className="mr-1 size-4 shrink-0" />
+          {getViewIconUrl(view.type) ? (
+            <Image
+              className="mr-1 shrink-0"
+              width={13}
+              height={13}
+              src={getViewIconUrl(view.type)}
+              alt={view.type}
+            />
+          ) : (
+            <ViewIcon className="mr-1 size-4 shrink-0" />
+          )}
         </Fragment>
       )}
       <div className="flex flex-1 items-center justify-center overflow-hidden">

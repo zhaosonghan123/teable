@@ -36,6 +36,7 @@ import {
   DropdownMenuSubContent,
 } from '@teable/ui-lib/shadcn';
 import { Code2, Database } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -97,36 +98,46 @@ const RightList = ({
   return (
     <div className={cn('flex', className)}>
       {isHydrated && <Collaborators className="mr-1 flex" />}
-      {/* Gaotu 需要可编辑/可搭建/可管理 */}
-      {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
-        <BaseCollaboratorModalTrigger
-          base={{
-            name: base.name,
-            role: base.role,
-            id: base.id,
-          }}
-        >
-          <Button variant="default" size="xs" className="flex px-3 py-[3px]">
-            <span className="hidden @md/view-header:inline">分享</span>
-          </Button>
-        </BaseCollaboratorModalTrigger>
-      )}
-      {basePermission?.['automation|read'] && (
-        <Button variant="secondary" size="xs" disabled={!automationEnable} asChild>
-          <Link
-            href={{
-              pathname: '/base/[baseId]/automation',
-              query: { baseId: base.id },
+      <span className="flex gap-3">
+        {/* Gaotu 需要可编辑/可搭建/可管理 */}
+        {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
+          <BaseCollaboratorModalTrigger
+            base={{
+              name: base.name,
+              role: base.role,
+              id: base.id,
             }}
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            {t('common:noun.automation')}
-          </Link>
-        </Button>
-      )}
+            <Button variant="default" size="xs" className="flex px-3 py-[3px]">
+              <span className="hidden @md/view-header:inline">分享</span>
+            </Button>
+          </BaseCollaboratorModalTrigger>
+        )}
+        {basePermission?.['automation|read'] && (
+          <Button variant="secondary" size="xs" disabled={!automationEnable} asChild>
+            <Link
+              href={{
+                pathname: '/base/[baseId]/automation',
+                query: { baseId: base.id },
+              }}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('common:noun.automation')}
+            </Link>
+          </Button>
+        )}
+      </span>
+
+      <ChatTriggerButton />
       {basePermission?.['base|authority_matrix_config'] && (
-        <Button variant="secondary" size="xs" disabled={!advancedPermissionsEnable} asChild>
+        <Button
+          variant="ghost"
+          className="px-0"
+          size="xs"
+          disabled={!advancedPermissionsEnable}
+          asChild
+        >
           <Link
             href={{
               pathname: '/base/[baseId]/authority-matrix',
@@ -135,11 +146,15 @@ const RightList = ({
             target="_blank"
             rel="noopener noreferrer"
           >
-            权限矩阵
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/authority-matrix.svg"
+              alt="authority-matrix"
+              width={13}
+              height={13}
+            />
           </Link>
         </Button>
       )}
-      <ChatTriggerButton />
       <NotificationsManage />
       <div className="flex">
         <DropdownMenu>
@@ -395,7 +410,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mr-3 hidden min-w-[336px] gap-3 @md/view-header:flex" />
+        <RightList className="mr-3 hidden min-w-[283px] gap-4 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
