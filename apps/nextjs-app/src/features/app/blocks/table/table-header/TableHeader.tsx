@@ -162,9 +162,9 @@ const RightList = ({
             <Button
               variant="ghost"
               size="xs"
-              className={cn('flex p-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
+              className={cn('flex size-[26px] px-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
             >
-              <Menu className="size-4" />
+              <Menu className="size-4 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
@@ -420,7 +420,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mb-2 mr-3 hidden min-w-[266px] gap-1 @md/view-header:flex" />
+        <RightList className="mb-2 mr-3 hidden min-w-[280px] gap-1 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}

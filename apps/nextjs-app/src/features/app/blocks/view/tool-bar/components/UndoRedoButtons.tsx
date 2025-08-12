@@ -19,7 +19,7 @@ export const UndoRedoButtons = () => {
   const modKeyStr = useModKeyStr();
 
   return (
-    <>
+    <span>
       <TooltipProvider>
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
@@ -49,7 +49,7 @@ export const UndoRedoButtons = () => {
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
             <Button
-              className="size-6 shrink-0 p-0"
+              className="ml-[10px] size-6 shrink-0 p-0"
               size={'xs'}
               variant={'ghost'}
               disabled={!permission['record|update']}
@@ -70,6 +70,6 @@ export const UndoRedoButtons = () => {
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
-    </>
+    </span>
   );
 };

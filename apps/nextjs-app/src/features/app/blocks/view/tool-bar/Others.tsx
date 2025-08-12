@@ -28,18 +28,19 @@ const OthersList = ({
   const { textClassName, buttonClassName } = classNames ?? {};
 
   return (
-    <div className={cn('gap-1', className)}>
+    <div className={cn('gap-1 flex items-center ml-[10px]', className)}>
       <SharePopover>
         {(text, isActive) => (
           <ToolBarButton
             isActive={isActive}
             textClassName={textClassName}
-            className={buttonClassName}
+            className={cn(buttonClassName, 'size-6 p-0')}
             disabled={!permission['view|update']}
           >
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
               alt="share"
+              className="shrink-0"
               width={14}
               height={14}
             />
@@ -51,7 +52,7 @@ const OthersList = ({
           <PopoverTrigger asChild>
             <ToolBarButton
               text="API"
-              className={cn(GUIDE_API_BUTTON, buttonClassName)}
+              className={cn(GUIDE_API_BUTTON, buttonClassName, 'ml-[10px]')}
               textClassName={textClassName}
             >
               <Code2 className="size-4" />
@@ -126,7 +127,7 @@ export const Others: React.FC<{ showApi?: boolean }> = ({ showApi = false }) => 
   return (
     <div className="flex flex-1 items-center justify-end @container/toolbar-others md:gap-1">
       <UndoRedoButtons />
-      <div className="ml-2 h-4 w-px shrink-0 bg-slate-200"></div>
+      <div className="ml-[11px] mr-[10px] h-4 w-px shrink-0 bg-slate-200"></div>
       <SearchButton />
       <OthersList
         className="hidden @md/toolbar:flex"
