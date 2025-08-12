@@ -98,7 +98,7 @@ export const NotificationsManage: React.FC = () => {
         <Button
           variant="ghost"
           size={'xs'}
-          className="relative px-0"
+          className="relative px-0 hover:bg-transparent"
           onClick={() => {
             setNotifyStatus(NotificationStatesEnum.Unread);
             refresh();

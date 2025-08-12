@@ -26,7 +26,7 @@ export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
       <Button
         variant="ghost"
         size="sm"
-        className={cn('h-auto p-0 !hover:bg-transparent', buttonClassName)}
+        className={cn('h-auto p-0', buttonClassName, 'hover:bg-transparent')}
         onClick={toggleChatPanel}
       >
         <Image

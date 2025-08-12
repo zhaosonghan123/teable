@@ -133,7 +133,7 @@ const RightList = ({
       {basePermission?.['base|authority_matrix_config'] && (
         <Button
           variant="ghost"
-          className="px-0"
+          className="px-0 hover:bg-transparent"
           size="xs"
           disabled={!advancedPermissionsEnable}
           asChild
@@ -159,7 +159,11 @@ const RightList = ({
       <div className="flex">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="xs" className={cn('flex p-0', buttonClassName)}>
+            <Button
+              variant="ghost"
+              size="xs"
+              className={cn('flex p-0', buttonClassName, 'hover:bg-transparent')}
+            >
               <Menu className="size-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -410,7 +414,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mr-3 hidden min-w-[283px] gap-4 @md/view-header:flex" />
+        <RightList className="mb-2 mr-3 hidden min-w-[283px] gap-4 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
