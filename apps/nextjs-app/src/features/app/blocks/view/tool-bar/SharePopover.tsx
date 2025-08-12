@@ -36,20 +36,11 @@ import { useMemo, useState } from 'react';
 import { CopyButton } from '@/features/app/components/CopyButton';
 import { tableConfig } from '@/features/i18n/table.config';
 
-const getShareUrl = ({
-  shareId,
-  theme,
-  hideToolBar,
-}: {
-  shareId: string;
-  theme?: string;
-  hideToolBar?: boolean;
-}) => {
+const getShareUrl = ({ shareId, hideToolBar }: { shareId: string; hideToolBar?: boolean }) => {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.teable.io';
   const url = new URL(`/share/${shareId}/view`, origin);
-  if (theme && theme !== 'system') {
-    url.searchParams.append('theme', theme);
-  }
+  // 固定为浅色主题
+  url.searchParams.append('theme', 'light');
   if (hideToolBar) {
     url.searchParams.append('hideToolBar', 'true');
   }
@@ -73,7 +64,6 @@ export const SharePopover: React.FC<{
   const ShareViewText = t('table:toolbar.others.share.label');
   const [showPasswordDialog, setShowPasswordDialog] = useState<boolean>();
   const [sharePassword, setSharePassword] = useState<string>('');
-  const [shareTheme, setShareTheme] = useState<string>('system');
   const [hideToolBar, setHideToolBar] = useState<boolean>();
   const [embed, setEmbed] = useState<boolean>();
 
@@ -86,10 +76,8 @@ export const SharePopover: React.FC<{
   });
 
   const shareUrl = useMemo(() => {
-    return view?.shareId
-      ? getShareUrl({ shareId: view?.shareId, theme: shareTheme, hideToolBar })
-      : undefined;
-  }, [view?.shareId, shareTheme, hideToolBar]);
+    return view?.shareId ? getShareUrl({ shareId: view?.shareId, hideToolBar }) : undefined;
+  }, [view?.shareId, hideToolBar]);
   const embedHtml = shareUrl
     ? `<iframe src="${embedUrl(shareUrl)}" width="100%" height="533" style="border: 0"></iframe>`
     : '';
@@ -310,35 +298,6 @@ export const SharePopover: React.FC<{
               )}
             </div>
             {embed && <Textarea className="h-20 font-mono text-xs" value={embedHtml} readOnly />}
-            <div className="flex gap-4">
-              <Label className="text-xs" htmlFor="share-password">
-                {t('common:settings.setting.theme')}
-              </Label>
-              <RadioGroup
-                className="flex gap-2"
-                defaultValue={shareTheme}
-                onValueChange={(e) => setShareTheme(e)}
-              >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="system" id="r1" />
-                  <Label className="text-xs font-normal" htmlFor="r1">
-                    {t('common:settings.setting.system')}
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="light" id="r2" />
-                  <Label className="text-xs font-normal" htmlFor="r2">
-                    {t('common:settings.setting.light')}
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="dark" id="r3" />
-                  <Label className="text-xs font-normal" htmlFor="r3">
-                    {t('common:settings.setting.dark')}
-                  </Label>
-                </div>
-              </RadioGroup>
-            </div>
           </>
         ) : (
           <div className="text-center text-sm text-muted-foreground">
