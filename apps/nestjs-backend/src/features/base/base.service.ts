@@ -1,5 +1,12 @@
 import { ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { ActionPrefix, actionPrefixMap, generateBaseId } from '@teable/core';
+import {
+  ActionPrefix,
+  actionPrefixMap,
+  generateBaseId,
+  FieldType,
+  ViewType,
+  type IFieldVo,
+} from '@teable/core';
 import { PrismaService } from '@teable/db-main-prisma';
 import { CollaboratorType, ResourceType } from '@teable/openapi';
 import type {
@@ -20,6 +27,7 @@ import { getMaxLevelRole } from '../../utils/get-max-level-role';
 import { updateOrder } from '../../utils/update-order';
 import { PermissionService } from '../auth/permission.service';
 import { CollaboratorService } from '../collaborator/collaborator.service';
+import { DashboardService } from '../dashboard/dashboard.service';
 import { TableOpenApiService } from '../table/open-api/table-open-api.service';
 import { BaseDuplicateService } from './base-duplicate.service';
 
@@ -34,6 +42,7 @@ export class BaseService {
     private readonly baseDuplicateService: BaseDuplicateService,
     private readonly permissionService: PermissionService,
     private readonly tableOpenApiService: TableOpenApiService,
+    private readonly dashboardService: DashboardService,
     @InjectDbProvider() private readonly dbProvider: IDbProvider,
     @ThresholdConfig() private readonly thresholdConfig: IThresholdConfig
   ) {}
@@ -122,10 +131,10 @@ export class BaseService {
     const userId = this.cls.get('user.id');
     const { name, spaceId, icon } = createBaseRo;
 
-    return this.prismaService.$transaction(async (prisma) => {
+    const base = await this.prismaService.$transaction(async (prisma) => {
       const order = (await this.getMaxOrder(spaceId)) + 1;
 
-      const base = await prisma.base.create({
+      const baseData = await prisma.base.create({
         data: {
           id: generateBaseId(),
           name: name || 'Untitled Base',
@@ -142,15 +151,78 @@ export class BaseService {
         },
       });
 
-      const sqlList = this.dbProvider.createSchema(base.id);
+      const sqlList = this.dbProvider.createSchema(baseData.id);
       if (sqlList) {
         for (const sql of sqlList) {
           await prisma.$executeRawUnsafe(sql);
         }
       }
 
-      return base;
+      return baseData;
     });
+
+    try {
+      // 使用 TableOpenApiService 创建默认表格
+      const tableRo = {
+        name: '表格1',
+        fields: [
+          {
+            name: '标题',
+            type: FieldType.SingleLineText,
+          },
+          {
+            name: '计数',
+            type: FieldType.Number,
+            options: {
+              formatting: {
+                precision: 0,
+                type: 'decimal',
+              },
+            },
+          },
+          {
+            name: '状态',
+            type: FieldType.SingleSelect,
+            options: {
+              choices: [
+                {
+                  name: '未开始',
+                  color: 'orangeDark1',
+                },
+                {
+                  name: '进行中',
+                  color: 'cyanBright',
+                },
+                {
+                  name: '已完成',
+                  color: 'teal',
+                },
+              ],
+            },
+          },
+        ],
+        views: [
+          {
+            name: '网格视图',
+            type: ViewType.Grid,
+            columnMeta: {},
+          },
+        ],
+      };
+
+      // 模拟 TablePipe 的逻辑，设置第一个字段为主字段
+      (tableRo.fields[0] as IFieldVo).isPrimary = true;
+
+      await this.tableOpenApiService.createTable(base.id, tableRo);
+
+      await this.dashboardService.createDashboard(base.id, {
+        name: '仪表盘1',
+      });
+    } catch (error) {
+      this.logger.error(`Failed to create default table or dashboard for base ${base.id}:`, error);
+    }
+
+    return base;
   }
 
   async updateBase(baseId: string, updateBaseRo: IUpdateBaseRo) {

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { DbProvider } from '../../db-provider/db.provider';
 import { StorageModule } from '../attachments/plugins/storage.module';
 import { CollaboratorModule } from '../collaborator/collaborator.module';
+import { DashboardModule } from '../dashboard/dashboard.module';
 import { FieldDuplicateModule } from '../field/field-duplicate/field-duplicate.module';
 import { FieldModule } from '../field/field.module';
 import { FieldOpenApiModule } from '../field/open-api/field-open-api.module';
@@ -27,6 +28,7 @@ import { DbConnectionService } from './db-connection.service';
   controllers: [BaseController],
   imports: [
     CollaboratorModule,
+    DashboardModule,
     FieldModule,
     FieldOpenApiModule,
     FieldDuplicateModule,
