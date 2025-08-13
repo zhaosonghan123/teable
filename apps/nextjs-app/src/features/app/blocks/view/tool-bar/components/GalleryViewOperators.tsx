@@ -46,7 +46,7 @@ export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) =>
         <Button
           size={'xs'}
           variant={'outline'}
-          className="border-none px-2 text-[13px] text-[#2266FF] shadow-none hover:text-[#2266FF]"
+          className="border-none px-1 text-[13px] text-[#2266FF] shadow-none hover:text-[#2266FF]"
           disabled={!permission['record|create']}
         >
           <div className="flex size-[14px] items-center justify-center rounded-full bg-[#2266FF]">
