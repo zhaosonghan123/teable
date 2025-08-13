@@ -29,9 +29,10 @@ interface IProps {
   view: IViewInstance;
   removable: boolean;
   isActive: boolean;
+  isLast?: boolean;
 }
 
-export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) => {
+export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLast = false }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [open, setOpen] = useState(false);
   const tableId = useTableId();
@@ -240,6 +241,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                 'opacity-100': isActive,
                 'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
                   !isActive,
+                hidden: isLast,
               }
             )}
             width={8}
