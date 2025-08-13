@@ -164,7 +164,7 @@ export class BaseService {
     try {
       // 使用 TableOpenApiService 创建默认表格
       const tableRo = {
-        name: '表格1',
+        name: '表格',
         fields: [
           {
             name: '标题',
@@ -216,7 +216,7 @@ export class BaseService {
       await this.tableOpenApiService.createTable(base.id, tableRo);
 
       await this.dashboardService.createDashboard(base.id, {
-        name: '仪表盘1',
+        name: '仪表盘',
       });
     } catch (error) {
       this.logger.error(`Failed to create default table or dashboard for base ${base.id}:`, error);
