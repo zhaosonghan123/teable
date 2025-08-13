@@ -71,7 +71,7 @@ export const BaseSidebarHeaderLeft = () => {
   return (
     <div className="flex max-w-full shrink grow items-center">
       <div
-        className="relative ml-2 h-6 w-3 shrink-0 cursor-pointer"
+        className="relative ml-2 mr-[1px] h-6 w-3 shrink-0 cursor-pointer"
         onClick={backSpace}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -81,19 +81,19 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        <Image
+        {/* <Image
           src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
           alt="back"
           width={7}
           height={12}
           className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all group-hover/sidebar:opacity-100"
-        />
+        /> */}
         <Image
           src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
           alt="back"
           width={7}
-          height={12}
-          className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 transition-all"
+          height={14}
+          className="absolute left-1/2 top-1/2 h-[14px] w-[7px] -translate-x-1/2 -translate-y-1/2 transition-all"
         />
       </div>
       <div className="flex shrink grow items-center justify-between gap-1 overflow-hidden p-1">

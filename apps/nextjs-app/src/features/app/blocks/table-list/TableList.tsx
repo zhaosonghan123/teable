@@ -9,8 +9,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@teable/ui-lib';
-import AddBoldIcon from '@teable/ui-lib/icons/app/add-bold.svg';
 import { Button } from '@teable/ui-lib/shadcn/ui/button';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useRef, useState } from 'react';
 import { GUIDE_CREATE_TABLE } from '@/components/Guide';
@@ -46,9 +46,14 @@ export const TableList: React.FC = () => {
               <Button
                 variant={'outline'}
                 size={'xs'}
-                className={`${GUIDE_CREATE_TABLE} h-[30px] w-full font-normal text-[#505968] shadow-none`}
+                className={`${GUIDE_CREATE_TABLE} h-[30px] w-full font-normal text-[#505968] shadow-none hover:bg-[#F3F3F3] hover:text-[#373946]`}
               >
-                <AddBoldIcon />
+                <Image
+                  src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/plus.svg'}
+                  alt="add"
+                  width={10}
+                  height={10}
+                />
                 新建
               </Button>
             )}
