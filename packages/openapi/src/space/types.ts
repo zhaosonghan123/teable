@@ -5,6 +5,7 @@ export enum CollaboratorType {
   Space = 'space',
   Base = 'base',
   DifyApp = 'dify_app',
+  DifyTool = 'dify_tool',
 }
 
 export enum PrincipalType {
