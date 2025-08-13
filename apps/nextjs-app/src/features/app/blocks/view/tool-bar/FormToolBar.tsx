@@ -1,6 +1,7 @@
-import { ArrowUpRight, Settings as Edit, Edit as Fill } from '@teable/icons';
+import { Settings as Edit, Edit as Fill } from '@teable/icons';
 import { useTableId, useTablePermission, useViewId } from '@teable/sdk/hooks';
 import { Button } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useMemo } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
@@ -66,12 +67,17 @@ export const FormToolBar: React.FC = () => {
         {(text, isActive) => (
           <ToolBarButton
             isActive={isActive}
-            text={text}
             textClassName="inline"
-            className="justify-start rounded-none"
+            className="justify-start rounded-md"
             disabled={!permission['view|update']}
           >
-            <ArrowUpRight className="size-4" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
+              alt="share"
+              className="shrink-0"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </SharePopover>

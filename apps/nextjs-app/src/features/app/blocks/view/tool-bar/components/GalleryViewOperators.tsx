@@ -1,4 +1,4 @@
-import { ArrowUpDown, Filter as FilterIcon, Share2, Settings, Plus } from '@teable/icons';
+import { Share2, Plus } from '@teable/icons';
 import type { GalleryView } from '@teable/sdk';
 import {
   Sort,
@@ -9,13 +9,13 @@ import {
 } from '@teable/sdk';
 import { useView } from '@teable/sdk/hooks/use-view';
 import { Button, Label, Switch, cn } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { GUIDE_VIEW_FILTERING, GUIDE_VIEW_SORTING } from '@/components/Guide';
 import { tableConfig } from '@/features/i18n/table.config';
 import { useToolbarChange } from '../../hooks/useToolbarChange';
 import { ToolBarButton } from '../ToolBarButton';
 import { CoverFieldSelect } from './CoverFieldSelect';
-import { UndoRedoButtons } from './UndoRedoButtons';
 
 export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
   const { disabled } = props;
@@ -42,19 +42,20 @@ export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) =>
 
   return (
     <div className="flex items-center gap-2">
-      <UndoRedoButtons />
-      <div className="mx-2 h-4 w-px shrink-0 bg-slate-200" />
       <CreateRecordModal>
         <Button
-          className="size-6 shrink-0 rounded-full p-0"
           size={'xs'}
           variant={'outline'}
+          className="border-none px-2 text-[13px] text-[#2266FF] shadow-none hover:text-[#2266FF]"
           disabled={!permission['record|create']}
         >
-          <Plus className="size-4" />
+          <div className="flex size-[14px] items-center justify-center rounded-full bg-[#2266FF]">
+            <Plus className="size-[12px] text-white" />
+          </div>
+          添加记录
         </Button>
       </CreateRecordModal>
-      <div className="mx-2 h-4 w-px shrink-0 bg-slate-200" />
+      <div className="h-4 w-px shrink-0 bg-slate-200" />
       <VisibleFields
         footer={
           <>
@@ -85,9 +86,14 @@ export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) =>
             disabled={disabled}
             isActive={false}
             text={t('table:kanban.toolbar.customizeCards')}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <Settings className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/setting.svg"
+              alt="eye-off"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </VisibleFields>
@@ -114,9 +120,14 @@ export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) =>
               isActive &&
                 'bg-violet-100 dark:bg-violet-600/30 hover:bg-violet-200 dark:hover:bg-violet-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <FilterIcon className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/filter.svg"
+              alt="filter"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </ViewFilter>
@@ -132,9 +143,14 @@ export const GalleryViewOperators: React.FC<{ disabled?: boolean }> = (props) =>
               isActive &&
                 'bg-orange-100 dark:bg-orange-600/30 hover:bg-orange-200 dark:hover:bg-orange-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <ArrowUpDown className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sort.svg"
+              alt="sort"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </Sort>
