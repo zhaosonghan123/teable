@@ -50,13 +50,13 @@ export const Sidebar: FC<PropsWithChildren<ISidebarProps>> = (props) => {
         </SheetWrapper>
       ) : (
         <div
-          className={cn('peer flex w-0 flex-shrink-0 h-full rounded-lg', {
+          className={cn('peer flex w-0 flex-shrink-0 h-full', {
             'overflow-hidden sidebar-collapsed': !leftVisible,
             'w-[200px] sidebar-expanded': leftVisible,
           })}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <div className="group/sidebar flex size-full flex-col overflow-hidden rounded-lg bg-popover">
+          <div className="group/sidebar flex size-full flex-col overflow-hidden bg-popover">
             <SidebarHeader headerLeft={headerLeft} />
             <SidebarContext.Provider value={{ toggleSidebar, leftVisible }}>
               {leftVisible && children}
