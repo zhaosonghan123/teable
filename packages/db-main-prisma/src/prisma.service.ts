@@ -24,6 +24,7 @@ function proxyClient(tx: Prisma.TransactionClient, logger: Logger) {
             if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2028') {
               const duration = Date.now() - startTime;
               logger.error(`TIMEOUT_SQL: ${query}, cost: ${duration}ms`);
+              logger.error(`TIMEOUT_ERR: ${JSON.stringify(e)}`);
               throw new TimeoutHttpException();
             }
             throw e;
