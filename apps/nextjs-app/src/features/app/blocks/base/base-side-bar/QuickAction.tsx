@@ -1,6 +1,4 @@
-import { LaptopIcon } from '@radix-ui/react-icons';
-import { Moon, Settings, Sun, Table2 } from '@teable/icons';
-import { useTheme } from '@teable/next-themes';
+import { Settings, Table2 } from '@teable/icons';
 import { useBase, useTables } from '@teable/sdk/hooks';
 import {
   CommandDialog,
@@ -25,7 +23,6 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
   const base = useBase();
   const setting = useSettingStore();
   const router = useRouter();
-  const theme = useTheme();
   const { t } = useTranslation(tableConfig.i18nNamespaces);
   useHotkeys(
     `mod+k`,
@@ -39,7 +36,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
 
   return (
     <>
-      <Button className="px-0 h-6" variant="ghost" onClick={() => setOpen(true)}>
+      <Button className="h-6 px-0" variant="ghost" onClick={() => setOpen(true)}>
         {children}
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
@@ -66,7 +63,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
             ))}
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading={t('common:settings.setting.theme')}>
+          {/* <CommandGroup heading={t('common:settings.setting.theme')}>
             <CommandItem
               className="flex gap-2"
               onSelect={() => {
@@ -101,7 +98,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
               <span>{t('common:settings.setting.system')}</span>
             </CommandItem>
           </CommandGroup>
-          <CommandSeparator />
+          <CommandSeparator /> */}
           <CommandGroup heading={t('common:settings.title')}>
             <CommandItem
               className="flex gap-2"
