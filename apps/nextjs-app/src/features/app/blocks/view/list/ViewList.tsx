@@ -30,7 +30,6 @@ export const ViewList = () => {
                 isActive={view.id === activeViewId}
               />
             </div>
-            {view.id !== activeViewId && <div className="inline-block h-4 w-px bg-[#D9D9D9]"></div>}
           </>
         )}
       </DraggableWrapper>

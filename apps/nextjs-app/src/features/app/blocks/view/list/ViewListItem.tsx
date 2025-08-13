@@ -163,9 +163,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       role="button"
       tabIndex={0}
       className={cn(
-        'flex h-[40px] max-w-52 items-center overflow-hidden rounded-md py-1 px-4 text-sm hover:bg-white rounded-bl-none rounded-br-none',
+        'group relative flex h-[40px] max-w-52 items-center rounded-md py-1 text-sm rounded-bl-none rounded-br-none',
         {
-          'bg-white': isActive,
+          'hover:bg-[#DCE3EF]': !isActive,
         }
       )}
       onDoubleClick={() => {
@@ -192,9 +192,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
           variant="ghost"
           size="xs"
           className={cn(
-            'm-0 flex h-[40px] w-full rounded-sm p-0 hover:bg-white rounded-bl-none rounded-br-none',
+            'relative m-0 flex h-[40px] w-full rounded-sm p-0 px-4 rounded-bl-none hover:bg-transparent rounded-br-none',
             {
-              'bg-white': isActive,
+              '!bg-white z-30': isActive,
             }
           )}
         >
@@ -211,9 +211,43 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
               </Button>
             </>
           ) : (
-            <PopoverAnchor asChild>{commonPart}</PopoverAnchor>
+            <>
+              <PopoverAnchor asChild>{commonPart}</PopoverAnchor>
+            </>
           )}
+
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
+            alt="tab-radius-left"
+            className={cn(
+              'absolute -left-[7px] bottom-0 z-20 size-2 -scale-x-100 opacity-0 transition-opacity duration-200',
+              {
+                'opacity-100': isActive,
+                'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
+                  !isActive,
+              }
+            )}
+            width={8}
+            height={8}
+          />
+
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
+            alt="tab-radius-right"
+            className={cn(
+              'absolute -right-[7px] bottom-0 z-20 size-2 opacity-0 transition-opacity duration-200',
+              {
+                'opacity-100': isActive,
+                'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
+                  !isActive,
+              }
+            )}
+            width={8}
+            height={8}
+          />
         </Button>
+        {/* {!isActive && <div className="inline-block h-4 w-px bg-[#D9D9D9]"></div>} */}
+
         {open && (
           <PopoverContent className="w-auto p-[6px]">
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions */}

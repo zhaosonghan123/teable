@@ -420,7 +420,7 @@ export const TableHeader: React.FC = () => {
           <div className="flex h-[40px] items-center">
             <ViewList />
           </div>
-          <ScrollBar orientation="horizontal" />
+          <ScrollBar orientation="horizontal" className="relative z-30" />
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
