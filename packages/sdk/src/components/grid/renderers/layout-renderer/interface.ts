@@ -24,6 +24,7 @@ export interface IRowHeaderDrawerProps extends IRectangle {
   fill?: string;
   stroke?: string;
   isHover?: boolean;
+  isActive?: boolean;
   isChecked?: boolean;
   rowIndexVisible?: boolean;
   commentCount?: number;

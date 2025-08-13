@@ -273,7 +273,9 @@ export const calcCells = (props: ILayoutDrawerProps, renderRegion: RenderRegion)
 
       if (isCellSelected || isRowSelected || isColumnActive) {
         fill = cellBgSelected;
-      } else if (isRowHovered || isRowActive) {
+      } else if (isRowActive) {
+        fill = '#ECF1FC';
+      } else if (isRowHovered) {
         fill = cellBgHovered;
       }
 
@@ -284,7 +286,8 @@ export const calcCells = (props: ILayoutDrawerProps, renderRegion: RenderRegion)
           width: columnInitSize + 0.5,
           height: rowHeight,
           displayIndex: String(displayIndex),
-          isHover: isRowHovered || isRowActive,
+          isHover: isRowHovered,
+          isActive: isRowActive,
           isChecked: isRowSelection && isRowSelected,
           rowIndexVisible,
           rowControls,
@@ -1081,6 +1084,7 @@ export const drawRowHeader = (ctx: CanvasRenderingContext2D, props: IRowHeaderDr
     displayIndex,
     theme,
     isHover,
+    isActive,
     isChecked,
     rowControls,
     spriteManager,
@@ -1094,6 +1098,7 @@ export const drawRowHeader = (ctx: CanvasRenderingContext2D, props: IRowHeaderDr
     cellBgSelected,
     cellLineColor,
     rowHeaderTextColor,
+    rowHeaderBgActive,
     iconSizeXS,
     staticWhite,
     iconBgSelected,
@@ -1102,6 +1107,8 @@ export const drawRowHeader = (ctx: CanvasRenderingContext2D, props: IRowHeaderDr
 
   if (isChecked) {
     fill = cellBgSelected;
+  } else if (isActive) {
+    fill = rowHeaderBgActive;
   } else if (isHover) {
     fill = cellBgHovered;
   }

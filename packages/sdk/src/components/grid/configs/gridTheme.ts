@@ -42,6 +42,7 @@ export interface IGridTheme {
   columnDraggingPlaceholderBg: string;
   columnStatisticBgHovered: string;
   rowHeaderTextColor: string;
+  rowHeaderBgActive: string;
   appendRowBg: string;
   appendRowBgHovered: string;
   avatarBg: string;
@@ -88,7 +89,7 @@ export const gridTheme: IGridTheme = {
   // cellBgSelected: colors.zinc[100],
   cellBgLoading: colors.violet[50],
   cellLineColor: '#ebebeb',
-  cellLineColorActived: '#ECF1FC',
+  cellLineColorActived: '#2266FF',
   cellTextColor: '#1F1F1F',
   cellTextColorHighlight: colors.violet[500],
   cellOptionBg: colors.gray[300],
@@ -113,6 +114,7 @@ export const gridTheme: IGridTheme = {
 
   // Row Header
   rowHeaderTextColor: colors.gray[500],
+  rowHeaderBgActive: '#ECF1FC',
 
   // Append Row
   appendRowBg: colors.slate[50],
