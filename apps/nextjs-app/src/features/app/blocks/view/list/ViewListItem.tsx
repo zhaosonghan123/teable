@@ -90,7 +90,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
   };
 
   const commonPart = (
-    <div className="relative flex w-full items-center overflow-hidden px-0.5">
+    <div className="relative flex w-full items-center overflow-hidden">
       {view.type === ViewType.Plugin ? (
         <Image
           className="mr-[6px] size-4 shrink-0"

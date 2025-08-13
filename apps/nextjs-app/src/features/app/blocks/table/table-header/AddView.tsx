@@ -79,7 +79,7 @@ export const AddView: React.FC = () => {
     <Popover open={isOpen} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          className={cn(GUIDE_CREATE_VIEW, 'size-7 shrink-0 px-0')}
+          className={cn(GUIDE_CREATE_VIEW, 'size-[26px] shrink-0 px-0 hover:bg-[#DCE3EF]')}
           size={'xs'}
           variant={'ghost'}
         >

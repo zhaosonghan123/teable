@@ -21,7 +21,7 @@ export const GridView = (props: IViewBaseProps) => {
           <TaskStatusCollectionProvider>
             <RowCountProvider query={personalViewCommonQuery}>
               <GridToolBar />
-              <div className="w-full grow overflow-hidden sm:pl-2">
+              <div className="w-full grow overflow-hidden">
                 <GridViewBase groupPointsServerDataMap={groupPointsServerDataMap} />
               </div>
             </RowCountProvider>

@@ -491,7 +491,7 @@ export const SearchButton = (props: ISearchButtonProps) => {
     </div>
   ) : (
     <ToolBarButton
-      className={className}
+      className={cn(className, 'size-6 p-0')}
       textClassName={textClassName}
       onClick={() => {
         setActive(true);
@@ -500,8 +500,9 @@ export const SearchButton = (props: ISearchButtonProps) => {
       <Image
         src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/search.svg"
         alt="search"
-        width={14}
-        height={14}
+        className="shrink-0"
+        width={13}
+        height={13}
       />
     </ToolBarButton>
   );

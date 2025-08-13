@@ -97,8 +97,8 @@ const RightList = ({
 
   return (
     <div className={cn('flex', className)}>
-      {isHydrated && <Collaborators className="mr-1 flex" />}
-      <span className="flex gap-3">
+      {isHydrated && <Collaborators className="mr-3 flex" />}
+      <span className="mr-[6px] flex gap-3">
         {/* Gaotu 需要可编辑/可搭建/可管理 */}
         {(base.role === 'creator' || base.role === 'owner' || base.role === 'editor') && (
           <BaseCollaboratorModalTrigger
@@ -133,7 +133,7 @@ const RightList = ({
       {basePermission?.['base|authority_matrix_config'] && (
         <Button
           variant="ghost"
-          className="px-0 hover:bg-transparent"
+          className="size-[26px] px-0 hover:bg-[#DCE3EF]"
           size="xs"
           disabled={!advancedPermissionsEnable}
           asChild
@@ -162,9 +162,9 @@ const RightList = ({
             <Button
               variant="ghost"
               size="xs"
-              className={cn('flex p-0', buttonClassName, 'hover:bg-transparent')}
+              className={cn('flex size-[26px] px-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
             >
-              <Menu className="size-4" />
+              <Menu className="size-4 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
@@ -420,7 +420,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mb-2 mr-3 hidden min-w-[283px] gap-4 @md/view-header:flex" />
+        <RightList className="mb-2 mr-3 hidden min-w-[280px] gap-1 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
