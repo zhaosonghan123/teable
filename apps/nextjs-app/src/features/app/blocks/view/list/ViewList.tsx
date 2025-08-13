@@ -14,21 +14,24 @@ export const ViewList = () => {
     views.length ? (
       <DraggableWrapper strategy={horizontalListSortingStrategy}>
         {({ setNodeRef, attributes, listeners, style, isDragging, view }) => (
-          <div
-            ref={setNodeRef}
-            {...attributes}
-            {...listeners}
-            style={style}
-            className={cn('relative flex flex-col gap-1', {
-              'opacity-50': isDragging,
-            })}
-          >
-            <ViewListItem
-              view={view}
-              removable={!!permission['view|delete'] && views.length > 1}
-              isActive={view.id === activeViewId}
-            />
-          </div>
+          <>
+            <div
+              ref={setNodeRef}
+              {...attributes}
+              {...listeners}
+              style={style}
+              className={cn('relative flex flex-col gap-1', {
+                'opacity-50': isDragging,
+              })}
+            >
+              <ViewListItem
+                view={view}
+                removable={!!permission['view|delete'] && views.length > 1}
+                isActive={view.id === activeViewId}
+              />
+            </div>
+            {view.id !== activeViewId && <div className="inline-block h-4 w-px bg-[#D9D9D9]"></div>}
+          </>
         )}
       </DraggableWrapper>
     ) : (
@@ -37,12 +40,15 @@ export const ViewList = () => {
   ) : (
     <>
       {views.map((view) => (
-        <ViewListItem
-          key={view.id}
-          view={view}
-          removable={!!permission['view|delete'] && views.length > 1}
-          isActive={view.id === activeViewId}
-        />
+        <>
+          <ViewListItem
+            key={view.id}
+            view={view}
+            removable={!!permission['view|delete'] && views.length > 1}
+            isActive={view.id === activeViewId}
+          />
+          <div className="inline-block h-full w-px bg-[#D9D9D9]"></div>
+        </>
       ))}
     </>
   );

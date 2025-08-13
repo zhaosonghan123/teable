@@ -420,7 +420,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mb-2 mr-3 hidden min-w-[280px] gap-1 @md/view-header:flex" />
+        <RightList className="mb-3 mr-3 hidden min-w-[280px] gap-1 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}

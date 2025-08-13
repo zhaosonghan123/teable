@@ -71,7 +71,7 @@ export const BaseSidebarHeaderLeft = () => {
   return (
     <div className="flex max-w-full shrink grow items-center">
       <div
-        className="relative ml-2 mr-[1px] h-6 w-3 shrink-0 cursor-pointer"
+        className="relative ml-2 mr-px h-6 w-3 shrink-0 cursor-pointer"
         onClick={backSpace}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

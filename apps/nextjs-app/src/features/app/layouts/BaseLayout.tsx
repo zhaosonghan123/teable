@@ -47,7 +47,7 @@ export const BaseLayout: React.FC<{
                   <SidebarContext.Provider value={{ leftVisible, toggleSidebar }}>
                     <div
                       id="portal"
-                      className="relative flex h-screen w-full items-start overflow-hidden bg-[url('/images/background.png')] bg-[length:100%_100%] bg-fixed bg-[100%_0] bg-no-repeat p-4"
+                      className="relative flex h-screen w-full items-start overflow-hidden"
                       onContextMenu={(e) => e.preventDefault()}
                     >
                       <div className="flex size-full rounded-lg bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)]">
