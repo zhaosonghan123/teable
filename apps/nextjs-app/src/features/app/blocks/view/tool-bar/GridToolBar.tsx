@@ -11,7 +11,7 @@ export const GridToolBar: React.FC = () => {
   const { isViewConfigurable } = useViewConfigurable();
 
   return (
-    <div className="flex items-center py-2 pr-1 sm:gap-1 md:gap-2">
+    <div className="flex items-center py-2 sm:gap-1 md:gap-2">
       <CreateRecordModal>
         <Button
           size={'xs'}
