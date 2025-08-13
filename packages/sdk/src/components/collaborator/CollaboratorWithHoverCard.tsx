@@ -26,7 +26,7 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
           <UserAvatar
             name={name}
             avatar={avatar}
-            className="size-6 cursor-pointer border-2"
+            className="size-[22px] cursor-pointer border-2"
             style={{
               borderColor: borderColor ?? colors.gray[500],
             }}
@@ -38,9 +38,6 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
           <div className="truncate">
             <span title={name}>{name}</span>
             <span className="pl-1">{id === user.id ? `(${t('noun.you')})` : null}</span>
-          </div>
-          <div className="truncate">
-            <span title={email}>{email}</span>
           </div>
         </HoverCardContent>
       </HoverCardPortal>

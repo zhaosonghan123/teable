@@ -14,7 +14,7 @@ interface CollaboratorsProps {
   maxAvatarLen?: number;
 }
 
-export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvatarLen = 3 }) => {
+export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvatarLen = 2 }) => {
   const router = useRouter();
   const { connection } = useConnection();
   const { tableId } = router.query;
@@ -83,28 +83,44 @@ export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvat
   }, [connection, presence, tableId, user]);
 
   return (
-    <div className={cn('gap-1 items-center flex', className)}>
-      {boardUsers?.map(({ id, name, avatar, email }) => {
-        const borderColor = contractColorForTheme(
-          ColorUtils.getRandomHexFromStr(`${tableId}_${id}`),
-          resolvedTheme
-        );
-        return (
-          <CollaboratorWithHoverCard
-            key={id}
-            id={id}
-            name={name}
-            avatar={avatar}
-            email={email}
-            borderColor={borderColor}
-          />
-        );
-      })}
+    <div className={cn('items-center flex', className)}>
+      <div className="flex">
+        {boardUsers?.map(({ id, name, avatar, email }, index) => {
+          const borderColor = contractColorForTheme(
+            ColorUtils.getRandomHexFromStr(`${tableId}_${id}`),
+            resolvedTheme
+          );
+          return (
+            <div
+              key={id}
+              className="relative"
+              style={{
+                marginLeft: index > 0 ? '-4px' : '0',
+                zIndex: boardUsers.length - index,
+              }}
+            >
+              <CollaboratorWithHoverCard
+                id={id}
+                name={name}
+                avatar={avatar}
+                email={email}
+                borderColor={borderColor}
+              />
+            </div>
+          );
+        })}
+      </div>
       {hiddenUser ? (
         <Popover>
           <PopoverTrigger asChild>
-            <div className="relative size-6 shrink-0 grow-0 cursor-pointer select-none overflow-hidden rounded-full border-slate-200">
-              <p className="flex size-full items-center justify-center rounded-full border-2 text-center text-xs">
+            <div
+              className="relative size-6 shrink-0 grow-0 cursor-pointer select-none overflow-hidden rounded-full border-slate-200"
+              style={{
+                marginLeft: boardUsers && boardUsers.length > 0 ? '-4px' : '0',
+                zIndex: boardUsers ? boardUsers.length + 1 : 1,
+              }}
+            >
+              <p className="flex size-full items-center justify-center rounded-full border-2 bg-white text-center text-xs dark:bg-gray-800">
                 +{hiddenUser.length}
               </p>
             </div>
