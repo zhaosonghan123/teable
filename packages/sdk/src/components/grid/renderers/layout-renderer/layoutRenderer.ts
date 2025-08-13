@@ -1147,7 +1147,7 @@ export const drawRowHeader = (ctx: CanvasRenderingContext2D, props: IRowHeaderDr
     });
   }
 
-  if (isChecked || isHover || !rowIndexVisible) {
+  if (isChecked || isHover || isActive || !rowIndexVisible) {
     const controlSize = width / rowControls.length;
     for (let i = 0; i < rowControls.length; i++) {
       const { type, icon } = rowControls[i];

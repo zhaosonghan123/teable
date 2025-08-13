@@ -1,5 +1,4 @@
 import { ViewType, getUniqName } from '@teable/core';
-import { Plus } from '@teable/icons';
 import { useViews } from '@teable/sdk';
 import { useTablePermission } from '@teable/sdk/hooks';
 import {
@@ -83,7 +82,12 @@ export const AddView: React.FC = () => {
           size={'xs'}
           variant={'ghost'}
         >
-          <Plus className="size-4" />
+          <Image
+            src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/plus.svg'}
+            alt="add"
+            width={12}
+            height={12}
+          />
         </Button>
       </PopoverTrigger>
       <PopoverContent side="bottom" align="start" className="flex w-36 flex-col gap-1 p-[6px]">
