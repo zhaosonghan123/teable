@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { NotificationStatesEnum } from '@teable/core';
-import { Bell, CheckCircle2 as Read, RefreshCcw } from '@teable/icons';
+import { CheckCircle2 as Read, RefreshCcw } from '@teable/icons';
 import {
   getNotificationList,
   getNotificationUnreadCount,
@@ -10,6 +10,7 @@ import { useNotification } from '@teable/sdk';
 import { ReactQueryKeys } from '@teable/sdk/config/react-query-keys';
 import { Button, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib';
 import { cn } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
 import { NotificationList } from './NotificationList';
@@ -104,7 +105,12 @@ export const NotificationsManage: React.FC = () => {
             refresh();
           }}
         >
-          <Bell className="size-4 shrink-0" />
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/notification.svg"
+            alt="notification"
+            width={12}
+            height={14}
+          />
           {unreadCount > 0 ? (
             <span className="absolute right-2.5 top-1 inline-flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-red-400 p-1 text-[8px] leading-none text-white">
               {unreadCount}

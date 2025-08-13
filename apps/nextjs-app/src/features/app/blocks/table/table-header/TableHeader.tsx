@@ -6,7 +6,6 @@ import {
   Settings,
   Trash2,
   UserPlus,
-  Menu,
 } from '@teable/icons';
 import { RecordHistory } from '@teable/sdk/components/expand-record/RecordHistory';
 import { useBase, useBasePermission, useIsHydrated, useTableId, useView } from '@teable/sdk/hooks';
@@ -149,7 +148,7 @@ const RightList = ({
             <Image
               src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/authority-matrix.svg"
               alt="authority-matrix"
-              width={13}
+              width={14}
               height={13}
             />
           </Link>
@@ -164,7 +163,12 @@ const RightList = ({
               size="xs"
               className={cn('flex size-[26px] px-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
             >
-              <Menu className="size-4 shrink-0" />
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/menu.svg"
+                alt="menu"
+                width={12}
+                height={10}
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
@@ -420,7 +424,7 @@ export const TableHeader: React.FC = () => {
         </ScrollArea>
         <AddView />
         <div className="grow basis-0"></div>
-        <RightList className="mb-3 mr-3 hidden min-w-[280px] gap-1 @md/view-header:flex" />
+        <RightList className="mb-3 mr-2 hidden min-w-[280px] gap-1 @md/view-header:flex" />
         <RightMenu className="flex @md/view-header:hidden" />
       </div>
       {tipVisible && <LockedViewTip />}
