@@ -18,7 +18,7 @@ export const GridView = () => {
 
   return (
     <div className={cn('flex size-full flex-col bg-white rounded-lg')}>
-      <div className="flex w-full grow flex-col overflow-hidden border md:rounded-lg md:shadow-lg">
+      <div className="flex w-full grow flex-col overflow-hidden border md:rounded-lg">
         <SearchProvider>
           <RecordProvider serverRecords={records}>
             <AggregationProvider>
