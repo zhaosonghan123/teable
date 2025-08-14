@@ -40,11 +40,11 @@ const OthersList = ({
 
   return (
     <div className={cn('gap-1 flex items-center ml-[10px]', className)}>
-      <SharePopover>
-        {(text, isActive) => (
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger>
+            <SharePopover>
+              {(text, isActive) => (
                 <ToolBarButton
                   isActive={isActive}
                   textClassName={textClassName}
@@ -59,16 +59,16 @@ const OthersList = ({
                     height={14}
                   />
                 </ToolBarButton>
-              </TooltipTrigger>
-              <TooltipPortal>
-                <TooltipContent>
-                  <p>视图分享</p>
-                </TooltipContent>
-              </TooltipPortal>
-            </Tooltip>
-          </TooltipProvider>
-        )}
-      </SharePopover>
+              )}
+            </SharePopover>
+          </TooltipTrigger>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>视图分享</p>
+            </TooltipContent>
+          </TooltipPortal>
+        </Tooltip>
+      </TooltipProvider>
       {showApi && (
         <Popover>
           <PopoverTrigger asChild>

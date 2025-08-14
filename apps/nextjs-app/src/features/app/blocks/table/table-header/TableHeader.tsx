@@ -178,11 +178,11 @@ const RightList = ({
       )}
       <NotificationsManage />
       <div className="flex">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
                     size="xs"
@@ -195,94 +195,99 @@ const RightList = ({
                       height={10}
                     />
                   </Button>
-                </TooltipTrigger>
-                <TooltipPortal>
-                  <TooltipContent>
-                    <p>更多</p>
-                  </TooltipContent>
-                </TooltipPortal>
-              </Tooltip>
-            </TooltipProvider>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
-            {(hasTableHistoryPermission || hasTableTrashPermission) && (
-              <>
-                {hasTableHistoryPermission && (
-                  <DropdownMenuItem
-                    onSelect={() => setHistoryDialogOpen(true)}
-                    className="h-7 text-[13px]"
-                  >
-                    <History className="mr-1 size-[13px]" />
-                    {t('table:table.tableRecordHistory')}
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
+                  {(hasTableHistoryPermission || hasTableTrashPermission) && (
+                    <>
+                      {hasTableHistoryPermission && (
+                        <DropdownMenuItem
+                          onSelect={() => setHistoryDialogOpen(true)}
+                          className="h-7 text-[13px]"
+                        >
+                          <History className="mr-1 size-[13px]" />
+                          {t('table:table.tableRecordHistory')}
+                        </DropdownMenuItem>
+                      )}
+                      {hasTableTrashPermission && (
+                        <DropdownMenuItem
+                          onSelect={() => setTrashDialogOpen(true)}
+                          className="h-7 text-[13px]"
+                        >
+                          <Trash2 className="mr-1 size-[13px]" />
+                          {t('table:tableTrash.title')}
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuSeparator />
+                    </>
+                  )}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger className="mr-1 h-7 text-[13px]">
+                      <Code2 className="mr-1 size-4" />
+                      API
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem asChild className="h-7 text-[13px]">
+                        <Link
+                          href={{
+                            pathname: '/developer/tool/query-builder',
+                            query: { baseId: base.id, tableId },
+                          }}
+                          target="_blank"
+                        >
+                          <Code2 className="mr-1 size-[13px]" />
+                          {t('toolbar.others.api.restfulApi', 'RESTful API')}
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild className="h-7 text-[13px]">
+                        <Link
+                          href={{
+                            pathname: '/base/[baseId]/design',
+                            query: { baseId: base.id, tableId },
+                          }}
+                        >
+                          <Database className="size-4 pr-1" />
+                          {t('toolbar.others.api.databaseConnection', '数据库连接')}
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  <DropdownMenuItem asChild className="h-7 text-[13px]">
+                    <Link
+                      href={{
+                        pathname: '/base/[baseId]/design',
+                        query: { baseId: base.id, tableId },
+                      }}
+                      title={t('common:noun.design')}
+                    >
+                      <Settings className="mr-1 size-[13px]" />
+                      {t('common:noun.design')}
+                    </Link>
                   </DropdownMenuItem>
-                )}
-                {hasTableTrashPermission && (
-                  <DropdownMenuItem
-                    onSelect={() => setTrashDialogOpen(true)}
-                    className="h-7 text-[13px]"
-                  >
-                    <Trash2 className="mr-1 size-[13px]" />
-                    {t('table:tableTrash.title')}
+                  <DropdownMenuItem onSelect={togglePluginPanel} className="h-7 text-[13px]">
+                    <Puzzle className="mr-1 size-[13px]" />
+                    {t('plugin:title', '插件')}
                   </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-              </>
-            )}
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger className="mr-1 h-7 text-[13px]">
-                <Code2 className="mr-1 size-4" />
-                API
-              </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem asChild className="h-7 text-[13px]">
-                  <Link
-                    href={{
-                      pathname: '/developer/tool/query-builder',
-                      query: { baseId: base.id, tableId },
-                    }}
-                    target="_blank"
-                  >
-                    <Code2 className="mr-1 size-[13px]" />
-                    {t('toolbar.others.api.restfulApi', 'RESTful API')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild className="h-7 text-[13px]">
-                  <Link
-                    href={{
-                      pathname: '/base/[baseId]/design',
-                      query: { baseId: base.id, tableId },
-                    }}
-                  >
-                    <Database className="size-4 pr-1" />
-                    {t('toolbar.others.api.databaseConnection', '数据库连接')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-            <DropdownMenuItem asChild className="h-7 text-[13px]">
-              <Link
-                href={{
-                  pathname: '/base/[baseId]/design',
-                  query: { baseId: base.id, tableId },
-                }}
-                title={t('common:noun.design')}
-              >
-                <Settings className="mr-1 size-[13px]" />
-                {t('common:noun.design')}
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={togglePluginPanel} className="h-7 text-[13px]">
-              <Puzzle className="mr-1 size-[13px]" />
-              {t('plugin:title', '插件')}
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild className="h-7 text-[13px]">
-              <a href={t('help.mainLink')} title={t('help.title')} target="_blank" rel="noreferrer">
-                <HelpCircle className="mr-1 size-[13px]" />
-                {t('help.title')}
-              </a>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+                  <DropdownMenuItem asChild className="h-7 text-[13px]">
+                    <a
+                      href={t('help.mainLink')}
+                      title={t('help.title')}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <HelpCircle className="mr-1 size-[13px]" />
+                      {t('help.title')}
+                    </a>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </TooltipTrigger>
+            <TooltipPortal>
+              <TooltipContent>
+                <p>更多</p>
+              </TooltipContent>
+            </TooltipPortal>
+          </Tooltip>
+        </TooltipProvider>
       </div>
       {/* 
       <BaseCollaboratorModalTrigger
