@@ -195,7 +195,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLa
           className={cn(
             'relative m-0 flex h-[40px] w-full rounded-sm p-0 px-4 rounded-bl-none hover:bg-transparent rounded-br-none',
             {
-              '!bg-white z-30': isActive,
+              '!bg-white pl-2 z-30': isActive,
             }
           )}
         >

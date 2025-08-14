@@ -4,7 +4,14 @@ import { Search } from '@teable/icons';
 import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase, useBasePermission } from '@teable/sdk/hooks';
-import { Button, Input } from '@teable/ui-lib';
+import {
+  Button,
+  Input,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
@@ -112,9 +119,18 @@ export const BaseSidebarHeaderLeft = () => {
         )}
         <div className="flex items-center gap-1">
           <QuickAction>
-            <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-              <Search className="size-[14px] text-[#7A818D]" />
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                    <Search className="size-[14px] text-[#7A818D]" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>搜索</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </QuickAction>
           <DatabaseTrashModal>
             <BaseActionTrigger
@@ -129,14 +145,25 @@ export const BaseSidebarHeaderLeft = () => {
               onRename={onRename}
               align="start"
             >
-              <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-                <Image
-                  src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'}
-                  alt="back"
-                  width={12}
-                  height={10}
-                />
-              </Button>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                      <Image
+                        src={
+                          'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'
+                        }
+                        alt="back"
+                        width={12}
+                        height={10}
+                      />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>更多操作</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </BaseActionTrigger>
           </DatabaseTrashModal>
         </div>
