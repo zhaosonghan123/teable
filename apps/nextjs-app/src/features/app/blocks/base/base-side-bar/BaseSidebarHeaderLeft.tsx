@@ -132,40 +132,45 @@ export const BaseSidebarHeaderLeft = () => {
               </Tooltip>
             </TooltipProvider>
           </QuickAction>
-          <DatabaseTrashModal>
-            <BaseActionTrigger
-              base={base}
-              showRename={hasUpdatePermission}
-              showDuplicate={hasUpdatePermission}
-              showDelete={hasDeletePermission}
-              showExport={hasUpdatePermission}
-              showMove={hasMovePermission}
-              showTrash={hasTableTrashPermission}
-              onDelete={() => deleteBaseMutator(base.id)}
-              onRename={onRename}
-              align="start"
-            >
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-                      <Image
-                        src={
-                          'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg'
-                        }
-                        alt="back"
-                        width={12}
-                        height={10}
-                      />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>更多操作</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </BaseActionTrigger>
-          </DatabaseTrashModal>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                  <DatabaseTrashModal>
+                    <BaseActionTrigger
+                      base={base}
+                      showRename={hasUpdatePermission}
+                      showDuplicate={hasUpdatePermission}
+                      showDelete={hasDeletePermission}
+                      showExport={hasUpdatePermission}
+                      showMove={hasMovePermission}
+                      showTrash={hasTableTrashPermission}
+                      onDelete={() => deleteBaseMutator(base.id)}
+                      onRename={onRename}
+                      align="start"
+                    >
+                      <Button
+                        className="size-6 shrink-0 px-0"
+                        size="xs"
+                        variant="ghost"
+                        title="更多操作"
+                      >
+                        <Image
+                          src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg"
+                          alt="back"
+                          width={12}
+                          height={10}
+                        />
+                      </Button>
+                    </BaseActionTrigger>
+                  </DatabaseTrashModal>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>更多操作</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
       </div>
       {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
