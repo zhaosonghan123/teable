@@ -80,7 +80,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
     },
   });
 
-  if (!showDelete && !showRename && !showDuplicate && !showExport && !showMove) {
+  if (!showDelete && !showRename && !showDuplicate && !showExport && !showMove && !showTrash) {
     return null;
   }
 

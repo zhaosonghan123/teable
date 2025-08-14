@@ -57,7 +57,7 @@ export const DraggableList = () => {
                 {...attributes}
                 {...listeners}
                 style={style}
-                className={cn('group relative overflow-y-auto cursor-pointer', {
+                className={cn('group relative overflow-y-auto cursor-pointer shrink-0', {
                   'opacity-60': isDragging,
                 })}
               >

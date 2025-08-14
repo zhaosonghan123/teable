@@ -2,12 +2,21 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getDashboardList, renameDashboard } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBaseId, useBasePermission } from '@teable/sdk/hooks';
-import { Button, cn, Input } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Input,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib/shadcn';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { useClickAway } from 'react-use';
 import Dashboard from './assets/dashboard.svg';
 import { DashboardOperation } from './DashboardOperation';
+import { useTextTruncation } from './useTextTruncation';
 
 export const DashboardList: React.FC = () => {
   const baseId = useBaseId()!;
@@ -73,6 +82,44 @@ export const DashboardList: React.FC = () => {
     }
   });
 
+  // Component for dashboard name with tooltip
+  const DashboardNameWithTooltip: React.FC<{
+    dashboard: { id: string; name: string };
+    isActive: boolean;
+    onDoubleClick: () => void;
+  }> = ({ dashboard, onDoubleClick }) => {
+    const { textRef, isTruncated, checkTruncation } = useTextTruncation();
+
+    useEffect(() => {
+      checkTruncation();
+    }, [dashboard.name, checkTruncation]);
+
+    const nameElement = (
+      <span
+        ref={textRef}
+        className="grow truncate text-start font-normal"
+        onDoubleClick={onDoubleClick}
+      >
+        {dashboard.name}
+      </span>
+    );
+
+    if (isTruncated) {
+      return (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>{nameElement}</TooltipTrigger>
+            <TooltipContent>
+              <p>{dashboard.name}</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      );
+    }
+
+    return nameElement;
+  };
+
   return (
     <>
       {dashboardList?.map((dashboard) => {
@@ -101,7 +148,7 @@ export const DashboardList: React.FC = () => {
               <Button
                 variant="ghost"
                 className={cn(
-                  'group w-full justify-start rounded px-[10px] hover:bg-[#F3F3F3] text-[#1F1F1F]',
+                  'group w-full justify-start rounded px-[10px] hover:bg-[#F3F3F3] text-[#1F1F1F] shrink-0',
                   {
                     '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
                   }
@@ -121,26 +168,25 @@ export const DashboardList: React.FC = () => {
                     >
                       <Dashboard />
                     </div>
-                    <span
-                      className="truncate font-normal"
+                    <DashboardNameWithTooltip
+                      dashboard={dashboard}
+                      isActive={isActive}
                       onDoubleClick={() => {
                         if (canManage) {
                           handleRename(dashboard.id, dashboard.name);
                         }
                       }}
-                    >
-                      {dashboard.name}
-                    </span>
-                  </div>
-                  {canManage && (
-                    <DashboardOperation
-                      dashboard={dashboard}
-                      className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
-                      onRename={() => handleRename(dashboard.id, dashboard.name)}
-                      open={open === dashboard.id}
-                      setOpen={(isOpen) => setOpen(isOpen ? dashboard.id : null)}
                     />
-                  )}
+                    {canManage && (
+                      <DashboardOperation
+                        dashboard={dashboard}
+                        className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
+                        onRename={() => handleRename(dashboard.id, dashboard.name)}
+                        open={open === dashboard.id}
+                        setOpen={(isOpen) => setOpen(isOpen ? dashboard.id : null)}
+                      />
+                    )}
+                  </div>
                 </div>
               </Button>
             )}

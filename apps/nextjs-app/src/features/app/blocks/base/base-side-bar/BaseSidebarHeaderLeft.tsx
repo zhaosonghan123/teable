@@ -69,6 +69,9 @@ export const BaseSidebarHeaderLeft = () => {
   const hasMovePermission = hasPermission(base.role, 'space|create');
   const hasTableTrashPermission = basePermission?.['table|trash_read'];
 
+  const showBaseAction =
+    hasUpdatePermission || hasDeletePermission || hasMovePermission || hasTableTrashPermission;
+
   const backSpace = () => {
     router.push({
       pathname: '/consumer/bases',
@@ -132,45 +135,47 @@ export const BaseSidebarHeaderLeft = () => {
               </Tooltip>
             </TooltipProvider>
           </QuickAction>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
-                  <DatabaseTrashModal>
-                    <BaseActionTrigger
-                      base={base}
-                      showRename={hasUpdatePermission}
-                      showDuplicate={hasUpdatePermission}
-                      showDelete={hasDeletePermission}
-                      showExport={hasUpdatePermission}
-                      showMove={hasMovePermission}
-                      showTrash={hasTableTrashPermission}
-                      onDelete={() => deleteBaseMutator(base.id)}
-                      onRename={onRename}
-                      align="start"
-                    >
-                      <Button
-                        className="size-6 shrink-0 px-0"
-                        size="xs"
-                        variant="ghost"
-                        title="更多操作"
+          {showBaseAction && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                    <DatabaseTrashModal>
+                      <BaseActionTrigger
+                        base={base}
+                        showRename={hasUpdatePermission}
+                        showDuplicate={hasUpdatePermission}
+                        showDelete={hasDeletePermission}
+                        showExport={hasUpdatePermission}
+                        showMove={hasMovePermission}
+                        showTrash={hasTableTrashPermission}
+                        onDelete={() => deleteBaseMutator(base.id)}
+                        onRename={onRename}
+                        align="start"
                       >
-                        <Image
-                          src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg"
-                          alt="back"
-                          width={12}
-                          height={10}
-                        />
-                      </Button>
-                    </BaseActionTrigger>
-                  </DatabaseTrashModal>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>更多操作</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+                        <Button
+                          className="size-6 shrink-0 px-0"
+                          size="xs"
+                          variant="ghost"
+                          title="更多操作"
+                        >
+                          <Image
+                            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg"
+                            alt="back"
+                            width={12}
+                            height={10}
+                          />
+                        </Button>
+                      </BaseActionTrigger>
+                    </DatabaseTrashModal>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>更多操作</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
         </div>
       </div>
       {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
