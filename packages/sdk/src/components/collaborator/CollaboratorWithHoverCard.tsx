@@ -35,7 +35,7 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
       </HoverCardTrigger>
       <HoverCardPortal>
         <HoverCardContent className="flex w-max max-w-[160px] flex-col justify-center truncate bg-[#111827] p-2 text-sm text-white">
-          <div className="truncate">
+          <div className="truncate text-[13px]">
             <span title={name}>{name}</span>
             <span className="pl-1">{id === user.id ? `(${t('noun.you')})` : null}</span>
           </div>

@@ -118,7 +118,13 @@ const RightList = ({
           </BaseCollaboratorModalTrigger>
         )}
         {basePermission?.['automation|read'] && (
-          <Button variant="secondary" size="xs" disabled={!automationEnable} asChild>
+          <Button
+            variant="secondary"
+            size="xs"
+            className="px-3"
+            disabled={!automationEnable}
+            asChild
+          >
             <Link
               href={{
                 pathname: '/base/[baseId]/automation',
