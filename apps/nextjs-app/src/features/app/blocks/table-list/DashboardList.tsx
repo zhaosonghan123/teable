@@ -110,7 +110,7 @@ export const DashboardList: React.FC = () => {
                 onContextMenu={() => setOpen(dashboard.id)}
               >
                 <div className="flex w-full items-center justify-between">
-                  <div className="flex items-center gap-[5px]">
+                  <div className="flex w-full items-center gap-[5px]">
                     <div
                       className={cn('flex size-5 items-center justify-center text-[#7A818D]', {
                         '!text-[#2266FF]': isActive,
