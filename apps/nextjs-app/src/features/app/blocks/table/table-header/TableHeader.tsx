@@ -138,7 +138,6 @@ const RightList = ({
           </Button>
         )}
       </span>
-
       <ChatTriggerButton />
       {basePermission?.['base|authority_matrix_config'] && (
         <TooltipProvider>

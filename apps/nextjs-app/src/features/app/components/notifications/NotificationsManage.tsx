@@ -104,15 +104,15 @@ export const NotificationsManage: React.FC = () => {
   };
 
   return (
-    <Popover onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger>
+          <Popover onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
               <Button
                 variant="ghost"
                 size={'xs'}
-                className="relative size-[26px] px-0 hover:bg-[#DCE3EF]"
+                className="relative size-[26px] shrink-0 px-0 hover:bg-[#DCE3EF]"
                 onClick={() => {
                   setNotifyStatus(NotificationStatesEnum.Unread);
                   refresh();
@@ -132,71 +132,71 @@ export const NotificationsManage: React.FC = () => {
                   ''
                 )}
               </Button>
-            </TooltipTrigger>
-            <TooltipPortal>
-              <TooltipContent>
-                <p>通知</p>
-              </TooltipContent>
-            </TooltipPortal>
-          </Tooltip>
-        </TooltipProvider>
-      </PopoverTrigger>
-      <PopoverContent side="left" align="end" className="min-w-[500px] p-0">
-        <div className="w-full">
-          <NotificationList
-            className="relative max-h-[78vh] overflow-auto"
-            notifyStatus={notifyStatus}
-            data={notifyPage?.pages}
-            hasNextPage={hasNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            onShowMoreClick={() => fetchNextPage()}
-          />
-          {notifyStatus === NotificationStatesEnum.Unread ? (
-            <div className="my-1.5 flex justify-end">
-              <Button
-                variant="ghost"
-                size="xs"
-                className="mr-2"
-                disabled={unreadCount < 1}
-                onClick={() => {
-                  markAllAsReadMutator();
-                }}
-              >
-                <Read />
-                {t('notification.markAllAsRead')}
-              </Button>
-            </div>
-          ) : (
-            ''
-          )}
-          <div className="flex items-center justify-between border-t border-solid p-4">
-            <div className="text-sm font-normal">{t('notification.title')}</div>
-            {renderNewButton()}
-            <div>
-              <Button
-                variant="ghost"
-                size="xs"
-                className={cn('ml-2', {
-                  'bg-secondary': notifyStatus === NotificationStatesEnum.Unread,
-                })}
-                onClick={() => setNotifyStatus(NotificationStatesEnum.Unread)}
-              >
-                {t('notification.title')}
-              </Button>
-              <Button
-                variant="ghost"
-                size="xs"
-                className={cn('ml-2', {
-                  'bg-secondary': notifyStatus === NotificationStatesEnum.Read,
-                })}
-                onClick={() => setNotifyStatus(NotificationStatesEnum.Read)}
-              >
-                {t('notification.read')}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
+            </PopoverTrigger>
+            <PopoverContent side="left" align="end" className="min-w-[500px] p-0">
+              <div className="w-full">
+                <NotificationList
+                  className="relative max-h-[78vh] overflow-auto"
+                  notifyStatus={notifyStatus}
+                  data={notifyPage?.pages}
+                  hasNextPage={hasNextPage}
+                  isFetchingNextPage={isFetchingNextPage}
+                  onShowMoreClick={() => fetchNextPage()}
+                />
+                {notifyStatus === NotificationStatesEnum.Unread ? (
+                  <div className="my-1.5 flex justify-end">
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className="mr-2"
+                      disabled={unreadCount < 1}
+                      onClick={() => {
+                        markAllAsReadMutator();
+                      }}
+                    >
+                      <Read />
+                      {t('notification.markAllAsRead')}
+                    </Button>
+                  </div>
+                ) : (
+                  ''
+                )}
+                <div className="flex items-center justify-between border-t border-solid p-4">
+                  <div className="text-sm font-normal">{t('notification.title')}</div>
+                  {renderNewButton()}
+                  <div>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className={cn('ml-2', {
+                        'bg-secondary': notifyStatus === NotificationStatesEnum.Unread,
+                      })}
+                      onClick={() => setNotifyStatus(NotificationStatesEnum.Unread)}
+                    >
+                      {t('notification.title')}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className={cn('ml-2', {
+                        'bg-secondary': notifyStatus === NotificationStatesEnum.Read,
+                      })}
+                      onClick={() => setNotifyStatus(NotificationStatesEnum.Read)}
+                    >
+                      {t('notification.read')}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+        </TooltipTrigger>
+        <TooltipPortal>
+          <TooltipContent>
+            <p>通知</p>
+          </TooltipContent>
+        </TooltipPortal>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
