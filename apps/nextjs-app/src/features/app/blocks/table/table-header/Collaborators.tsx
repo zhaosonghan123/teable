@@ -95,7 +95,7 @@ export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvat
               key={id}
               className="relative"
               style={{
-                marginLeft: index > 0 ? '-4px' : '0',
+                marginLeft: index > 0 ? '-2px' : '0',
                 zIndex: boardUsers.length - index,
               }}
             >
@@ -116,7 +116,7 @@ export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvat
             <div
               className="relative size-6 shrink-0 grow-0 cursor-pointer select-none overflow-hidden rounded-full border-slate-200"
               style={{
-                marginLeft: boardUsers && boardUsers.length > 0 ? '-4px' : '0',
+                marginLeft: boardUsers && boardUsers.length > 0 ? '-2px' : '0',
                 zIndex: boardUsers ? boardUsers.length + 1 : 1,
               }}
             >
