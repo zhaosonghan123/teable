@@ -81,13 +81,6 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        {/* <Image
-          src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
-          alt="back"
-          width={7}
-          height={12}
-          className="absolute left-1/2 top-1/2 h-[10px] w-[5px] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all group-hover/sidebar:opacity-100"
-        /> */}
         <Image
           src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
           alt="back"

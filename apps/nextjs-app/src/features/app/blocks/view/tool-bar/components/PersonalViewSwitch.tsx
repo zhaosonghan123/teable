@@ -38,7 +38,7 @@ export const PersonalViewSwitch = (props: IPersonalViewSwitchProps) => {
             ? t('table:toolbar.others.personalView.personal')
             : t('table:toolbar.others.personalView.collaborative')
         }
-        className={`ml-[11px] gap-1 rounded-[20px] border border-[#E1E1E1] px-[10px] ${buttonClassName || ''}`}
+        className={`ml-[11px] h-6 gap-1 rounded-[20px] border border-[#E1E1E1] px-[10px] ${buttonClassName || ''}`}
         textClassName={textClassName}
         onClick={toggleViewStatus}
       >
