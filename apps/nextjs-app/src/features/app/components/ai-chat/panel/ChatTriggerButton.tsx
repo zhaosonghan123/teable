@@ -32,8 +32,8 @@ export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
         <Image
           src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ai-chat.svg"
           alt="AI对话"
-          width={16}
-          height={16}
+          width={15}
+          height={15}
         />
       </Button>
     </TooltipWrapper>
