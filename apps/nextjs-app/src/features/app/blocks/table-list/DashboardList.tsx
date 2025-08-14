@@ -2,12 +2,21 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getDashboardList, renameDashboard } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBaseId, useBasePermission } from '@teable/sdk/hooks';
-import { Button, cn, Input } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Input,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib/shadcn';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { useClickAway } from 'react-use';
 import Dashboard from './assets/dashboard.svg';
 import { DashboardOperation } from './DashboardOperation';
+import { useTextTruncation } from './useTextTruncation';
 
 export const DashboardList: React.FC = () => {
   const baseId = useBaseId()!;
@@ -73,6 +82,44 @@ export const DashboardList: React.FC = () => {
     }
   });
 
+  // Component for dashboard name with tooltip
+  const DashboardNameWithTooltip: React.FC<{
+    dashboard: { id: string; name: string };
+    isActive: boolean;
+    onDoubleClick: () => void;
+  }> = ({ dashboard, onDoubleClick }) => {
+    const { textRef, isTruncated, checkTruncation } = useTextTruncation();
+
+    useEffect(() => {
+      checkTruncation();
+    }, [dashboard.name, checkTruncation]);
+
+    const nameElement = (
+      <span
+        ref={textRef}
+        className="grow truncate text-start font-normal"
+        onDoubleClick={onDoubleClick}
+      >
+        {dashboard.name}
+      </span>
+    );
+
+    if (isTruncated) {
+      return (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>{nameElement}</TooltipTrigger>
+            <TooltipContent>
+              <p>{dashboard.name}</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      );
+    }
+
+    return nameElement;
+  };
+
   return (
     <>
       {dashboardList?.map((dashboard) => {
@@ -121,16 +168,15 @@ export const DashboardList: React.FC = () => {
                     >
                       <Dashboard />
                     </div>
-                    <span
-                      className="grow truncate text-start font-normal"
+                    <DashboardNameWithTooltip
+                      dashboard={dashboard}
+                      isActive={isActive}
                       onDoubleClick={() => {
                         if (canManage) {
                           handleRename(dashboard.id, dashboard.name);
                         }
                       }}
-                    >
-                      {dashboard.name}
-                    </span>
+                    />
                     {canManage && (
                       <DashboardOperation
                         dashboard={dashboard}

@@ -1,13 +1,21 @@
 import type { Table } from '@teable/sdk/model';
-import { Button, cn } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib/shadcn';
 import { Input } from '@teable/ui-lib/shadcn/ui/input';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useClickAway } from 'react-use';
 import { Emoji } from '../../components/emoji/Emoji';
 import { EmojiPicker } from '../../components/emoji/EmojiPicker';
 import TableIcon from './assets/table.svg';
 import { TableOperation } from './TableOperation';
+import { useTextTruncation } from './useTextTruncation';
 
 interface IProps {
   table: Table;
@@ -30,6 +38,12 @@ export const TableListItem: React.FC<IProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const viewId = router.query.viewId;
+
+  const { textRef, isTruncated, checkTruncation } = useTextTruncation<HTMLParagraphElement>();
+
+  useEffect(() => {
+    checkTruncation();
+  }, [table.name, checkTruncation]);
 
   const navigateHandler = async () => {
     router.push(href, undefined, { shallow: Boolean(viewId) });
@@ -84,14 +98,36 @@ export const TableListItem: React.FC<IProps> = ({
               )}
             </EmojiPicker>
           </div>
-          <p
-            className="grow truncate"
-            onDoubleClick={() => {
-              table.permission?.['table|update'] && setIsEditing(true);
-            }}
-          >
-            {' ' + table.name}
-          </p>
+          {isTruncated ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <p
+                    ref={textRef}
+                    className="grow truncate"
+                    onDoubleClick={() => {
+                      table.permission?.['table|update'] && setIsEditing(true);
+                    }}
+                  >
+                    {' ' + table.name}
+                  </p>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{table.name}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : (
+            <p
+              ref={textRef}
+              className="grow truncate"
+              onDoubleClick={() => {
+                table.permission?.['table|update'] && setIsEditing(true);
+              }}
+            >
+              {' ' + table.name}
+            </p>
+          )}
           {!isDragging && (
             <TableOperation
               table={table}
