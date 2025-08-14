@@ -122,7 +122,7 @@ export const ExpandViewList = () => {
                   onSelect={() => navigateToTable(table.id)}
                 >
                   {table.icon ? (
-                    <Emoji emoji={table.icon} size={'1rem'} />
+                    <Emoji className="size-4" emoji={table.icon} size={'1rem'} />
                   ) : (
                     <div className="flex size-4 items-center justify-center">
                       <TableIcon />

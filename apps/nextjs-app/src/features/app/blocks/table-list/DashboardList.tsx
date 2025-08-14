@@ -101,7 +101,7 @@ export const DashboardList: React.FC = () => {
               <Button
                 variant="ghost"
                 className={cn(
-                  'group w-full justify-start rounded px-[10px] hover:bg-[#F3F3F3] text-[#1F1F1F]',
+                  'group w-full justify-start rounded px-[10px] hover:bg-[#F3F3F3] text-[#1F1F1F] shrink-0',
                   {
                     '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
                   }
@@ -122,7 +122,7 @@ export const DashboardList: React.FC = () => {
                       <Dashboard />
                     </div>
                     <span
-                      className="truncate font-normal"
+                      className="grow truncate text-start font-normal"
                       onDoubleClick={() => {
                         if (canManage) {
                           handleRename(dashboard.id, dashboard.name);
@@ -131,16 +131,16 @@ export const DashboardList: React.FC = () => {
                     >
                       {dashboard.name}
                     </span>
+                    {canManage && (
+                      <DashboardOperation
+                        dashboard={dashboard}
+                        className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
+                        onRename={() => handleRename(dashboard.id, dashboard.name)}
+                        open={open === dashboard.id}
+                        setOpen={(isOpen) => setOpen(isOpen ? dashboard.id : null)}
+                      />
+                    )}
                   </div>
-                  {canManage && (
-                    <DashboardOperation
-                      dashboard={dashboard}
-                      className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
-                      onRename={() => handleRename(dashboard.id, dashboard.name)}
-                      open={open === dashboard.id}
-                      setOpen={(isOpen) => setOpen(isOpen ? dashboard.id : null)}
-                    />
-                  )}
                 </div>
               </Button>
             )}

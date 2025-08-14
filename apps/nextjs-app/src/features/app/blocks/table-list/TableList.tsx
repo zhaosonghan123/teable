@@ -38,7 +38,7 @@ export const TableList: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-2 overflow-auto">
+    <div className="flex w-full flex-col gap-2 overflow-hidden">
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <div className="px-[14px]">
@@ -117,7 +117,7 @@ export const TableList: React.FC = () => {
         />
       )}
 
-      <div className="flex flex-col gap-1 overflow-y-auto px-[14px]">
+      <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-[14px]">
         {/* 展示表格列表 */}
         {connected && permission?.['table|update'] ? <DraggableList /> : <NoDraggableList />}
         {/* 展示仪表盘列表 */}

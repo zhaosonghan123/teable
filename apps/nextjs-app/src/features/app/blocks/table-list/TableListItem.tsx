@@ -54,7 +54,7 @@ export const TableListItem: React.FC<IProps> = ({
         variant={'ghost'}
         asChild
         className={cn(
-          'w-full px-[10px] justify-start text-sm font-normal gap-[5px] group bg-popover hover:bg-[#F3F3F3] text-[#1F1F1F]',
+          'w-full px-[10px] justify-start text-sm font-normal gap-[5px] group bg-popover shrink-0 hover:bg-[#F3F3F3] text-[#1F1F1F]',
           className,
           {
             '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
