@@ -1,6 +1,17 @@
 import { Code2, Database, MoreHorizontal } from '@teable/icons';
 import { useBaseId, useTableId, useTablePermission } from '@teable/sdk/hooks';
-import { Button, cn, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Tooltip,
+  TooltipTrigger,
+  TooltipProvider,
+  TooltipPortal,
+  TooltipContent,
+} from '@teable/ui-lib';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
@@ -31,20 +42,31 @@ const OthersList = ({
     <div className={cn('gap-1 flex items-center ml-[10px]', className)}>
       <SharePopover>
         {(text, isActive) => (
-          <ToolBarButton
-            isActive={isActive}
-            textClassName={textClassName}
-            className={cn(buttonClassName, 'size-6 p-0')}
-            disabled={!permission['view|update']}
-          >
-            <Image
-              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
-              alt="share"
-              className="shrink-0"
-              width={14}
-              height={14}
-            />
-          </ToolBarButton>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger>
+                <ToolBarButton
+                  isActive={isActive}
+                  textClassName={textClassName}
+                  className={cn(buttonClassName, 'size-6 p-0')}
+                  disabled={!permission['view|update']}
+                >
+                  <Image
+                    src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
+                    alt="share"
+                    className="shrink-0"
+                    width={14}
+                    height={14}
+                  />
+                </ToolBarButton>
+              </TooltipTrigger>
+              <TooltipPortal>
+                <TooltipContent>
+                  <p>视图分享</p>
+                </TooltipContent>
+              </TooltipPortal>
+            </Tooltip>
+          </TooltipProvider>
         )}
       </SharePopover>
       {showApi && (

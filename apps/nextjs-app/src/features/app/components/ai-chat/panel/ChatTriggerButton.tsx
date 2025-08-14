@@ -8,8 +8,7 @@ import {
   TooltipTrigger,
 } from '@teable/ui-lib/shadcn';
 import Image from 'next/image';
-import { useTranslation } from 'next-i18next';
-import { useChatEnabled } from '../hooks/useChatEnabled';
+// import { useChatEnabled } from '../hooks/useChatEnabled';
 import { useChatPanelStore } from '../store/useChatPanelStore';
 
 interface ChatTriggerProps {
@@ -18,7 +17,8 @@ interface ChatTriggerProps {
 }
 
 export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
-  const chatEnabled = useChatEnabled();
+  // 订阅计划是否支持，无用
+  // const chatEnabled = useChatEnabled();
   const { toggleVisible: toggleChatPanel } = useChatPanelStore();
 
   return (
@@ -41,17 +41,15 @@ export const ChatTriggerButton = ({ buttonClassName }: ChatTriggerProps) => {
 };
 
 const TooltipWrapper = ({ children }: ChatTriggerProps) => {
-  const chatEnabled = useChatEnabled();
-  const { t } = useTranslation(['common']);
-  if (chatEnabled) return children;
+  // const chatEnabled = useChatEnabled();
 
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider>
       <Tooltip>
         <TooltipTrigger>{children}</TooltipTrigger>
         <TooltipPortal>
           <TooltipContent>
-            <p>{t('common:billing.unavailableInPlanTips')}</p>
+            <p>AI对话</p>
           </TooltipContent>
         </TooltipPortal>
       </Tooltip>

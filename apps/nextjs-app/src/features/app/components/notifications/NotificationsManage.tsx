@@ -8,7 +8,17 @@ import {
 } from '@teable/openapi';
 import { useNotification } from '@teable/sdk';
 import { ReactQueryKeys } from '@teable/sdk/config/react-query-keys';
-import { Button, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib';
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Tooltip,
+  TooltipTrigger,
+  TooltipProvider,
+  TooltipPortal,
+  TooltipContent,
+} from '@teable/ui-lib';
 import { cn } from '@teable/ui-lib/shadcn';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
@@ -96,29 +106,40 @@ export const NotificationsManage: React.FC = () => {
   return (
     <Popover onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size={'xs'}
-          className="relative size-[26px] px-0 hover:bg-[#DCE3EF]"
-          onClick={() => {
-            setNotifyStatus(NotificationStatesEnum.Unread);
-            refresh();
-          }}
-        >
-          <Image
-            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/notification.svg"
-            alt="notification"
-            width={12}
-            height={14}
-          />
-          {unreadCount > 0 ? (
-            <span className="absolute right-2.5 top-1 inline-flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-red-400 p-1 text-[8px] leading-none text-white">
-              {unreadCount}
-            </span>
-          ) : (
-            ''
-          )}
-        </Button>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                variant="ghost"
+                size={'xs'}
+                className="relative size-[26px] px-0 hover:bg-[#DCE3EF]"
+                onClick={() => {
+                  setNotifyStatus(NotificationStatesEnum.Unread);
+                  refresh();
+                }}
+              >
+                <Image
+                  src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/notification.svg"
+                  alt="notification"
+                  width={12}
+                  height={14}
+                />
+                {unreadCount > 0 ? (
+                  <span className="absolute right-2.5 top-1 inline-flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-red-400 p-1 text-[8px] leading-none text-white">
+                    {unreadCount}
+                  </span>
+                ) : (
+                  ''
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipPortal>
+              <TooltipContent>
+                <p>通知</p>
+              </TooltipContent>
+            </TooltipPortal>
+          </Tooltip>
+        </TooltipProvider>
       </PopoverTrigger>
       <PopoverContent side="left" align="end" className="min-w-[500px] p-0">
         <div className="w-full">

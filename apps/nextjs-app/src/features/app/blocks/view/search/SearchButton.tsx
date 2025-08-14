@@ -490,20 +490,31 @@ export const SearchButton = (props: ISearchButtonProps) => {
       </AlertDialog>
     </div>
   ) : (
-    <ToolBarButton
-      className={cn(className, 'size-6 p-0')}
-      textClassName={textClassName}
-      onClick={() => {
-        setActive(true);
-      }}
-    >
-      <Image
-        src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/search.svg"
-        alt="search"
-        className="shrink-0"
-        width={13}
-        height={13}
-      />
-    </ToolBarButton>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger>
+          <ToolBarButton
+            className={cn(className, 'size-6 p-0')}
+            textClassName={textClassName}
+            onClick={() => {
+              setActive(true);
+            }}
+          >
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/search.svg"
+              alt="search"
+              className="shrink-0"
+              width={13}
+              height={13}
+            />
+          </ToolBarButton>
+        </TooltipTrigger>
+        <TooltipPortal>
+          <TooltipContent>
+            <p>搜索</p>
+          </TooltipContent>
+        </TooltipPortal>
+      </Tooltip>
+    </TooltipProvider>
   );
 };

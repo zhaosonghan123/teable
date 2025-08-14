@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  TooltipPortal,
 } from '@teable/ui-lib/shadcn';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
@@ -38,11 +39,13 @@ export const UndoRedoButtons = () => {
               />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>
-            <p>
-              {t('sdk:undoRedo.undo')} {modKeyStr} z
-            </p>
-          </TooltipContent>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>
+                {t('sdk:undoRedo.undo')} {modKeyStr} z
+              </p>
+            </TooltipContent>
+          </TooltipPortal>
         </Tooltip>
       </TooltipProvider>
       <TooltipProvider>
@@ -63,11 +66,13 @@ export const UndoRedoButtons = () => {
               />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>
-            <p>
-              {t('sdk:undoRedo.redo')} {modKeyStr} shift z
-            </p>
-          </TooltipContent>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>
+                {t('sdk:undoRedo.redo')} {modKeyStr} shift z
+              </p>
+            </TooltipContent>
+          </TooltipPortal>
         </Tooltip>
       </TooltipProvider>
     </span>

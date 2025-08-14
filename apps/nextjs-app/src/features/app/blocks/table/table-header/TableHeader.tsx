@@ -33,6 +33,11 @@ import {
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
+  Tooltip,
+  TooltipContent,
+  TooltipPortal,
+  TooltipTrigger,
+  TooltipProvider,
 } from '@teable/ui-lib/shadcn';
 import { Code2, Database } from 'lucide-react';
 import Image from 'next/image';
@@ -130,46 +135,68 @@ const RightList = ({
 
       <ChatTriggerButton />
       {basePermission?.['base|authority_matrix_config'] && (
-        <Button
-          variant="ghost"
-          className="size-[26px] px-0 hover:bg-[#DCE3EF]"
-          size="xs"
-          disabled={!advancedPermissionsEnable}
-          asChild
-        >
-          <Link
-            href={{
-              pathname: '/base/[baseId]/authority-matrix',
-              query: { baseId: base.id },
-            }}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/authority-matrix.svg"
-              alt="authority-matrix"
-              width={14}
-              height={13}
-            />
-          </Link>
-        </Button>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                variant="ghost"
+                className="size-[26px] px-0 hover:bg-[#DCE3EF]"
+                size="xs"
+                disabled={!advancedPermissionsEnable}
+                asChild
+              >
+                <Link
+                  href={{
+                    pathname: '/base/[baseId]/authority-matrix',
+                    query: { baseId: base.id },
+                  }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/authority-matrix.svg"
+                    alt="authority-matrix"
+                    width={14}
+                    height={13}
+                  />
+                </Link>
+              </Button>
+            </TooltipTrigger>
+            <TooltipPortal>
+              <TooltipContent>
+                <p>权限矩阵</p>
+              </TooltipContent>
+            </TooltipPortal>
+          </Tooltip>
+        </TooltipProvider>
       )}
       <NotificationsManage />
       <div className="flex">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="xs"
-              className={cn('flex size-[26px] px-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
-            >
-              <Image
-                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/menu.svg"
-                alt="menu"
-                width={12}
-                height={10}
-              />
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    className={cn('flex size-[26px] px-0', buttonClassName, 'hover:bg-[#DCE3EF]')}
+                  >
+                    <Image
+                      src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/menu.svg"
+                      alt="menu"
+                      width={12}
+                      height={10}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipPortal>
+                  <TooltipContent>
+                    <p>更多</p>
+                  </TooltipContent>
+                </TooltipPortal>
+              </Tooltip>
+            </TooltipProvider>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="flex w-[130px] flex-col gap-1 p-[6px]">
             {(hasTableHistoryPermission || hasTableTrashPermission) && (
