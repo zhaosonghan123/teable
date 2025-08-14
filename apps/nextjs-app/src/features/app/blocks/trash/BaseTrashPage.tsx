@@ -155,9 +155,15 @@ export const BaseTrashPage = () => {
 
   return (
     <>
-      <div className="flex h-screen w-full flex-1 flex-col space-y-4 overflow-hidden pt-8">
-        <div className="flex w-full items-center justify-between px-8 pb-2">
-          <h1 className="text-2xl font-semibold">{t('noun.trash')}</h1>
+      <div className="flex h-screen w-full flex-1 flex-col space-y-4 overflow-hidden pt-[17px]">
+        <InfiniteTable
+          rows={allRows}
+          columns={columns}
+          className="h-auto max-h-[424px] px-8"
+          fetchNextPage={fetchNextPageInner}
+        />
+
+        <div className="flex justify-end px-6">
           {permission?.['table|delete'] && (
             <Button
               size="sm"
@@ -169,12 +175,6 @@ export const BaseTrashPage = () => {
             </Button>
           )}
         </div>
-        <InfiniteTable
-          rows={allRows}
-          columns={columns}
-          className="px-8"
-          fetchNextPage={fetchNextPageInner}
-        />
       </div>
       <ConfirmDialog
         open={isConfirmVisible}

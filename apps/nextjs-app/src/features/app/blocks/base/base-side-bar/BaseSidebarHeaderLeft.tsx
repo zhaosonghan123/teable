@@ -1,20 +1,31 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { hasPermission } from '@teable/core';
-import { ChevronsLeft, ChevronDown, Menu } from '@teable/icons';
-import { CollaboratorType, deleteBase, updateBase } from '@teable/openapi';
+import { Search } from '@teable/icons';
+import { deleteBase, updateBase } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
-import { useBase } from '@teable/sdk/hooks';
-import { Button, Input } from '@teable/ui-lib';
+import { useBase, useBasePermission } from '@teable/sdk/hooks';
+import {
+  Button,
+  Input,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
-import { TeableLogo } from '@/components/TeableLogo';
-import { Emoji } from '@/features/app/components/emoji/Emoji';
+// import { TeableLogo } from '@/components/TeableLogo';
+// import { Emoji } from '@/features/app/components/emoji/Emoji';
 import { BaseActionTrigger } from '../../space/component/BaseActionTrigger';
-import { BaseListTrigger } from '../../space/component/BaseListTrigger';
+import { DatabaseTrashModal } from './DatabaseTrashModal';
+// import { BaseListTrigger } from '../../space/component/BaseListTrigger';
+import { QuickAction } from './QuickAction';
 
 export const BaseSidebarHeaderLeft = () => {
   const base = useBase();
   const router = useRouter();
+  const basePermission = useBasePermission();
   const [renaming, setRenaming] = useState<boolean>();
   const [baseName, setBaseName] = useState<string>(base.name);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,27 +67,18 @@ export const BaseSidebarHeaderLeft = () => {
   const hasUpdatePermission = hasPermission(base.role, 'base|update');
   const hasDeletePermission = hasPermission(base.role, 'base|delete');
   const hasMovePermission = hasPermission(base.role, 'space|create');
+  const hasTableTrashPermission = basePermission?.['table|trash_read'];
 
   const backSpace = () => {
     router.push({
       pathname: '/consumer/bases',
     });
-    // if (base.collaboratorType === CollaboratorType.Base) {
-    //   router.push({
-    //     pathname: '/space/shared-base',
-    //   });
-    // } else {
-    //   router.push({
-    //     pathname: '/space/[spaceId]',
-    //     query: { spaceId: base.spaceId },
-    //   });
-    // }
   };
 
   return (
-    <div className="flex max-w-[calc(100%-28px)] shrink grow items-center">
+    <div className="flex max-w-full shrink grow items-center">
       <div
-        className="relative mr-2 size-6 shrink-0 cursor-pointer"
+        className="relative ml-2 mr-px h-6 w-3 shrink-0 cursor-pointer"
         onClick={backSpace}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -86,17 +88,15 @@ export const BaseSidebarHeaderLeft = () => {
         role="button"
         tabIndex={0}
       >
-        {/* <div className="absolute top-0 size-6 transition-all group-hover/sidebar:opacity-0">
-          {base.icon ? (
-            <Emoji emoji={base.icon} size={'1.5rem'} />
-          ) : (
-            <TeableLogo className="size-6 text-black" />
-          )}
-        </div>
-        <ChevronsLeft className="absolute top-0 size-6 opacity-0 transition-all group-hover/sidebar:opacity-100" /> */}
-        <ChevronsLeft className="absolute top-0 size-6 transition-all" />
+        <Image
+          src={'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/base-back.svg'}
+          alt="back"
+          width={7}
+          height={14}
+          className="absolute left-1/2 top-1/2 h-[14px] w-[7px] -translate-x-1/2 -translate-y-1/2 transition-all"
+        />
       </div>
-      <div className="flex shrink grow items-center gap-1 overflow-hidden p-1">
+      <div className="flex shrink grow items-center justify-between gap-1 overflow-hidden p-1">
         {renaming ? (
           <form
             onSubmit={(e) => {
@@ -113,31 +113,71 @@ export const BaseSidebarHeaderLeft = () => {
             />
           </form>
         ) : (
-          <p className="shrink truncate text-sm" title={base.name}>
+          <p className="shrink truncate text-sm font-medium" title={base.name}>
             {base.name}
           </p>
         )}
-        <BaseActionTrigger
-          base={base}
-          showRename={hasUpdatePermission}
-          showDuplicate={hasUpdatePermission}
-          showDelete={hasDeletePermission}
-          showExport={hasUpdatePermission}
-          showMove={hasMovePermission}
-          onDelete={() => deleteBaseMutator(base.id)}
-          onRename={onRename}
-          align="start"
-        >
-          <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
-            <ChevronDown className="size-4" />
-          </Button>
-        </BaseActionTrigger>
+        <div className="flex items-center gap-1">
+          <QuickAction>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                    <Search className="size-[14px] text-[#7A818D]" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>搜索</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </QuickAction>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button className="size-6 shrink-0 px-0" size="xs" variant="ghost">
+                  <DatabaseTrashModal>
+                    <BaseActionTrigger
+                      base={base}
+                      showRename={hasUpdatePermission}
+                      showDuplicate={hasUpdatePermission}
+                      showDelete={hasDeletePermission}
+                      showExport={hasUpdatePermission}
+                      showMove={hasMovePermission}
+                      showTrash={hasTableTrashPermission}
+                      onDelete={() => deleteBaseMutator(base.id)}
+                      onRename={onRename}
+                      align="start"
+                    >
+                      <Button
+                        className="size-6 shrink-0 px-0"
+                        size="xs"
+                        variant="ghost"
+                        title="更多操作"
+                      >
+                        <Image
+                          src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/align-justify.svg"
+                          alt="back"
+                          width={12}
+                          height={10}
+                        />
+                      </Button>
+                    </BaseActionTrigger>
+                  </DatabaseTrashModal>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>更多操作</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </div>
       </div>
-      <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
+      {/* <BaseListTrigger spaceId={base.spaceId} collaboratorType={base.collaboratorType}>
         <Button className="h-7 w-5 shrink-0 px-0" size="xs" variant="ghost">
           <Menu className="size-4" />
         </Button>
-      </BaseListTrigger>
+      </BaseListTrigger> */}
     </div>
   );
 };

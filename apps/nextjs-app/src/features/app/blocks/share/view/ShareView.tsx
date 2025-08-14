@@ -31,5 +31,5 @@ export const ShareView = () => {
     }
   };
 
-  return <div className="h-screen w-full">{getViewComponent()}</div>;
+  return <div className="size-full">{getViewComponent()}</div>;
 };

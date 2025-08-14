@@ -29,9 +29,10 @@ interface IProps {
   view: IViewInstance;
   removable: boolean;
   isActive: boolean;
+  isLast?: boolean;
 }
 
-export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) => {
+export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLast = false }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [open, setOpen] = useState(false);
   const tableId = useTableId();
@@ -75,11 +76,25 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
 
   const showViewMenu = !isEditing && (permission['view|delete'] || permission['view|update']);
 
+  // 图标URL映射
+  const getViewIconUrl = (viewType: ViewType) => {
+    const iconMap = {
+      [ViewType.Grid]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sheet.svg',
+      [ViewType.Gantt]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sheet.svg',
+      [ViewType.Gallery]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/gallery.svg',
+      [ViewType.Calendar]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/calendar.svg',
+      [ViewType.Kanban]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/kanban.svg',
+      [ViewType.Form]: 'https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/form.svg',
+      [ViewType.Plugin]: '',
+    };
+    return iconMap[viewType] as string;
+  };
+
   const commonPart = (
-    <div className="relative flex w-full items-center overflow-hidden px-0.5">
+    <div className="relative flex w-full items-center overflow-hidden">
       {view.type === ViewType.Plugin ? (
         <Image
-          className="mr-1 size-4 shrink-0"
+          className="mr-[6px] size-4 shrink-0"
           width={16}
           height={16}
           src={view.options.pluginLogo}
@@ -88,11 +103,31 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       ) : (
         <Fragment>
           {view.isLocked && <Lock className="mr-[2px] size-4 shrink-0" />}
-          <ViewIcon className="mr-1 size-4 shrink-0" />
+          {getViewIconUrl(view.type) ? (
+            <Image
+              className={cn('mr-[6px] shrink-0', {
+                '[filter:brightness(0)_saturate(100%)_invert(27%)_sepia(98%)_saturate(7495%)_hue-rotate(230deg)_brightness(97%)_contrast(103%)]':
+                  isActive,
+              })}
+              width={13}
+              height={13}
+              src={getViewIconUrl(view.type)}
+              alt={view.type}
+            />
+          ) : (
+            <ViewIcon className="mr-[6px] size-4 shrink-0" />
+          )}
         </Fragment>
       )}
       <div className="flex flex-1 items-center justify-center overflow-hidden">
-        <div className="truncate text-xs font-medium leading-5">{view.name}</div>
+        <div
+          className={cn(
+            'truncate text-[13px] font-normal leading-5 text-[#373946]',
+            isActive && 'text-primary-foreground'
+          )}
+        >
+          {view.name}
+        </div>
       </div>
       {isPin && <Star className="ml-1 size-4 shrink-0 fill-yellow-400 text-yellow-400" />}
       {isEditing && (
@@ -129,9 +164,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
       role="button"
       tabIndex={0}
       className={cn(
-        'flex h-7 max-w-52 items-center overflow-hidden rounded-md bg-popover p-1 text-sm hover:bg-secondary',
+        'group relative flex h-[40px] max-w-52 items-center rounded-md py-1 text-sm rounded-bl-none rounded-br-none',
         {
-          'bg-secondary': isActive,
+          'hover:bg-[#DCE3EF]': !isActive,
         }
       )}
       onDoubleClick={() => {
@@ -157,20 +192,71 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
         <Button
           variant="ghost"
           size="xs"
-          className={cn('m-0 flex w-full rounded-sm p-0', {
-            'bg-secondary': isActive,
-          })}
+          className={cn(
+            'relative m-0 flex h-[40px] w-full rounded-sm p-0 px-4 rounded-bl-none hover:bg-transparent rounded-br-none',
+            {
+              '!bg-white pr-2 z-30': isActive,
+            }
+          )}
         >
           {isActive && showViewMenu ? (
-            <PopoverTrigger asChild>{commonPart}</PopoverTrigger>
+            <>
+              <PopoverTrigger asChild>{commonPart}</PopoverTrigger>
+              <Button variant="ghost" size="xs" className="shrink-0" onClick={() => setOpen(true)}>
+                <Image
+                  src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ellipsis-vertical.svg"
+                  alt="ellipsis-vertical"
+                  width={2}
+                  height={12}
+                />
+              </Button>
+            </>
           ) : (
-            <PopoverAnchor asChild>{commonPart}</PopoverAnchor>
+            <>
+              <PopoverAnchor asChild>{commonPart}</PopoverAnchor>
+            </>
           )}
+
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
+            alt="tab-radius-left"
+            className={cn(
+              'absolute -left-[7px] bottom-0 z-20 size-2 -scale-x-100 opacity-0 transition-opacity duration-200',
+              {
+                'opacity-100': isActive,
+                'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
+                  !isActive,
+              }
+            )}
+            width={8}
+            height={8}
+          />
+
+          <Image
+            src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
+            alt="tab-radius-right"
+            className={cn(
+              'absolute -right-[7px] bottom-0 z-20 size-2 opacity-0 transition-opacity duration-200',
+              {
+                'opacity-100': isActive,
+                'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
+                  !isActive,
+                hidden: isLast,
+              }
+            )}
+            width={8}
+            height={8}
+          />
         </Button>
+        {/* {!isActive && <div className="inline-block h-4 w-px bg-[#D9D9D9]"></div>} */}
+
         {open && (
-          <PopoverContent className="w-auto p-1">
+          <PopoverContent className="w-auto p-[6px]">
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions */}
-            <div className="flex flex-col" onClick={(ev) => ev.stopPropagation()}>
+            <div
+              className="flex min-w-[130px] flex-col gap-1"
+              onClick={(ev) => ev.stopPropagation()}
+            >
               {permission['view|update'] && (
                 <Button
                   size="xs"
@@ -178,9 +264,9 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                   onClick={() => {
                     setIsEditing(true);
                   }}
-                  className="flex justify-start"
+                  className="flex justify-start text-[13px]"
                 >
-                  <Pencil className="size-3 shrink-0" />
+                  <Pencil className="size-[13px] shrink-0" />
                   {t('view.action.rename')}
                 </Button>
               )}
@@ -191,9 +277,10 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                   onClick={() => {
                     trigger?.();
                   }}
-                  className="flex justify-start"
+                  className="flex justify-start text-[13px]"
                 >
-                  <Export className="size-3 shrink-0" />
+                  <Export className="size-[13px] shrink-0" />
+
                   {t('import.menu.downAsCsv')}
                 </Button>
               )}
@@ -206,29 +293,28 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                       await duplicateView();
                       setOpen(false);
                     }}
-                    className="flex justify-start"
+                    className="flex justify-start text-[13px]"
                   >
-                    <Copy className="size-3" />
+                    <Copy className="size-[13px]" />
                     {t('view.action.duplicate')}
                   </Button>
                 </>
               )}
               {permission['view|update'] && (
                 <>
-                  <Separator className="my-0.5" />
                   <Button
                     size="xs"
                     variant="ghost"
-                    className="flex justify-start"
+                    className="flex justify-start text-[13px]"
                     onClick={(e) => {
                       e.preventDefault();
                       view.updateLocked(!view.isLocked);
                     }}
                   >
                     {view.isLocked ? (
-                      <Unlock className="size-3 shrink-0" />
+                      <Unlock className="size-[13px] shrink-0" />
                     ) : (
-                      <Lock className="size-3 shrink-0" />
+                      <Lock className="size-[13px] shrink-0" />
                     )}
                     {view.isLocked ? t('view.action.unlock') : t('view.action.lock')}
                   </Button>
@@ -242,13 +328,13 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive }) =>
                     size="xs"
                     disabled={!removable}
                     variant="ghost"
-                    className="flex justify-start text-red-500"
+                    className="my-1 flex justify-start text-[13px] text-red-500"
                     onClick={(e) => {
                       e.preventDefault();
                       deleteView();
                     }}
                   >
-                    <Trash2 className="size-3 shrink-0" />
+                    <Trash2 className="size-[13px] shrink-0" />
                     {t('view.action.delete')}
                   </Button>
                 </>

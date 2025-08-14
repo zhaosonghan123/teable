@@ -44,7 +44,7 @@ export function DashboardPage() {
   const dashboardId = dashboardQueryId ?? dashboardList?.[0]?.id;
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col rounded-lg bg-white">
       <DashboardHeader dashboardId={dashboardId} />
       <DashboardMain dashboardId={dashboardId} />
     </div>

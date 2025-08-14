@@ -1,6 +1,6 @@
-import { User, Users } from '@teable/icons';
 import { useTablePermission, usePersonalView, useView } from '@teable/sdk/hooks';
 import { ConfirmDialog } from '@teable/ui-lib/base';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { Fragment, useState } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
@@ -38,11 +38,17 @@ export const PersonalViewSwitch = (props: IPersonalViewSwitchProps) => {
             ? t('table:toolbar.others.personalView.personal')
             : t('table:toolbar.others.personalView.collaborative')
         }
-        className={buttonClassName}
+        className={`ml-[11px] h-6 gap-1 rounded-[20px] border border-[#E1E1E1] px-[10px] ${buttonClassName || ''}`}
         textClassName={textClassName}
         onClick={toggleViewStatus}
       >
-        {isPersonalView ? <User className="size-4" /> : <Users className="size-4" />}
+        {/* {isPersonalView ? <User className="size-4" /> : <Users className="size-4" />} */}
+        <Image
+          src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/user-toggle.svg"
+          alt="user"
+          width={14}
+          height={14}
+        />
       </ToolBarButton>
       <ConfirmDialog
         open={Boolean(isConfirmOpen)}

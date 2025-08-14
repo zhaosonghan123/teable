@@ -86,13 +86,13 @@ export const StatisticMenu = () => {
           <PopoverTrigger asChild style={style} className="absolute">
             <div className="size-0 opacity-0" />
           </PopoverTrigger>
-          <PopoverContent className="h-auto w-[150px] rounded-sm px-0 py-1" align="end">
+          <PopoverContent className="h-auto w-[130px] rounded-sm p-[6px]" align="end">
             <Command ref={fieldStatisticRef} className="rounded-none border-none shadow-none">
-              <CommandList>
+              <CommandList className="[&_[cmdk-group-items]]:space-y-1">
                 <CommandGroup className="p-0" aria-valuetext="name">
                   {menuItems.map((type) => (
                     <CommandItem
-                      className="rounded-none p-2 py-1.5 text-[13px]"
+                      className="h-7 rounded-md p-2 py-1.5 text-[13px]"
                       key={type}
                       value={statisticFunc2NameMap[type]}
                       onSelect={() => onSelect(type)}

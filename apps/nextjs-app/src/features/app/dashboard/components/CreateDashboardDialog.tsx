@@ -65,10 +65,10 @@ export const CreateDashboardDialog = forwardRef<
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>{props.children}</DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>{t('dashboard:createDashboard.title')}</DialogHeader>
+          <DialogHeader>创建新仪表盘</DialogHeader>
           <div>
             <Input
-              placeholder={t('dashboard:createDashboard.placeholder')}
+              placeholder="输入仪表盘名称"
               value={name}
               onChange={(e) => {
                 setError(undefined);
@@ -92,7 +92,7 @@ export const CreateDashboardDialog = forwardRef<
                 createDashboardMutate(name);
               }}
             >
-              {t('common:actions.confirm')}
+              确认
             </Button>
           </DialogFooter>
         </DialogContent>

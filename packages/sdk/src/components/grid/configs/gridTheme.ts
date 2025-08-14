@@ -42,6 +42,7 @@ export interface IGridTheme {
   columnDraggingPlaceholderBg: string;
   columnStatisticBgHovered: string;
   rowHeaderTextColor: string;
+  rowHeaderBgActive: string;
   appendRowBg: string;
   appendRowBgHovered: string;
   avatarBg: string;
@@ -83,13 +84,13 @@ export const gridTheme: IGridTheme = {
 
   // Cell
   cellBg: colors.white,
-  cellBgHovered: colors.slate[100],
+  cellBgHovered: '#F3F3F3',
   cellBgSelected: hexToRGBA(colors.zinc[200], 0.5),
   // cellBgSelected: colors.zinc[100],
   cellBgLoading: colors.violet[50],
-  cellLineColor: colors.slate[200],
-  cellLineColorActived: colors.black,
-  cellTextColor: colors.zinc[800],
+  cellLineColor: '#ebebeb',
+  cellLineColorActived: '#2266FF',
+  cellTextColor: '#1F1F1F',
   cellTextColorHighlight: colors.violet[500],
   cellOptionBg: colors.gray[300],
   cellOptionBgHighlight: colors.slate[200],
@@ -101,9 +102,9 @@ export const gridTheme: IGridTheme = {
   groupHeaderBgTertiary: colors.slate[200],
 
   // Column Header
-  columnHeaderBg: colors.slate[50],
-  columnHeaderBgHovered: colors.slate[100],
-  columnHeaderBgSelected: colors.slate[200],
+  columnHeaderBg: colors.white,
+  columnHeaderBgHovered: '#F3F3F3',
+  columnHeaderBgSelected: '#F3F3F3',
   columnHeaderNameColor: colors.zinc[800],
   columnResizeHandlerBg: colors.slate[400],
   columnDraggingPlaceholderBg: hexToRGBA(colors.black, 0.2),
@@ -113,10 +114,11 @@ export const gridTheme: IGridTheme = {
 
   // Row Header
   rowHeaderTextColor: colors.gray[500],
+  rowHeaderBgActive: '#ECF1FC',
 
   // Append Row
   appendRowBg: colors.slate[50],
-  appendRowBgHovered: colors.slate[100],
+  appendRowBgHovered: '#F3F3F3',
 
   // Avatar Theme
   avatarBg: colors.gray[100],
@@ -132,7 +134,7 @@ export const gridTheme: IGridTheme = {
 
   // interaction
   interactionLineColorCommon: colors.slate[300],
-  interactionLineColorHighlight: colors.violet[500],
+  interactionLineColorHighlight: '#2266FF',
 
   // search cursor
   searchCursorBg: colors.amber[400],

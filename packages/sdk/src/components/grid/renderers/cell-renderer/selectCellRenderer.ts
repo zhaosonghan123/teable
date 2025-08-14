@@ -5,7 +5,7 @@ import type { IRectangle } from '../../interface';
 import type { SpriteManager } from '../../managers';
 import { GridInnerIcon } from '../../managers';
 import { isPointInsideRectangle } from '../../utils';
-import { drawRect, drawSingleLineText } from '../base-renderer/baseRenderer';
+import { drawRect, drawSingleLineText, drawRoundPoly } from '../base-renderer/baseRenderer';
 import { CellRegionType, CellType } from './interface';
 import type {
   IInternalCellRenderer,
@@ -273,16 +273,32 @@ export const selectCellRenderer: IInternalCellRenderer<ISelectCell> = {
 
     // 在单元格选中且为单选时绘制下拉图标
     if (isActive && !isMultiple && !readonly) {
-      const iconPadding = 4;
+      const columnHeadPadding = 8;
+      const menuSize = 12;
+      // 使用与列头完全相同的定位方式
+      const menuLeft = _x + cellWidth - columnHeadPadding - menuSize;
+      const menuRight = _x + cellWidth - columnHeadPadding;
+      const menuCenterX = _x + cellWidth - columnHeadPadding - menuSize / 2;
+      const menuCenterY = _y + height / 2;
 
-      // 在单元格右侧绘制下拉图标，使用原始单元格宽度
-      spriteManager.drawSprite(ctx, {
-        sprite: GridInnerIcon.Expand, // 使用下拉箭头
-        x: _x + cellWidth - iconSizeXS - iconPadding,
-        y: _y + (height - iconSizeXS) / 2,
-        size: iconSizeXS,
-        theme,
-        colors: [theme.cellOptionTextColor, theme.cellBg], // 使用主题颜色
+      // 绘制与列头完全一致的三角形下拉图标
+      drawRoundPoly(ctx, {
+        points: [
+          {
+            x: menuLeft,
+            y: menuCenterY - menuSize / 4,
+          },
+          {
+            x: menuRight,
+            y: menuCenterY - menuSize / 4,
+          },
+          {
+            x: menuCenterX,
+            y: menuCenterY + menuSize / 4,
+          },
+        ],
+        radiusAll: 1,
+        fill: theme.iconFgCommon,
       });
     }
 

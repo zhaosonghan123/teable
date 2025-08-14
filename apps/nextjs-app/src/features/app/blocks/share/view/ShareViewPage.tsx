@@ -77,7 +77,11 @@ export const ShareViewPage = (props: IShareViewPageProps) => {
                   <ShareViewProxy serverData={[view]}>
                     <FieldProvider serverSideData={fields}>
                       <ShareTablePermissionProvider>
-                        <ShareView />
+                        <div className="relative flex h-screen w-full overflow-hidden">
+                          <div className="flex size-full rounded-lg bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)] p-4">
+                            <ShareView />
+                          </div>
+                        </div>
                       </ShareTablePermissionProvider>
                     </FieldProvider>
                   </ShareViewProxy>

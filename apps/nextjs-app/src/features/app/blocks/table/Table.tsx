@@ -96,26 +96,28 @@ export const Table: React.FC<ITableProps> = ({
       <TablePermissionProvider baseId={baseId}>
         <ViewProvider serverData={viewServerData}>
           <PersonalViewProxy serverData={viewServerData}>
-            <div className="flex h-full grow basis-[500px]">
-              <div className="flex flex-1 flex-col overflow-hidden">
+            <div className="flex h-full grow basis-[500px] bg-transparent">
+              <div className="flex flex-1 flex-col overflow-hidden bg-transparent">
                 <TableHeader />
-                <FieldProvider serverSideData={fieldServerData}>
-                  <ErrorBoundary
-                    fallback={
-                      <div className="flex size-full items-center justify-center">
-                        <FailAlert />
-                      </div>
-                    }
-                  >
-                    <PersonalViewProvider>
-                      <View
-                        recordServerData={recordServerData}
-                        recordsServerData={recordsServerData}
-                        groupPointsServerDataMap={groupPointsServerDataMap}
-                      />
-                    </PersonalViewProvider>
-                  </ErrorBoundary>
-                </FieldProvider>
+                <div className="flex flex-1 flex-col overflow-hidden bg-white p-4 pt-0">
+                  <FieldProvider serverSideData={fieldServerData}>
+                    <ErrorBoundary
+                      fallback={
+                        <div className="flex size-full items-center justify-center">
+                          <FailAlert />
+                        </div>
+                      }
+                    >
+                      <PersonalViewProvider>
+                        <View
+                          recordServerData={recordServerData}
+                          recordsServerData={recordsServerData}
+                          groupPointsServerDataMap={groupPointsServerDataMap}
+                        />
+                      </PersonalViewProvider>
+                    </ErrorBoundary>
+                  </FieldProvider>
+                </div>
               </div>
               <PluginPanel tableId={tableId} />
               <PluginContextMenu tableId={tableId} baseId={baseId} />

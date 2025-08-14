@@ -1,7 +1,6 @@
 'use client';
 
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { Share2 } from '@teable/icons';
 import { getViewInstallPlugin, updateViewPluginStorage } from '@teable/openapi';
 
 import type { IFieldInstance } from '@teable/sdk';
@@ -19,6 +18,7 @@ import {
 } from '@teable/ui-lib';
 import type { IWorkbookData, IWorksheetData } from '@univerjs/core';
 import { cloneDeep, get, isEqual } from 'lodash';
+import Image from 'next/image';
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SharePopover } from './SharePopover';
@@ -172,8 +172,13 @@ export const SheetView = () => {
               {() => {
                 return (
                   <Button size={'xs'} variant={'ghost'}>
-                    <Share2 />
-                    {t('toolbar.share')}
+                    <Image
+                      src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
+                      alt="share"
+                      className="shrink-0"
+                      width={14}
+                      height={14}
+                    />
                   </Button>
                 );
               }}

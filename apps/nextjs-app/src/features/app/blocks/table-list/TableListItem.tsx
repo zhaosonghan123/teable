@@ -1,4 +1,3 @@
-import { Table2 } from '@teable/icons';
 import type { Table } from '@teable/sdk/model';
 import { Button, cn } from '@teable/ui-lib/shadcn';
 import { Input } from '@teable/ui-lib/shadcn/ui/input';
@@ -7,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useClickAway } from 'react-use';
 import { Emoji } from '../../components/emoji/Emoji';
 import { EmojiPicker } from '../../components/emoji/EmojiPicker';
+import TableIcon from './assets/table.svg';
 import { TableOperation } from './TableOperation';
 
 interface IProps {
@@ -52,13 +52,12 @@ export const TableListItem: React.FC<IProps> = ({
     <>
       <Button
         variant={'ghost'}
-        size={'xs'}
         asChild
         className={cn(
-          'my-[2px] w-full px-2 justify-start text-sm font-normal gap-2 group bg-popover',
+          'w-full px-[10px] justify-start text-sm font-normal gap-[5px] group bg-popover hover:bg-[#F3F3F3] text-[#1F1F1F]',
           className,
           {
-            'bg-secondary/90': isActive,
+            '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
           }
         )}
         onClick={navigateHandler}
@@ -75,7 +74,13 @@ export const TableListItem: React.FC<IProps> = ({
               {table.icon ? (
                 <Emoji emoji={table.icon} size={'1rem'} />
               ) : (
-                <Table2 className="size-4 shrink-0" />
+                <div
+                  className={cn('flex size-5 items-center justify-center text-[#7A818D]', {
+                    '!text-[#2266FF]': isActive,
+                  })}
+                >
+                  <TableIcon />
+                </div>
               )}
             </EmojiPicker>
           </div>

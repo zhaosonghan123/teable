@@ -19,8 +19,10 @@
     --border: 220 13% 91%;
     --input: 220 13% 91%;
 
+    --theme-primary: 222 100% 57%; /* #2266FF */
     --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
+    /* --primary-foreground: 210 20% 98%; */
+    --primary-foreground: 0 0% 12.2%;
 
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 220.9 39.3% 11%;
@@ -75,6 +77,8 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
+
+    --theme-primary: 222 100% 57%; /* #2266FF */
 
     --warning: 48 96% 89%;
     --warning-foreground: 38 92% 50%;

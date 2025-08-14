@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { NotificationStatesEnum } from '@teable/core';
-import { Bell, CheckCircle2 as Read, RefreshCcw } from '@teable/icons';
+import { CheckCircle2 as Read, RefreshCcw } from '@teable/icons';
 import {
   getNotificationList,
   getNotificationUnreadCount,
@@ -8,8 +8,19 @@ import {
 } from '@teable/openapi';
 import { useNotification } from '@teable/sdk';
 import { ReactQueryKeys } from '@teable/sdk/config/react-query-keys';
-import { Button, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib';
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Tooltip,
+  TooltipTrigger,
+  TooltipProvider,
+  TooltipPortal,
+  TooltipContent,
+} from '@teable/ui-lib';
 import { cn } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
 import { NotificationList } from './NotificationList';
@@ -93,83 +104,99 @@ export const NotificationsManage: React.FC = () => {
   };
 
   return (
-    <Popover onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size={'xs'}
-          className="relative"
-          onClick={() => {
-            setNotifyStatus(NotificationStatesEnum.Unread);
-            refresh();
-          }}
-        >
-          <Bell className="size-5 shrink-0" />
-          {unreadCount > 0 ? (
-            <span className="absolute right-2.5 top-1 inline-flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-red-400 p-1 text-[8px] leading-none text-white">
-              {unreadCount}
-            </span>
-          ) : (
-            ''
-          )}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent side="left" align="end" className="min-w-[500px] p-0">
-        <div className="w-full">
-          <NotificationList
-            className="relative max-h-[78vh] overflow-auto"
-            notifyStatus={notifyStatus}
-            data={notifyPage?.pages}
-            hasNextPage={hasNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            onShowMoreClick={() => fetchNextPage()}
-          />
-          {notifyStatus === NotificationStatesEnum.Unread ? (
-            <div className="my-1.5 flex justify-end">
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger>
+          <Popover onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
               <Button
                 variant="ghost"
-                size="xs"
-                className="mr-2"
-                disabled={unreadCount < 1}
+                size={'xs'}
+                className="relative size-[26px] shrink-0 px-0 hover:bg-[#DCE3EF]"
                 onClick={() => {
-                  markAllAsReadMutator();
+                  setNotifyStatus(NotificationStatesEnum.Unread);
+                  refresh();
                 }}
               >
-                <Read />
-                {t('notification.markAllAsRead')}
+                <Image
+                  src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/notification.svg"
+                  alt="notification"
+                  width={12}
+                  height={14}
+                />
+                {unreadCount > 0 ? (
+                  <span className="absolute right-2.5 top-1 inline-flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-red-400 p-1 text-[8px] leading-none text-white">
+                    {unreadCount}
+                  </span>
+                ) : (
+                  ''
+                )}
               </Button>
-            </div>
-          ) : (
-            ''
-          )}
-          <div className="flex items-center justify-between border-t border-solid p-4">
-            <div className="text-sm font-normal">{t('notification.title')}</div>
-            {renderNewButton()}
-            <div>
-              <Button
-                variant="ghost"
-                size="xs"
-                className={cn('ml-2', {
-                  'bg-secondary': notifyStatus === NotificationStatesEnum.Unread,
-                })}
-                onClick={() => setNotifyStatus(NotificationStatesEnum.Unread)}
-              >
-                {t('notification.title')}
-              </Button>
-              <Button
-                variant="ghost"
-                size="xs"
-                className={cn('ml-2', {
-                  'bg-secondary': notifyStatus === NotificationStatesEnum.Read,
-                })}
-                onClick={() => setNotifyStatus(NotificationStatesEnum.Read)}
-              >
-                {t('notification.read')}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
+            </PopoverTrigger>
+            <PopoverContent side="left" align="end" className="min-w-[500px] p-0">
+              <div className="w-full">
+                <NotificationList
+                  className="relative max-h-[78vh] overflow-auto"
+                  notifyStatus={notifyStatus}
+                  data={notifyPage?.pages}
+                  hasNextPage={hasNextPage}
+                  isFetchingNextPage={isFetchingNextPage}
+                  onShowMoreClick={() => fetchNextPage()}
+                />
+                {notifyStatus === NotificationStatesEnum.Unread ? (
+                  <div className="my-1.5 flex justify-end">
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className="mr-2"
+                      disabled={unreadCount < 1}
+                      onClick={() => {
+                        markAllAsReadMutator();
+                      }}
+                    >
+                      <Read />
+                      {t('notification.markAllAsRead')}
+                    </Button>
+                  </div>
+                ) : (
+                  ''
+                )}
+                <div className="flex items-center justify-between border-t border-solid p-4">
+                  <div className="text-sm font-normal">{t('notification.title')}</div>
+                  {renderNewButton()}
+                  <div>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className={cn('ml-2', {
+                        'bg-secondary': notifyStatus === NotificationStatesEnum.Unread,
+                      })}
+                      onClick={() => setNotifyStatus(NotificationStatesEnum.Unread)}
+                    >
+                      {t('notification.title')}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className={cn('ml-2', {
+                        'bg-secondary': notifyStatus === NotificationStatesEnum.Read,
+                      })}
+                      onClick={() => setNotifyStatus(NotificationStatesEnum.Read)}
+                    >
+                      {t('notification.read')}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+        </TooltipTrigger>
+        <TooltipPortal>
+          <TooltipContent>
+            <p>通知</p>
+          </TooltipContent>
+        </TooltipPortal>
+      </Tooltip>
+    </TooltipProvider>
   );
 };

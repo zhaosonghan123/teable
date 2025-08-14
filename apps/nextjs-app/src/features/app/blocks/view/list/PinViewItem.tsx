@@ -37,9 +37,9 @@ export const PinViewItem = ({ viewId }: { viewId: string }) => {
           ? deletePinMutation({ id: viewId, type: PinType.View })
           : addPinMutation({ id: viewId, type: PinType.View });
       }}
-      className="flex justify-start"
+      className="flex justify-start text-[13px]"
     >
-      <Star className="size-3 shrink-0" />
+      <Star className="size-[13px] shrink-0" />
       {isPin ? t('space:pin.remove') : t('space:pin.add')}
     </Button>
   );

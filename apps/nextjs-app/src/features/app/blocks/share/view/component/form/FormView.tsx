@@ -20,7 +20,7 @@ export const FormView = () => {
     await mutateAsync({ shareId, fields });
   };
   return (
-    <div className="flex size-full">
+    <div className="flex size-full rounded-lg bg-white">
       {embed ? <FormViewBase /> : <FormPreviewer submit={onSubmit} />}
     </div>
   );

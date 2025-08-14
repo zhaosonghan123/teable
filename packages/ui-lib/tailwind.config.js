@@ -15,6 +15,7 @@ module.exports = {
         colors: {
           warning: 'hsl(var(--warning))',
           'warning-foreground': 'hsl(var(--warning-foreground))',
+          'theme-primary': 'hsl(var(--theme-primary))',
         },
       },
     },
