@@ -112,7 +112,7 @@ export const KanbanStackContainer = (props: IKanbanStackContainerProps) => {
                   {cardCreatable && (
                     <CreateRecordModal callback={onAppendCallback}>
                       <div className="flex items-center justify-center rounded-b-md bg-slate-50 px-3 py-2 dark:bg-muted">
-                        <Button variant="outline" className="w-full shadow-none hover:bg-zinc-700">
+                        <Button variant="outline" className="w-full shadow-none">
                           <Plus className="size-5" />
                         </Button>
                       </div>
