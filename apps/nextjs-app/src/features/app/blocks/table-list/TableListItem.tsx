@@ -69,7 +69,7 @@ export const TableListItem: React.FC<IProps> = ({
         variant={'ghost'}
         asChild
         className={cn(
-          'w-full px-[10px] justify-start text-sm font-normal gap-[5px] group bg-popover shrink-0 hover:bg-[#F3F3F3] text-[#1F1F1F]',
+          'w-full px-[10px] justify-start text-sm font-normal gap-0 group bg-popover shrink-0 hover:bg-[#F3F3F3] text-[#1F1F1F]',
           className,
           {
             '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
@@ -82,7 +82,7 @@ export const TableListItem: React.FC<IProps> = ({
       >
         <div>
           {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
-          <div onClick={(e) => e.stopPropagation()}>
+          <div className="mr-[5px]" onClick={(e) => e.stopPropagation()}>
             <EmojiPicker
               className="flex size-5 items-center justify-center hover:bg-muted-foreground/60"
               onChange={(icon: string) => table.updateIcon(icon)}
@@ -138,6 +138,7 @@ export const TableListItem: React.FC<IProps> = ({
               onRename={() => setIsEditing(true)}
               open={open}
               setOpen={setOpen}
+              isActive={isActive}
             />
           )}
         </div>

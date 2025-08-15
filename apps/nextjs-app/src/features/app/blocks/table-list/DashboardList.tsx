@@ -26,6 +26,7 @@ export const DashboardList: React.FC = () => {
   const [isEditing, setIsEditing] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const basePermissions = useBasePermission();
   const canManage = basePermissions?.['base|update'];
@@ -155,12 +156,14 @@ export const DashboardList: React.FC = () => {
                 )}
                 onClick={() => navigateToDashboard(dashboard.id)}
                 onContextMenu={() => setOpen(dashboard.id)}
+                onMouseEnter={() => setHoveredId(dashboard.id)}
+                onMouseLeave={() => setHoveredId(null)}
               >
                 <div className="flex w-full items-center justify-between">
-                  <div className="flex w-full items-center gap-[5px]">
+                  <div className="flex w-full items-center">
                     <div
                       className={cn(
-                        'flex size-5 items-center justify-center text-[#7A818D] shrink-0',
+                        'flex mr-[5px] size-5 items-center justify-center text-[#7A818D] shrink-0',
                         {
                           '!text-[#2266FF]': isActive,
                         }
@@ -177,13 +180,14 @@ export const DashboardList: React.FC = () => {
                         }
                       }}
                     />
-                    {canManage && (
+                    {canManage && (hoveredId === dashboard.id || open === dashboard.id) && (
                       <DashboardOperation
                         dashboard={dashboard}
-                        className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
+                        className="size-4 shrink-0"
                         onRename={() => handleRename(dashboard.id, dashboard.name)}
                         open={open === dashboard.id}
                         setOpen={(isOpen) => setOpen(isOpen ? dashboard.id : null)}
+                        isActive={isActive}
                       />
                     )}
                   </div>
