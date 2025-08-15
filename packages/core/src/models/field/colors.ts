@@ -61,11 +61,11 @@ export enum Colors {
 }
 
 export const rgbTuplesByColor = {
-  [Colors.BlueBright]: [0, 123, 255],
-  [Colors.BlueDark1]: [0, 63, 135],
-  [Colors.BlueLight1]: [153, 204, 255],
-  [Colors.BlueLight2]: [204, 229, 255],
-  [Colors.Blue]: [0, 102, 204],
+  [Colors.BlueBright]: [76, 131, 255],
+  [Colors.BlueDark1]: [27, 62, 139],
+  [Colors.BlueLight1]: [194, 213, 255],
+  [Colors.BlueLight2]: [224, 233, 255],
+  [Colors.Blue]: [45, 99, 223],
 
   [Colors.CyanBright]: [0, 188, 212],
   [Colors.CyanDark1]: [0, 96, 100],

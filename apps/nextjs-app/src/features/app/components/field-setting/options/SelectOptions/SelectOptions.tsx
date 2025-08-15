@@ -62,7 +62,7 @@ export const SelectOptions = (props: {
   const addOption = () => {
     const choice = {
       name: '',
-      color: Colors.GrayLight1,
+      color: Colors.BlueLight1,
     } as ISelectFieldChoice;
 
     const newChoices = [...choices, choice];
