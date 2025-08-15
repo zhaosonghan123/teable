@@ -52,7 +52,11 @@ export const BaseLayout: React.FC<{
                       onContextMenu={(e) => e.preventDefault()}
                     >
                       <div className="flex size-full rounded-lg bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)]">
-                        <div className={cn('ml-4 my-4 rounded-lg', { 'ml-0 mt-0': !leftVisible })}>
+                        <div
+                          className={cn('ml-4 my-4 rounded-lg overflow-hidden', {
+                            'ml-0 mt-0': !leftVisible,
+                          })}
+                        >
                           <Sidebar
                             headerLeft={<BaseSidebarHeaderLeft />}
                             leftVisible={leftVisible}
