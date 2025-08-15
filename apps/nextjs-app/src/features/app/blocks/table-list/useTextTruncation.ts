@@ -6,7 +6,23 @@ export const useTextTruncation = <T extends HTMLElement = HTMLSpanElement>() => 
   const checkTruncation = useCallback(() => {
     if (textRef.current) {
       const element = textRef.current;
-      setIsTruncated(element.scrollWidth > element.clientWidth);
+
+      requestAnimationFrame(() => {
+        if (!element) return;
+
+        try {
+          // 使用 Range API 来精确测量文本宽度
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const textWidth = range.getBoundingClientRect().width;
+          const containerWidth = element.getBoundingClientRect().width;
+
+          setIsTruncated(textWidth > containerWidth);
+        } catch (error) {
+          // 降级到传统的 scrollWidth 方法
+          setIsTruncated(element.scrollWidth > element.clientWidth + 1);
+        }
+      });
     }
   }, []);
 

@@ -35,6 +35,7 @@ export const TableListItem: React.FC<IProps> = ({
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const viewId = router.query.viewId;
@@ -43,7 +44,7 @@ export const TableListItem: React.FC<IProps> = ({
 
   useEffect(() => {
     checkTruncation();
-  }, [table.name, checkTruncation]);
+  }, [table.name, checkTruncation, isHovered]);
 
   const navigateHandler = async () => {
     router.push(href, undefined, { shallow: Boolean(viewId) });
@@ -76,6 +77,8 @@ export const TableListItem: React.FC<IProps> = ({
         )}
         onClick={navigateHandler}
         onContextMenu={() => setOpen(true)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
         <div>
           {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
@@ -128,10 +131,10 @@ export const TableListItem: React.FC<IProps> = ({
               {' ' + table.name}
             </p>
           )}
-          {!isDragging && (
+          {!isDragging && (isHovered || open) && (
             <TableOperation
               table={table}
-              className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
+              className="size-4 shrink-0"
               onRename={() => setIsEditing(true)}
               open={open}
               setOpen={setOpen}

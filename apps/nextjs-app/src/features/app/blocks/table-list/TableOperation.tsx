@@ -11,7 +11,7 @@ import {
   FileExcel,
   Copy,
 } from '@teable/icons';
-import { duplicateTable, PinType, SUPPORTEDTYPE } from '@teable/openapi';
+import { duplicateTable, SUPPORTEDTYPE } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase, useBasePermission, useTables } from '@teable/sdk/hooks';
 import type { Table } from '@teable/sdk/model';
@@ -36,7 +36,7 @@ import React, { useMemo, useState } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import { useDownload } from '../../hooks/useDownLoad';
 import { TableImport } from '../import-table';
-import { StarButton } from '../space/space-side-bar/StarButton';
+// import { StarButton } from '../space/space-side-bar/StarButton';
 
 interface ITableOperationProps {
   className?: string;
@@ -84,6 +84,8 @@ export const TableOperation = (props: ITableOperationProps) => {
       importTable: table.permission?.['table|import'],
     };
   }, [permission, table.permission]);
+  console.log('table.permission2', table.permission);
+  console.log('menuPermission', menuPermission);
 
   const deleteTable = async () => {
     const tableId = table?.id;
@@ -133,7 +135,7 @@ export const TableOperation = (props: ITableOperationProps) => {
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div className="flex items-center gap-1" onMouseDown={(e) => e.stopPropagation()}>
-      <StarButton id={table.id} type={PinType.Table} className="size-3.5" />
+      {/* <StarButton id={table.id} type={PinType.Table} className="size-3.5" /> */}
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
           <div>
