@@ -3,6 +3,7 @@ import type { ITableVo } from '@teable/openapi';
 import { NotificationProvider, SessionProvider } from '@teable/sdk';
 import type { IUser } from '@teable/sdk';
 import { AnchorContext, AppProvider, BaseProvider, TableProvider } from '@teable/sdk/context';
+import { cn } from '@teable/ui-lib/shadcn';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React, { Fragment, useState } from 'react';
@@ -51,19 +52,25 @@ export const BaseLayout: React.FC<{
                       onContextMenu={(e) => e.preventDefault()}
                     >
                       <div className="flex size-full rounded-lg bg-[linear-gradient(88deg,#F6F9FF_15.56%,#E8F1FF_99.31%)]">
-                        <Sidebar
-                          headerLeft={<BaseSidebarHeaderLeft />}
-                          leftVisible={leftVisible}
-                          toggleSidebar={toggleSidebar}
+                        <div
+                          className={cn('ml-4 my-4 rounded-lg overflow-hidden', {
+                            'ml-0 mt-0': !leftVisible,
+                          })}
                         >
-                          <Fragment>
-                            <div className="flex flex-col gap-2 divide-y divide-solid overflow-auto">
-                              <BaseSideBar />
-                            </div>
-                            <div className="grow basis-0" />
-                            <SideBarFooter />
-                          </Fragment>
-                        </Sidebar>
+                          <Sidebar
+                            headerLeft={<BaseSidebarHeaderLeft />}
+                            leftVisible={leftVisible}
+                            toggleSidebar={toggleSidebar}
+                          >
+                            <Fragment>
+                              <div className="flex flex-col gap-2 divide-y divide-solid overflow-auto">
+                                <BaseSideBar />
+                              </div>
+                              <div className="grow basis-0" />
+                              <SideBarFooter />
+                            </Fragment>
+                          </Sidebar>
+                        </div>
                         <div className="mx-3 my-4 min-w-80 flex-1 rounded-lg">{children}</div>
                       </div>
                     </div>

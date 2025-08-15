@@ -97,9 +97,9 @@ export const Table: React.FC<ITableProps> = ({
         <ViewProvider serverData={viewServerData}>
           <PersonalViewProxy serverData={viewServerData}>
             <div className="flex h-full grow basis-[500px] bg-transparent">
-              <div className="flex flex-1 flex-col overflow-hidden bg-transparent">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-transparent">
                 <TableHeader />
-                <div className="flex flex-1 flex-col overflow-hidden bg-white p-4 pt-0">
+                <div className="flex flex-1 flex-col overflow-hidden rounded-tr-[8px] border-t-0 bg-white p-4 pt-0">
                   <FieldProvider serverSideData={fieldServerData}>
                     <ErrorBoundary
                       fallback={

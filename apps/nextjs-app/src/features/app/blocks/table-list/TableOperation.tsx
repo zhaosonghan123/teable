@@ -1,22 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getUniqName } from '@teable/core';
-import {
-  MoreHorizontal,
-  Pencil,
-  Settings,
-  Trash2,
-  Export,
-  Import,
-  FileCsv,
-  FileExcel,
-  Copy,
-} from '@teable/icons';
-import { duplicateTable, PinType, SUPPORTEDTYPE } from '@teable/openapi';
+import { Pencil, Settings, Trash2, Export, Import, FileCsv, FileExcel, Copy } from '@teable/icons';
+import { duplicateTable, SUPPORTEDTYPE } from '@teable/openapi';
 import { ReactQueryKeys } from '@teable/sdk/config';
 import { useBase, useBasePermission, useTables } from '@teable/sdk/hooks';
 import type { Table } from '@teable/sdk/model';
 import { ConfirmDialog } from '@teable/ui-lib/base';
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -28,7 +19,9 @@ import {
   Switch,
   Label,
   Input,
+  cn,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -36,7 +29,7 @@ import React, { useMemo, useState } from 'react';
 import { tableConfig } from '@/features/i18n/table.config';
 import { useDownload } from '../../hooks/useDownLoad';
 import { TableImport } from '../import-table';
-import { StarButton } from '../space/space-side-bar/StarButton';
+// import { StarButton } from '../space/space-side-bar/StarButton';
 
 interface ITableOperationProps {
   className?: string;
@@ -44,10 +37,11 @@ interface ITableOperationProps {
   onRename?: () => void;
   open?: boolean;
   setOpen?: (open: boolean) => void;
+  isActive?: boolean;
 }
 
 export const TableOperation = (props: ITableOperationProps) => {
-  const { table, className, onRename, open, setOpen } = props;
+  const { table, className, onRename, open, setOpen, isActive } = props;
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [importVisible, setImportVisible] = useState(false);
   const [duplicateSetting, setDuplicateSetting] = useState(false);
@@ -84,6 +78,8 @@ export const TableOperation = (props: ITableOperationProps) => {
       importTable: table.permission?.['table|import'],
     };
   }, [permission, table.permission]);
+  console.log('table.permission2', table.permission);
+  console.log('menuPermission', menuPermission);
 
   const deleteTable = async () => {
     const tableId = table?.id;
@@ -133,12 +129,26 @@ export const TableOperation = (props: ITableOperationProps) => {
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div className="flex items-center gap-1" onMouseDown={(e) => e.stopPropagation()}>
-      <StarButton id={table.id} type={PinType.Table} className="size-3.5" />
+      {/* <StarButton id={table.id} type={PinType.Table} className="size-3.5" /> */}
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
-          <div>
-            <MoreHorizontal className={className} />
-          </div>
+          <Button
+            variant="ghost"
+            size="xs"
+            className={cn('shrink-0 size-4 p-1 w-[18px] hover:bg-transparent', className)}
+          >
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/ellipsis-vertical.svg"
+              alt="ellipsis-vertical"
+              width={2}
+              height={12}
+              className={cn(
+                isActive
+                  ? '[filter:brightness(0)_saturate(100%)_invert(27%)_sepia(98%)_saturate(2618%)_hue-rotate(221deg)_brightness(98%)_contrast(101%)]'
+                  : '[filter:brightness(0)_saturate(100%)_invert(13%)_sepia(7%)_saturate(1015%)_hue-rotate(314deg)_brightness(95%)_contrast(88%)]'
+              )}
+            />
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"

@@ -202,7 +202,7 @@ export class TypeCastAndValidate {
     const newChoices = notExists.map((name) => ({
       id: generateChoiceId(),
       name,
-      color: Colors.GrayLight1,
+      color: Colors.BlueLight1,
     }));
 
     // TODO: seems not necessary
