@@ -38,7 +38,7 @@ const traceExporter = exporterOptions.url ? new OTLPTraceExporter(exporterOption
 const otelSDK = new opentelemetry.NodeSDK({
   traceExporter,
   sampler: new ParentBasedSampler({
-    root: new TraceIdRatioBasedSampler(Number(process.env.OTEL_SAMPLER_RATIO) || 0.1),
+    root: new TraceIdRatioBasedSampler(Number(process.env.OTEL_SAMPLER_RATIO) || 1),
   }),
   instrumentations: [
     new HttpInstrumentation({
