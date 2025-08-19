@@ -24,8 +24,10 @@ interface IBaseActionTrigger {
   showDuplicate: boolean;
   showExport: boolean;
   showMove: boolean;
+  showTrash?: boolean;
   onRename?: () => void;
   onDelete?: () => void;
+  onTrash?: () => void;
   align?: 'center' | 'end' | 'start';
 }
 
@@ -38,8 +40,10 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
     showDuplicate,
     showExport,
     showMove,
+    showTrash,
     onDelete,
     onRename,
+    onTrash,
     align = 'end',
   } = props;
   const { t } = useTranslation(['common', 'space']);
@@ -76,7 +80,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
     },
   });
 
-  if (!showDelete && !showRename && !showDuplicate && !showExport && !showMove) {
+  if (!showDelete && !showRename && !showDuplicate && !showExport && !showMove && !showTrash) {
     return null;
   }
 
@@ -110,23 +114,27 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
         <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
         <DropdownMenuContent
           align={align}
-          className="w-[160px]"
+          className="flex w-[160px] flex-col gap-1 p-[6px]"
           onClick={(e) => e.stopPropagation()}
         >
           {showRename && (
-            <DropdownMenuItem onClick={onRename}>
+            <DropdownMenuItem onClick={onRename} className="h-7 px-2 text-[13px]">
               <Pencil className="mr-2" />
               {t('actions.rename')}
             </DropdownMenuItem>
           )}
           {showDuplicate && (
-            <DropdownMenuItem onClick={() => baseStore.openModal(base)}>
+            <DropdownMenuItem
+              onClick={() => baseStore.openModal(base)}
+              className="h-7 px-2 text-[13px]"
+            >
               <Copy className="mr-2" />
               {t('actions.duplicate')}
             </DropdownMenuItem>
           )}
           {showExport && (
             <DropdownMenuItem
+              className="h-7 px-2 text-[13px]"
               onClick={() => {
                 setExportConfirm(true);
               }}
@@ -137,6 +145,7 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
           )}
           {showMove && (
             <DropdownMenuItem
+              className="h-7 px-2 text-[13px]"
               onClick={() => {
                 setMoveConfirm(true);
               }}
@@ -145,10 +154,19 @@ export const BaseActionTrigger: React.FC<React.PropsWithChildren<IBaseActionTrig
               {t('actions.move')}
             </DropdownMenuItem>
           )}
+          {showTrash && (
+            <DropdownMenuItem onClick={onTrash} className="h-7 px-2 text-[13px]">
+              <Trash2 className="mr-2" />
+              回收站
+            </DropdownMenuItem>
+          )}
           {showDelete && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive" onClick={() => setDeleteConfirm(true)}>
+              <DropdownMenuItem
+                className="mb-[3px] mt-px h-7 px-2 text-[13px] text-destructive"
+                onClick={() => setDeleteConfirm(true)}
+              >
                 <Trash2 className="mr-2" />
                 {t('actions.delete')}
               </DropdownMenuItem>

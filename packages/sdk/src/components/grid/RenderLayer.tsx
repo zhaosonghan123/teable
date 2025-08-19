@@ -232,7 +232,7 @@ export const RenderLayer: FC<React.PropsWithChildren<IRenderLayerProps>> = (prop
   return (
     <canvas
       ref={mainCanvasRef}
-      className="pointer-events-none"
+      className="pointer-events-none rounded-lg"
       style={{
         width: containerWidth,
         height,

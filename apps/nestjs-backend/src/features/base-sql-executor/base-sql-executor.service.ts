@@ -60,7 +60,7 @@ export class BaseSqlExecutorService {
       ...this.dsn,
       database: this.dsn.db,
       password: this.dsn.pass,
-      query_timeout: 10000,
+      query_timeout: process.env.RUNTIME_ENV !== 'production' ? 2000 : 20000,
       user: BASE_SCHEMA_TABLE_READ_ONLY_ROLE_NAME,
     };
   }

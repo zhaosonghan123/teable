@@ -1,8 +1,9 @@
 import type { RowHeightLevel, IGridViewOptions } from '@teable/core';
-import { ArrowUpDown, Filter as FilterIcon, EyeOff, LayoutList, Share2 } from '@teable/icons';
+import { Share2 } from '@teable/icons';
 import { HideFields, RowHeight, Sort, Group, ViewFilter } from '@teable/sdk';
 import { useView } from '@teable/sdk/hooks/use-view';
 import { cn } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useEffect, useRef } from 'react';
 import { GUIDE_VIEW_FILTERING, GUIDE_VIEW_SORTING, GUIDE_VIEW_GROUPING } from '@/components/Guide';
@@ -44,9 +45,14 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
             disabled={disabled}
             isActive={isActive}
             text={text}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <EyeOff className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/setting.svg"
+              alt="eye-off"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </HideFields>
@@ -74,9 +80,14 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-violet-100 dark:bg-violet-600/30 hover:bg-violet-200 dark:hover:bg-violet-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <FilterIcon className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/filter.svg"
+              alt="filter"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </ViewFilter>
@@ -93,9 +104,14 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-orange-100 dark:bg-orange-600/30 hover:bg-orange-200 dark:hover:bg-orange-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <ArrowUpDown className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/sort.svg"
+              alt="sort"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </Sort>
@@ -112,9 +128,14 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
               isActive &&
                 'bg-green-100 dark:bg-green-600/30 hover:bg-green-200 dark:hover:bg-green-500/30'
             )}
-            textClassName="@2xl/toolbar:inline"
+            textClassName="@2xl/toolbar:inline text-[13px]"
           >
-            <LayoutList className="size-4 text-sm" />
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/group.svg"
+              alt="group"
+              width={14}
+              height={14}
+            />
           </ToolBarButton>
         )}
       </Group>
@@ -159,9 +180,17 @@ export const GridViewOperators: React.FC<{ disabled?: boolean }> = (props) => {
           if (type === 'fieldNameDisplayLines') onFieldNameDisplayLinesChange(value as number);
         }}
       >
-        {(_, isActive, Icon) => (
-          <ToolBarButton disabled={disabled} isActive={isActive}>
-            <Icon className="text-sm" />
+        {(_, isActive) => (
+          <ToolBarButton disabled={disabled} isActive={isActive} textClassName="text-[13px]">
+            <>
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/row-height-config.svg"
+                alt="row-height"
+                width={14}
+                height={14}
+              />
+              <span className="text-[13px]">行高</span>
+            </>
           </ToolBarButton>
         )}
       </RowHeight>

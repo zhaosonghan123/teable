@@ -1,4 +1,3 @@
-import { Undo2, Redo2 } from '@teable/icons';
 import { useTablePermission, useUndoRedo } from '@teable/sdk/hooks';
 import {
   Button,
@@ -6,7 +5,9 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  TooltipPortal,
 } from '@teable/ui-lib/shadcn';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useModKeyStr } from '@/features/app/utils/get-mod-key-str';
 
@@ -19,7 +20,7 @@ export const UndoRedoButtons = () => {
   const modKeyStr = useModKeyStr();
 
   return (
-    <>
+    <span>
       <TooltipProvider>
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
@@ -30,36 +31,50 @@ export const UndoRedoButtons = () => {
               disabled={!permission['record|update']}
               onClick={undo}
             >
-              <Undo2 className="size-4" />
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/undo.svg"
+                alt="undo"
+                width={14}
+                height={14}
+              />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>
-            <p>
-              {t('sdk:undoRedo.undo')} {modKeyStr} z
-            </p>
-          </TooltipContent>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>
+                {t('sdk:undoRedo.undo')} {modKeyStr} z
+              </p>
+            </TooltipContent>
+          </TooltipPortal>
         </Tooltip>
       </TooltipProvider>
       <TooltipProvider>
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
             <Button
-              className="size-6 shrink-0 p-0"
+              className="ml-[10px] size-6 shrink-0 p-0"
               size={'xs'}
               variant={'ghost'}
               disabled={!permission['record|update']}
               onClick={redo}
             >
-              <Redo2 className="size-4" />
+              <Image
+                src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/redo.svg"
+                alt="redo"
+                width={14}
+                height={14}
+              />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>
-            <p>
-              {t('sdk:undoRedo.redo')} {modKeyStr} shift z
-            </p>
-          </TooltipContent>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>
+                {t('sdk:undoRedo.redo')} {modKeyStr} shift z
+              </p>
+            </TooltipContent>
+          </TooltipPortal>
         </Tooltip>
       </TooltipProvider>
-    </>
+    </span>
   );
 };

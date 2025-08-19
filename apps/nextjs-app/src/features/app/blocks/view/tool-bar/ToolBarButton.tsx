@@ -18,7 +18,7 @@ const ToolBarButton = forwardRef<HTMLButtonElement, IToolBarButton>(
       <Button
         variant={'ghost'}
         size={'xs'}
-        className={cn('font-normal shrink-0 truncate', { 'bg-secondary': isActive }, className)}
+        className={cn('shrink-0 truncate', { 'bg-secondary': isActive }, className)}
         ref={ref}
         {...restProps}
       >

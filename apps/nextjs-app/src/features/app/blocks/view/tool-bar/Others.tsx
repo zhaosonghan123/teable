@@ -1,11 +1,24 @@
-import { ArrowUpRight, Code2, Database, MoreHorizontal } from '@teable/icons';
+import { Code2, Database, MoreHorizontal } from '@teable/icons';
 import { useBaseId, useTableId, useTablePermission } from '@teable/sdk/hooks';
-import { Button, cn, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Tooltip,
+  TooltipTrigger,
+  TooltipProvider,
+  TooltipPortal,
+  TooltipContent,
+} from '@teable/ui-lib';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import { GUIDE_API_BUTTON } from '@/components/Guide';
 import { SearchButton } from '../search/SearchButton';
 import { PersonalViewSwitch } from './components';
+import { UndoRedoButtons } from './components/UndoRedoButtons';
 import { SharePopover } from './SharePopover';
 import { ToolBarButton } from './ToolBarButton';
 
@@ -26,26 +39,42 @@ const OthersList = ({
   const { textClassName, buttonClassName } = classNames ?? {};
 
   return (
-    <div className={cn('gap-1', className)}>
-      <SharePopover>
-        {(text, isActive) => (
-          <ToolBarButton
-            isActive={isActive}
-            text={text}
-            textClassName={textClassName}
-            className={buttonClassName}
-            disabled={!permission['view|update']}
-          >
-            <ArrowUpRight className="size-4" />
-          </ToolBarButton>
-        )}
-      </SharePopover>
+    <div className={cn('gap-1 flex items-center ml-[10px]', className)}>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger>
+            <SharePopover>
+              {(text, isActive) => (
+                <ToolBarButton
+                  isActive={isActive}
+                  textClassName={textClassName}
+                  className={cn(buttonClassName, 'size-6 p-0')}
+                  disabled={!permission['view|update']}
+                >
+                  <Image
+                    src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/share.svg"
+                    alt="share"
+                    className="shrink-0"
+                    width={14}
+                    height={14}
+                  />
+                </ToolBarButton>
+              )}
+            </SharePopover>
+          </TooltipTrigger>
+          <TooltipPortal>
+            <TooltipContent>
+              <p>视图分享</p>
+            </TooltipContent>
+          </TooltipPortal>
+        </Tooltip>
+      </TooltipProvider>
       {showApi && (
         <Popover>
           <PopoverTrigger asChild>
             <ToolBarButton
               text="API"
-              className={cn(GUIDE_API_BUTTON, buttonClassName)}
+              className={cn(GUIDE_API_BUTTON, buttonClassName, 'ml-[10px]')}
               textClassName={textClassName}
             >
               <Code2 className="size-4" />
@@ -118,7 +147,9 @@ const OthersMenu = ({ className, showApi = false }: { className?: string; showAp
 
 export const Others: React.FC<{ showApi?: boolean }> = ({ showApi = false }) => {
   return (
-    <div className="flex flex-1 justify-end @container/toolbar-others md:gap-1">
+    <div className="flex flex-1 items-center justify-end @container/toolbar-others md:gap-1">
+      <UndoRedoButtons />
+      <div className="ml-[11px] mr-[10px] h-4 w-px shrink-0 bg-slate-200"></div>
       <SearchButton />
       <OthersList
         className="hidden @md/toolbar:flex"

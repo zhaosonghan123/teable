@@ -27,7 +27,6 @@ import { dashboardConfig } from '@/features/i18n/dashboard.config';
 import { MenuDeleteItem } from '../components/MenuDeleteItem';
 import { useBrand } from '../hooks/useBrand';
 import { AddPluginDialog } from './components/AddPluginDialog';
-import { DashboardSwitcher } from './components/DashboardSwitcher';
 
 export const DashboardHeader = (props: { dashboardId: string }) => {
   const { dashboardId } = props;
@@ -97,18 +96,13 @@ export const DashboardHeader = (props: { dashboardId: string }) => {
           {selectedDashboard?.name ? `${selectedDashboard?.name} - ${brandName}` : brandName}
         </title>
       </Head>
-      <DashboardSwitcher
-        className={cn('w-44', {
+      <span
+        className={cn('text-[13px] text-[#1F1F1F] font-medium', {
           hidden: rename !== null,
         })}
-        dashboardId={dashboardId}
-        onChange={(dashboardId) => {
-          router.push({
-            pathname: '/base/[baseId]/dashboard',
-            query: { baseId, dashboardId },
-          });
-        }}
-      />
+      >
+        {selectedDashboard?.name}
+      </span>
       <Input
         ref={renameRef}
         className={cn('w-44', {

@@ -1,13 +1,21 @@
-import { Table2 } from '@teable/icons';
 import type { Table } from '@teable/sdk/model';
-import { Button, cn } from '@teable/ui-lib/shadcn';
+import {
+  Button,
+  cn,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@teable/ui-lib/shadcn';
 import { Input } from '@teable/ui-lib/shadcn/ui/input';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useClickAway } from 'react-use';
 import { Emoji } from '../../components/emoji/Emoji';
 import { EmojiPicker } from '../../components/emoji/EmojiPicker';
+import TableIcon from './assets/table.svg';
 import { TableOperation } from './TableOperation';
+import { useTextTruncation } from './useTextTruncation';
 
 interface IProps {
   table: Table;
@@ -27,9 +35,16 @@ export const TableListItem: React.FC<IProps> = ({
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const viewId = router.query.viewId;
+
+  const { textRef, isTruncated, checkTruncation } = useTextTruncation<HTMLParagraphElement>();
+
+  useEffect(() => {
+    checkTruncation();
+  }, [table.name, checkTruncation, isHovered]);
 
   const navigateHandler = async () => {
     router.push(href, undefined, { shallow: Boolean(viewId) });
@@ -52,21 +67,22 @@ export const TableListItem: React.FC<IProps> = ({
     <>
       <Button
         variant={'ghost'}
-        size={'xs'}
         asChild
         className={cn(
-          'my-[2px] w-full px-2 justify-start text-sm font-normal gap-2 group bg-popover',
+          'w-full px-[10px] justify-start text-sm font-normal gap-0 group bg-popover shrink-0 hover:bg-[#F3F3F3] text-[#1F1F1F]',
           className,
           {
-            'bg-secondary/90': isActive,
+            '!bg-[#F0F5FF] !text-[#2266FF]': isActive,
           }
         )}
         onClick={navigateHandler}
         onContextMenu={() => setOpen(true)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
         <div>
           {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
-          <div onClick={(e) => e.stopPropagation()}>
+          <div className="mr-[5px]" onClick={(e) => e.stopPropagation()}>
             <EmojiPicker
               className="flex size-5 items-center justify-center hover:bg-muted-foreground/60"
               onChange={(icon: string) => table.updateIcon(icon)}
@@ -75,25 +91,54 @@ export const TableListItem: React.FC<IProps> = ({
               {table.icon ? (
                 <Emoji emoji={table.icon} size={'1rem'} />
               ) : (
-                <Table2 className="size-4 shrink-0" />
+                <div
+                  className={cn('flex size-5 items-center justify-center text-[#7A818D]', {
+                    '!text-[#2266FF]': isActive,
+                  })}
+                >
+                  <TableIcon />
+                </div>
               )}
             </EmojiPicker>
           </div>
-          <p
-            className="grow truncate"
-            onDoubleClick={() => {
-              table.permission?.['table|update'] && setIsEditing(true);
-            }}
-          >
-            {' ' + table.name}
-          </p>
-          {!isDragging && (
+          {isTruncated ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <p
+                    ref={textRef}
+                    className="grow truncate"
+                    onDoubleClick={() => {
+                      table.permission?.['table|update'] && setIsEditing(true);
+                    }}
+                  >
+                    {' ' + table.name}
+                  </p>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{table.name}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : (
+            <p
+              ref={textRef}
+              className="grow truncate"
+              onDoubleClick={() => {
+                table.permission?.['table|update'] && setIsEditing(true);
+              }}
+            >
+              {' ' + table.name}
+            </p>
+          )}
+          {!isDragging && (isHovered || open) && (
             <TableOperation
               table={table}
-              className="size-4 shrink-0 sm:opacity-0 sm:group-hover:opacity-100"
+              className="size-4 shrink-0"
               onRename={() => setIsEditing(true)}
               open={open}
               setOpen={setOpen}
+              isActive={isActive}
             />
           )}
         </div>

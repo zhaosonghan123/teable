@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ViewType } from '@teable/core';
-import { AlertCircle, Search, X } from '@teable/icons';
+import { AlertCircle, X, Search } from '@teable/icons';
 import {
   getTableActivatedIndex,
   TableIndex,
@@ -34,6 +34,7 @@ import {
   TooltipTrigger,
 } from '@teable/ui-lib/shadcn';
 import { isEqual } from 'lodash';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
@@ -489,14 +490,31 @@ export const SearchButton = (props: ISearchButtonProps) => {
       </AlertDialog>
     </div>
   ) : (
-    <ToolBarButton
-      className={className}
-      textClassName={textClassName}
-      onClick={() => {
-        setActive(true);
-      }}
-    >
-      <Search className="size-4" />
-    </ToolBarButton>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger>
+          <ToolBarButton
+            className={cn(className, 'size-6 p-0')}
+            textClassName={textClassName}
+            onClick={() => {
+              setActive(true);
+            }}
+          >
+            <Image
+              src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/search.svg"
+              alt="search"
+              className="shrink-0"
+              width={13}
+              height={13}
+            />
+          </ToolBarButton>
+        </TooltipTrigger>
+        <TooltipPortal>
+          <TooltipContent>
+            <p>搜索</p>
+          </TooltipContent>
+        </TooltipPortal>
+      </Tooltip>
+    </TooltipProvider>
   );
 };

@@ -1035,7 +1035,7 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
   };
 
   return (
-    <div ref={containerRef} className="relative size-full">
+    <div ref={containerRef} className="relative size-full rounded-md border border-[#ebebeb]">
       <Grid
         ref={gridRef}
         theme={theme}
@@ -1169,7 +1169,7 @@ export const GridViewBaseInner: React.FC<IGridViewBaseInnerProps> = (
           />
         </PresortRowContainer>
       )}
-      <RowCounter rowCount={realRowCount} className="absolute bottom-3 left-0" />
+      <RowCounter rowCount={realRowCount} className="absolute bottom-2 left-0" />
       <DomBox id={componentId} />
       {!onRowExpand && <ExpandRecordContainer ref={expandRecordRef} recordServerData={ssrRecord} />}
       {expandRecord != null && (

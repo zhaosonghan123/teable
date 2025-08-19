@@ -1,7 +1,5 @@
-import { LaptopIcon } from '@radix-ui/react-icons';
-import { Moon, Settings, Sun, Table2 } from '@teable/icons';
-import { useTheme } from '@teable/next-themes';
-import { useBase, useIsHydrated, useTables } from '@teable/sdk/hooks';
+import { Settings, Table2 } from '@teable/icons';
+import { useBase, useTables } from '@teable/sdk/hooks';
 import {
   CommandDialog,
   CommandInput,
@@ -11,14 +9,12 @@ import {
   CommandItem,
   CommandSeparator,
   Button,
-  cn,
 } from '@teable/ui-lib/shadcn';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useSettingStore } from '@/features/app/components/setting/useSettingStore';
-import { useModKeyStr } from '@/features/app/utils/get-mod-key-str';
 import { tableConfig } from '@/features/i18n/table.config';
 
 export const QuickAction = ({ children }: React.PropsWithChildren) => {
@@ -27,9 +23,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
   const base = useBase();
   const setting = useSettingStore();
   const router = useRouter();
-  const theme = useTheme();
   const { t } = useTranslation(tableConfig.i18nNamespaces);
-  const modKeyStr = useModKeyStr();
   useHotkeys(
     `mod+k`,
     () => {
@@ -40,23 +34,10 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
     }
   );
 
-  const isHydrated = useIsHydrated();
-
   return (
     <>
-      <Button
-        className="w-full justify-between text-sm font-normal text-muted-foreground shadow-none"
-        size="sm"
-        variant="outline"
-        onClick={() => setOpen(true)}
-      >
+      <Button className="h-6 px-0" variant="ghost" onClick={() => setOpen(true)}>
         {children}
-        {isHydrated && (
-          <kbd className="flex h-5 items-center gap-1 rounded border bg-muted px-2 font-mono text-xs">
-            <span className={cn({ 'text-sm': modKeyStr === '⌘' })}>{modKeyStr}</span>
-            <span>K</span>
-          </kbd>
-        )}
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder={t('common:quickAction.placeHolder')} />
@@ -82,7 +63,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
             ))}
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading={t('common:settings.setting.theme')}>
+          {/* <CommandGroup heading={t('common:settings.setting.theme')}>
             <CommandItem
               className="flex gap-2"
               onSelect={() => {
@@ -117,7 +98,7 @@ export const QuickAction = ({ children }: React.PropsWithChildren) => {
               <span>{t('common:settings.setting.system')}</span>
             </CommandItem>
           </CommandGroup>
-          <CommandSeparator />
+          <CommandSeparator /> */}
           <CommandGroup heading={t('common:settings.title')}>
             <CommandItem
               className="flex gap-2"

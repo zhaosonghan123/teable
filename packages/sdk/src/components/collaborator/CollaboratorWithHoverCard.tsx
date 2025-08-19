@@ -15,7 +15,7 @@ export type ICollaboratorUser = Omit<
 };
 
 export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
-  const { id, name, avatar, email, borderColor } = props;
+  const { id, name, avatar, borderColor } = props;
   const { user } = useSession();
   const { t } = useTranslation();
 
@@ -26,7 +26,7 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
           <UserAvatar
             name={name}
             avatar={avatar}
-            className="size-6 cursor-pointer border-2"
+            className="size-[20px] cursor-pointer border-2"
             style={{
               borderColor: borderColor ?? colors.gray[500],
             }}
@@ -34,13 +34,10 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
         </div>
       </HoverCardTrigger>
       <HoverCardPortal>
-        <HoverCardContent className="flex w-max max-w-[160px] flex-col justify-center truncate p-2 text-sm">
-          <div className="truncate">
+        <HoverCardContent className="flex w-max max-w-[160px] flex-col justify-center truncate bg-[#111827] p-2 text-sm text-white">
+          <div className="truncate text-[13px]">
             <span title={name}>{name}</span>
             <span className="pl-1">{id === user.id ? `(${t('noun.you')})` : null}</span>
-          </div>
-          <div className="truncate">
-            <span title={email}>{email}</span>
           </div>
         </HoverCardContent>
       </HoverCardPortal>

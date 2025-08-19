@@ -36,7 +36,7 @@ export class LoggerModule {
                   url: req.url,
                   query: req.query,
                   params: req.params,
-                  body: req.body,
+                  body: req.raw?.body,
                   headers: filteredHeaders,
                   remoteAddress: req.remoteAddress,
                   remotePort: req.remotePort,
