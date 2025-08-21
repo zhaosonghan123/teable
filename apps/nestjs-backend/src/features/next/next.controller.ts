@@ -43,7 +43,7 @@ export class NextController {
     'pluggable/?*',
     'app/:appId/?*',
     'tools/?*',
-    'tools-management/?*',
+    'tool-management/?*',
     'run-app/chat/:token/?*',
     'run-app/workflow/:token/?*',
     // dify end
