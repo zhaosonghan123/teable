@@ -91,6 +91,18 @@ export class PrismaService
       isolationLevel?: Prisma.TransactionIsolationLevel;
     }
   ): Promise<R> {
+    // 设置默认超时时间
+    const defaultTimeout = process.env.INTERACTIVE_TRANSACTION_TIMEOUT
+      ? parseInt(process.env.INTERACTIVE_TRANSACTION_TIMEOUT)
+      : 15000; // 30 秒默认值
+    const txOptions = options
+      ? {
+          timeout: defaultTimeout,
+          ...options,
+        }
+      : {
+          timeout: defaultTimeout,
+        };
     let result: R = undefined as R;
     const txClient = this.cls.get('tx.client');
     if (txClient) {
@@ -111,7 +123,7 @@ export class PrismaService
           this.cls.set('tx.id', undefined);
           this.cls.set('tx.timeStr', undefined);
         }
-      }, options);
+      }, txOptions);
       this.afterTxCb?.();
     });
 
