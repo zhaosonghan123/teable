@@ -113,7 +113,7 @@ export const BaseFilter = <T extends IConditionItemProperty>(props: IBaseFilterP
       <Button
         variant="ghost"
         size="xs"
-        onClick={() =>
+        onClick={() => {
           setValue({
             conjunction: valueProp.conjunction,
             children: [
@@ -122,8 +122,8 @@ export const BaseFilter = <T extends IConditionItemProperty>(props: IBaseFilterP
                 ? { ...defaultItemValue }
                 : ({ field: null, operator: null, value: null } as T),
             ],
-          })
-        }
+          });
+        }}
       >
         <Plus />
         {t('filter.addCondition')}
