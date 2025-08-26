@@ -641,11 +641,21 @@ export class RecordService {
     }
 
     const fieldKeyType = query.fieldKeyType || FieldKeyType.Name;
+    this.logger.log('社区版-getViewProjection', {
+      tableId,
+      viewId,
+      fieldKeyType,
+      timestamp: Date.now(),
+    });
     const view = await this.prismaService.txClient().view.findFirstOrThrow({
       where: { id: viewId, deletedTime: null },
       select: { id: true, columnMeta: true },
     });
-
+    this.logger.log('社区版-getViewProjection-view', {
+      view,
+      tableId,
+      timestamp: Date.now(),
+    });
     const columnMeta = JSON.parse(view.columnMeta) as IColumnMeta;
     const useVisible = Object.values(columnMeta).some((column) => 'visible' in column);
     const useHidden = Object.values(columnMeta).some((column) => 'hidden' in column);
@@ -654,11 +664,21 @@ export class RecordService {
       return;
     }
 
+    this.logger.log('社区版-getViewProjection-before-fieldRaws', {
+      useVisible,
+      useHidden,
+      tableId,
+      timestamp: Date.now(),
+    });
     const fieldRaws = await this.prismaService.txClient().field.findMany({
       where: { tableId, deletedTime: null },
       select: { id: true, name: true, dbFieldName: true },
     });
-
+    this.logger.log('社区版-getViewProjection-fieldRaws', {
+      fieldRaws,
+      tableId,
+      timestamp: Date.now(),
+    });
     const fieldMap = keyBy(fieldRaws, 'id');
 
     const projection = Object.entries(columnMeta).reduce<Record<string, boolean>>(
@@ -689,6 +709,11 @@ export class RecordService {
   }
 
   async getRecords(tableId: string, query: IGetRecordsRo): Promise<IRecordsVo> {
+    this.logger.log('社区版-getRecords', {
+      query,
+      tableId,
+      timestamp: Date.now(),
+    });
     const queryResult = await this.getDocIdsByQuery(tableId, {
       ignoreViewQuery: query.ignoreViewQuery ?? false,
       viewId: query.viewId,
@@ -702,10 +727,21 @@ export class RecordService {
       filterLinkCellSelected: query.filterLinkCellSelected,
       selectedRecordIds: query.selectedRecordIds,
     });
+    this.logger.log('社区版-getRecords-queryResult', {
+      queryResult,
+      tableId,
+      timestamp: Date.now(),
+    });
 
     const projection = query.projection
       ? this.convertProjection(query.projection)
       : await this.getViewProjection(tableId, query);
+
+    this.logger.log('社区版-getRecords-projection', {
+      projection,
+      tableId,
+      timestamp: Date.now(),
+    });
 
     const recordSnapshot = await this.getSnapshotBulkWithPermission(
       tableId,
@@ -715,6 +751,11 @@ export class RecordService {
       query.cellFormat
     );
 
+    this.logger.log('社区版-getRecords-recordSnapshot', {
+      recordSnapshot,
+      tableId,
+      timestamp: Date.now(),
+    });
     return {
       records: recordSnapshot.map((r) => r.data),
       extra: queryResult.extra,
@@ -1373,7 +1414,19 @@ export class RecordService {
     fieldKeyType: FieldKeyType = FieldKeyType.Id, // for convince of collaboration, getSnapshotBulk use id as field key by default.
     cellFormat = CellFormat.Json
   ) {
+    this.logger.log('社区版-getSnapshotBulkWithPermission', {
+      tableId,
+      recordIds,
+      projection,
+      fieldKeyType,
+      cellFormat,
+    });
     const dbTableName = await this.getDbTableName(tableId);
+    this.logger.log('社区版-getSnapshotBulkWithPermission-dbTableName', {
+      dbTableName,
+      tableId,
+      timestamp: Date.now(),
+    });
     const { viewCte, builder } = await this.recordPermissionService.wrapView(
       tableId,
       this.knex.queryBuilder(),
@@ -1381,6 +1434,11 @@ export class RecordService {
         keepPrimaryKey: true,
       }
     );
+    this.logger.log('社区版-getSnapshotBulkWithPermission-viewCte', {
+      viewCte,
+      tableId,
+      timestamp: Date.now(),
+    });
     const viewQueryDbTableName = viewCte ?? dbTableName;
     return this.getSnapshotBulkInner(builder, viewQueryDbTableName, {
       tableId,
@@ -1412,6 +1470,11 @@ export class RecordService {
     tableId: string,
     query: IGetRecordsRo
   ): Promise<{ ids: string[]; extra?: IExtraResult }> {
+    this.logger.log('社区版-getDocIdsByQuery', {
+      query,
+      tableId,
+      timestamp: Date.now(),
+    });
     const { skip, take = 100, ignoreViewQuery } = query;
 
     if (identify(tableId) !== IdPrefix.Table) {
@@ -1431,9 +1494,21 @@ export class RecordService {
       ...query,
       viewId,
     });
+    this.logger.log('社区版-getDocIdsByQuery-groupPoints', {
+      groupPoints,
+      tableId,
+      timestamp: Date.now(),
+    });
     const { queryBuilder, dbTableName, viewCte } = await this.buildFilterSortQuery(tableId, {
       ...query,
       filter: filterWithGroup,
+    });
+    this.logger.log('社区版-getDocIdsByQuery-buildFilterSortQuery', {
+      dbTableName,
+      viewCte,
+      queryBuilder,
+      tableId,
+      timestamp: Date.now(),
     });
     const selectDbTableName = viewCte ?? dbTableName;
 
@@ -1448,6 +1523,11 @@ export class RecordService {
     const result = await this.prismaService
       .txClient()
       .$queryRawUnsafe<{ __id: string }[]>(queryBuilder.toQuery());
+    this.logger.log('社区版-getDocIdsByQuery-result', {
+      result,
+      tableId,
+      timestamp: Date.now(),
+    });
     const ids = result.map((r) => r.__id);
 
     const {
@@ -1457,6 +1537,11 @@ export class RecordService {
     } = await this.recordPermissionService.wrapView(tableId, this.knex.queryBuilder(), {
       keepPrimaryKey: Boolean(query.filterLinkCellSelected),
       viewId,
+    });
+    this.logger.log('社区版-getDocIdsByQuery-searchWrapBuilder', {
+      searchWrapBuilder,
+      tableId,
+      timestamp: Date.now(),
     });
     // this search step should not abort the query
     const searchBuilder = searchViewCte
@@ -1475,6 +1560,11 @@ export class RecordService {
         searchBuilder.whereIn('__id', ids),
         enabledFieldIds
       );
+      this.logger.log('社区版-getDocIdsByQuery-searchHitIndex', {
+        searchHitIndex,
+        tableId,
+        timestamp: Date.now(),
+      });
       return { ids, extra: { groupPoints, searchHitIndex, allGroupHeaderRefs } };
     } catch (e) {
       this.logger.error(`Get search index error: ${(e as Error).message}`, (e as Error)?.stack);
