@@ -258,9 +258,6 @@ export const TableImport = (props: ITableImportProps) => {
         {open && (
           <DialogContent
             className="z-50 flex max-h-[80%] max-w-[800px] flex-col overflow-hidden"
-            overlayStyle={{
-              pointerEvents: 'none',
-            }}
             onPointerDownOutside={(e) => e.preventDefault()}
             onInteractOutside={(e) => e.preventDefault()}
             onClick={(e) => e.stopPropagation()}
