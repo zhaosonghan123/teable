@@ -64,6 +64,9 @@ export enum IdPrefix {
   ChatMessage = 'cmm',
 
   Collaborator = 'col',
+
+  DataSource = 'dts',
+  DataTable = 'dtb',
 }
 
 const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -246,4 +249,12 @@ export function generateChatMessageId() {
 
 export function generateCollaboratorId() {
   return IdPrefix.Collaborator + getRandomString(16);
+}
+
+export function generateDataSourceId() {
+  return IdPrefix.DataSource + getRandomString(16);
+}
+
+export function generateDataTableId() {
+  return IdPrefix.DataTable + getRandomString(16);
 }

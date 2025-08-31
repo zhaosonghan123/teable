@@ -17,6 +17,7 @@ export interface ICacheStore {
   [key: `reset-password-email:${string}`]: IResetPasswordEmailCache;
   [key: `workflow:running:${string}`]: string;
   [key: `workflow:repeatKey:${string}`]: string;
+  [key: `workflow:data-sync-action:lock:${string}`]: string;
   [key: `oauth:code:${string}`]: IOAuthCodeState;
   [key: `oauth:txn:${string}`]: IOAuthTxnStore;
   // userId:tableId:windowId
