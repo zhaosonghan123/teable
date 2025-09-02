@@ -417,6 +417,7 @@
   "role": {
     "title": {
       "owner": "Owner",
+      "manager": "Manager",
       "creator": "Creator",
       "editor": "Editor",
       "commenter": "Commenter",
@@ -424,6 +425,7 @@
     },
     "description": {
       "owner": "Can fully configure and edit bases, automation, authority matrices and manage space settings and billing",
+      "manager": "Can configure and edit bases, automation, and manage collaborators",
       "creator": "Can fully configure and edit bases, automation and enable the authority matrix",
       "editor": "Can edit records and views, but cannot configure tables or fields",
       "commenter": "Can comment on records",
