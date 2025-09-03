@@ -2,9 +2,18 @@ import type { ILinkCellValue } from '@teable/core';
 import type { IGetRecordsRo } from '@teable/openapi';
 import { uniqueId } from 'lodash';
 import type { ForwardRefRenderFunction } from 'react';
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from '../../../context/app/i18n';
-import type { ICell, ICellItem, IGridRef, IRectangle } from '../../grid';
+import { useTableId } from '../../../hooks';
+import type { IGridColumn, ICell, ICellItem, IGridRef, IRectangle } from '../../grid';
 import {
   CombinedSelection,
   Grid,
@@ -29,6 +38,7 @@ import { LinkListType } from './interface';
 interface ILinkListProps {
   type: LinkListType;
   rowCount: number;
+  fieldId?: string;
   hiddenFieldIds?: string[];
   readonly?: boolean;
   isMultiple?: boolean;
@@ -53,6 +63,7 @@ const LinkListBase: ForwardRefRenderFunction<ILinkListRef, ILinkListProps> = (
     readonly,
     type,
     rowCount,
+    fieldId,
     cellValue,
     recordQuery,
     isMultiple,
@@ -74,8 +85,82 @@ const LinkListBase: ForwardRefRenderFunction<ILinkListRef, ILinkListProps> = (
 
   const theme = useGridTheme();
   const customIcons = useGridIcons();
+  const tableId = useTableId();
   const { openTooltip, closeTooltip } = useGridTooltipStore();
-  const { columns, cellValue2GridDisplay } = useGridColumns(false, hiddenFieldIds);
+  const { columns: originalColumns, cellValue2GridDisplay } = useGridColumns(false, hiddenFieldIds);
+
+  // localStorage key for column widths
+  const storageKey = useMemo(() => {
+    return `link-editor-column-widths:${tableId}:${fieldId}`;
+  }, [tableId, fieldId]);
+
+  // Load saved column widths from localStorage
+  const loadColumnWidths = useCallback(() => {
+    if (!fieldId || !tableId) return {};
+    try {
+      const saved = localStorage.getItem(storageKey);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  }, [storageKey, fieldId, tableId]);
+
+  // Save column widths to localStorage
+  const saveColumnWidths = useCallback(
+    (widthMap: Record<string, number>) => {
+      if (!fieldId || !tableId) return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(widthMap));
+      } catch {
+        // ignore localStorage errors
+      }
+    },
+    [storageKey, fieldId, tableId]
+  );
+
+  // Local column width management with localStorage persistence
+  const [columns, setColumns] = useState(() => {
+    const savedWidths = loadColumnWidths();
+    return originalColumns.map((col) => ({
+      ...col,
+      width: savedWidths[col.id] || col.width,
+    }));
+  });
+
+  useEffect(() => {
+    const savedWidths = loadColumnWidths();
+    const updatedColumns = originalColumns.map((col) => ({
+      ...col,
+      width: savedWidths[col.id] || col.width,
+    }));
+    setColumns(updatedColumns);
+  }, [originalColumns, loadColumnWidths]);
+
+  const onColumnResize = useCallback(
+    (column: IGridColumn, newSize: number, colIndex: number) => {
+      const newColumns = [...columns];
+      console.log('column', column);
+      const targetIndex = newColumns.findIndex((col) => col.id === column.id);
+      if (targetIndex >= 0) {
+        newColumns[targetIndex] = {
+          ...newColumns[targetIndex],
+          width: newSize,
+        };
+        setColumns(newColumns);
+
+        // Save to localStorage
+        const widthMap = newColumns.reduce(
+          (acc, col) => {
+            acc[col.id] = col.width;
+            return acc;
+          },
+          {} as Record<string, number>
+        );
+        saveColumnWidths(widthMap);
+      }
+    },
+    [columns, saveColumnWidths]
+  );
 
   const gridRef = useRef<IGridRef>(null);
   const rowCountRef = useRef<number>(rowCount);
@@ -227,6 +312,7 @@ const LinkListBase: ForwardRefRenderFunction<ILinkListRef, ILinkListProps> = (
         onSelectionChanged={onSelectionChanged}
         onVisibleRegionChanged={onVisibleRegionChanged}
         onRowExpand={isExpandEnable ? onExpandInner : undefined}
+        onColumnResize={onColumnResize}
       />
       <GridTooltip id={componentId} />
     </>

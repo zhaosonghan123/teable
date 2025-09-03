@@ -44,6 +44,7 @@ export class NextController {
     'pluggable/?*',
     'app/:appId/?*',
     'tools/?*',
+    'tool-management/?*',
     'run-app/chat/:token/?*',
     'run-app/workflow/:token/?*',
     // dify end
