@@ -162,6 +162,7 @@ const LinkEditorInnerBase: ForwardRefRenderFunction<ILinkEditorMainRef, ILinkEdi
           ref={listRef}
           type={listType}
           rowCount={rowCount}
+          fieldId={fieldId}
           cellValue={cellValue}
           isMultiple={isMultiple}
           recordQuery={recordQuery}

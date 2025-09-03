@@ -195,7 +195,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLa
           className={cn(
             'relative m-0 flex h-[40px] w-full rounded-sm p-0 px-4 rounded-bl-none hover:bg-transparent rounded-br-none',
             {
-              '!bg-white pr-2 z-30': isActive,
+              '!bg-white pr-2 z-10': isActive,
             }
           )}
         >
@@ -221,7 +221,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLa
             src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
             alt="tab-radius-left"
             className={cn(
-              'absolute -left-[7px] bottom-0 z-20 size-2 -scale-x-100 opacity-0 transition-opacity duration-200',
+              'absolute -left-[7px] bottom-0 z-9 size-2 -scale-x-100 opacity-0 transition-opacity duration-200',
               {
                 'opacity-100': isActive,
                 'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':
@@ -236,7 +236,7 @@ export const ViewListItem: React.FC<IProps> = ({ view, removable, isActive, isLa
             src="https://gh-fe.oss-cn-beijing.aliyuncs.com/ai-base/svg/tab-radius.svg"
             alt="tab-radius-right"
             className={cn(
-              'absolute -right-[7px] bottom-0 z-20 size-2 opacity-0 transition-opacity duration-200',
+              'absolute -right-[7px] bottom-0 z-9 size-2 opacity-0 transition-opacity duration-200',
               {
                 'opacity-100': isActive,
                 'group-hover:opacity-100 group-hover:[filter:brightness(0)_saturate(100%)_invert(90%)_sepia(5%)_saturate(200%)_hue-rotate(180deg)_brightness(100%)_contrast(100%)]':

@@ -26,7 +26,7 @@ export const CollaboratorWithHoverCard = (props: ICollaboratorUser) => {
           <UserAvatar
             name={name}
             avatar={avatar}
-            className="size-[20px] cursor-pointer border-2"
+            className="size-[20px] cursor-pointer border-2 text-sm"
             style={{
               borderColor: borderColor ?? colors.gray[500],
             }}
