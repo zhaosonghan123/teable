@@ -30,13 +30,29 @@ export class LoggerModule {
                   }
                 });
 
+                // 处理请求体，限制长度避免日志过大
+                const body = req.raw?.body;
+                const maxBodyLogSize = 1024; // 1KB 限制
+                let logBody;
+
+                if (body) {
+                  const bodyStr = typeof body === 'string' ? body : JSON.stringify(body);
+                  if (bodyStr.length > maxBodyLogSize) {
+                    logBody = '[BODY_TOO_LARGE]';
+                  } else {
+                    logBody = body;
+                  }
+                } else {
+                  logBody = body;
+                }
+
                 return {
                   id: req.id,
                   method: req.method,
                   url: req.url,
                   query: req.query,
                   params: req.params,
-                  body: req.raw?.body,
+                  body: logBody,
                   headers: filteredHeaders,
                   remoteAddress: req.remoteAddress,
                   remotePort: req.remotePort,
