@@ -11,10 +11,12 @@
     --muted-foreground: 220 8.9% 46.1%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
+    /* --popover-foreground: 224 71.4% 4.1%; */
+    --popover-foreground: 0 0% 12.2%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    /* --card-foreground: 224 71.4% 4.1%; */
+    --card-foreground: 0 0% 12.2%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;

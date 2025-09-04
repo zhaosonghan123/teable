@@ -59,11 +59,11 @@ export const TableList: React.FC = () => {
             )}
           </div>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-[168px]">
-          <DropdownMenuItem onClick={addTable} className="cursor-pointer">
-            <Button variant="ghost" size="xs" className="h-4">
+        <DropdownMenuContent className="w-[168px] space-y-1 p-[6px]">
+          <DropdownMenuItem onClick={addTable} className="cursor-pointer px-0">
+            <Button variant="ghost" size="xs" className="h-4 py-[6px]">
               <div className="flex size-4 items-center justify-center">
-                <Table />
+                <Table className="text-[#676C74]" />
               </div>
               {t('table.operator.createBlank')}
             </Button>
@@ -74,22 +74,22 @@ export const TableList: React.FC = () => {
                 e.preventDefault();
                 createDashboardDialogRef.current?.open();
               }}
-              className="cursor-pointer"
+              className="cursor-pointer px-0"
             >
               <Button variant="ghost" size="xs" className="h-4">
                 <div className="flex size-4 items-center justify-center">
-                  <Dashboard />
+                  <Dashboard className="text-[#676C74]" />
                 </div>
                 创建一个仪表盘
               </Button>
             </DropdownMenuItem>
           </CreateDashboardDialog>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="px-4 text-xs font-normal text-muted-foreground">
+          <DropdownMenuLabel className="px-2 text-xs font-normal text-muted-foreground">
             {t('table:import.menu.addFromOtherSource')}
           </DropdownMenuLabel>
           <DropdownMenuItem
-            className="cursor-pointer"
+            className="cursor-pointer px-0"
             onClick={() => importFile(SUPPORTEDTYPE.CSV)}
           >
             <Button variant="ghost" size="xs" className="h-4">
@@ -98,7 +98,7 @@ export const TableList: React.FC = () => {
             </Button>
           </DropdownMenuItem>
           <DropdownMenuItem
-            className="cursor-pointer"
+            className="cursor-pointer px-0"
             onClick={() => importFile(SUPPORTEDTYPE.EXCEL)}
           >
             <Button variant="ghost" size="xs" className="h-4">
