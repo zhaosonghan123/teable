@@ -4,7 +4,7 @@ import type { ICollaboratorUser } from '@teable/sdk';
 import { useSession, CollaboratorWithHoverCard } from '@teable/sdk';
 import { useConnection } from '@teable/sdk/hooks';
 import { cn, Popover, PopoverContent, PopoverTrigger } from '@teable/ui-lib/shadcn';
-import { chunk, isEmpty } from 'lodash';
+import { isEmpty } from 'lodash';
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Presence } from 'sharedb/lib/client';
@@ -32,7 +32,8 @@ export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvat
     [sessionUser]
   );
   const [users, setUsers] = useState<ICollaboratorUser[]>([{ ...user }]);
-  const [boardUsers, hiddenUser] = chunk(users, maxAvatarLen);
+  const boardUsers = users.slice(0, maxAvatarLen);
+  const hiddenUser = users.slice(maxAvatarLen);
 
   useEffect(() => {
     if (!connection || !tableId || !user) {
@@ -110,7 +111,7 @@ export const Collaborators: React.FC<CollaboratorsProps> = ({ className, maxAvat
           );
         })}
       </div>
-      {hiddenUser ? (
+      {hiddenUser.length > 0 ? (
         <Popover>
           <PopoverTrigger asChild>
             <div
