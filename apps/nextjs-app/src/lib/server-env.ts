@@ -31,6 +31,8 @@ export interface IServerEnv {
   enableDomainEmail?: boolean;
   maxSearchFieldCount?: number;
   chatContextAttachmentSize?: number;
+  publicOrigin?: string;
+  publicDatabaseProxy?: string;
 }
 
 export const EnvContext = React.createContext<IServerEnv>({});

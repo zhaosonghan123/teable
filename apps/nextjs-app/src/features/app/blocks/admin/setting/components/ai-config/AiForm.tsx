@@ -46,6 +46,7 @@ export function AIConfigForm({
     defaultValues: defaultValues,
   });
   const llmProviders = form.watch('llmProviders') ?? [];
+  const enable = form.watch('enable');
   const models = generateModelKeyList(llmProviders);
   const { reset } = form;
   const { t } = useTranslation(['common', 'space']);
@@ -74,13 +75,6 @@ export function AIConfigForm({
 
   const switchEnable =
     !aiConfig?.chatModel?.lg || !models.some((model) => model.modelKey === aiConfig?.chatModel?.lg);
-
-  // useEffect(() => {
-  //   if (switchEnable && form.getValues('enable')) {
-  //     form.setValue('enable', false);
-  //     onSubmit(form.getValues());
-  //   }
-  // }, [form, onSubmit, switchEnable]);
 
   const onTestChatModelAbility = async (chatModel: IAIIntegrationConfig['chatModel']) => {
     const testModelKey = chatModel?.lg;
@@ -119,7 +113,9 @@ export function AIConfigForm({
             <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 shadow-sm">
               <div className="space-y-0.5">
                 <FormLabel className="text-base">{t('admin.setting.ai.enable')}</FormLabel>
-                <FormDescription>{t('admin.setting.ai.enableDescription')}</FormDescription>
+                <FormDescription className="text-left text-xs text-zinc-500">
+                  {t('admin.setting.ai.enableDescription')}
+                </FormDescription>
               </div>
               <FormControl>
                 <TooltipProvider>
@@ -148,6 +144,12 @@ export function AIConfigForm({
           )}
         />
         <AIProviderCard control={form.control} onChange={updateProviders} onTest={onTest} />
+        {!enable && (
+          <div className="!mt-2 text-xs text-red-500">
+            {t('admin.configuration.list.llmApi.errorTips')}
+          </div>
+        )}
+
         <AIModelPreferencesCard
           control={form.control}
           models={models}
@@ -158,6 +160,11 @@ export function AIConfigForm({
             onSubmit(form.getValues());
           }}
         />
+        {!llmProviders?.length && (
+          <div className="!mt-2 text-xs text-red-500">
+            {t('admin.configuration.list.llmApi.errorTips')}
+          </div>
+        )}
       </form>
     </Form>
   );
